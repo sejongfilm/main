@@ -7,7 +7,8 @@
 <meta name="description" content="세종대학교 영화제작WS2 상영회 <20 PEOPLE 20 STORIES> 공식 사이트가 2026년 12월 20일에 열립니다.">
 <meta property="og:title" content="SEJONG WORKSHOP 2 Film Screening">
 <meta property="og:description" content="세종대학교 영화제작WS2 상영회 <20 PEOPLE 20 STORIES> — 2026.12.20 OPEN">
-<meta property="og:image" content="favicon.png">
+<meta property="og:image" content="https://sejongfilm.com/favicon.png">
+<meta property="og:url" content="https://sejongfilm.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -104,15 +105,6 @@ a{color:#111111}a:hover{color:#555555}
   </div>
 
   <audio id="bgm" src="music.mp3" loop autoplay preload="auto"></audio>
-  <button id="sound" type="button" aria-label="배경 음악 켜기" aria-pressed="false" style="position: absolute; left: clamp(8px, 3vw, 40px); bottom: 12px; z-index: 40; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: transparent; color: #666666; border: none; font: 400 13px 'Noto Sans KR', sans-serif; cursor: pointer">
-    <svg id="icOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="m23 9-6 6"></path><path d="m17 9 6 6"></path></svg>
-    <svg id="icOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
-    <span id="soundLabel">음악 켜기</span>
-  </button>
-  <button id="replay" type="button" aria-label="애니메이션 다시 재생" style="position: absolute; right: clamp(8px, 3vw, 40px); bottom: 12px; z-index: 40; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: transparent; color: #666666; border: none; font: 400 13px 'Noto Sans KR', sans-serif; cursor: pointer">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
-    다시 재생
-  </button>
 </div>
 <script>
 (function () {
@@ -138,37 +130,17 @@ a{color:#111111}a:hover{color:#555555}
   fit(); window.addEventListener('resize', fit);
 
 
-  var bgm = document.getElementById('bgm'), sb = document.getElementById('sound');
+  var bgm = document.getElementById('bgm');
   bgm.volume = 0.6;
-  function ui() {
-    var on = !bgm.paused;
-    sb.setAttribute('aria-pressed', on ? 'true' : 'false');
-    sb.setAttribute('aria-label', on ? '배경 음악 끄기' : '배경 음악 켜기');
-    document.getElementById('icOn').style.display = on ? '' : 'none';
-    document.getElementById('icOff').style.display = on ? 'none' : '';
-    document.getElementById('soundLabel').textContent = on ? '음악 끄기' : '음악 켜기';
-  }
-  var userMuted = false;
-  function start() { if (!userMuted) { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); } }
-  bgm.addEventListener('play', ui); bgm.addEventListener('pause', ui);
-  sb.addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (bgm.paused) { userMuted = false; start(); } else { userMuted = true; bgm.pause(); }
-  });
-  // 브라우저가 소리 자동재생을 막으면, 화면을 처음 누르거나 키를 누르는 순간 재생
+  function start() { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); }
   start();
   bgm.addEventListener('canplay', start, { once: true });
-  ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) {
-    window.addEventListener(ev, function once(e) {
-      if (e.target && e.target.closest && e.target.closest('#sound')) return;
+  // 브라우저가 소리 자동재생을 막으면, 첫 터치·클릭·키·스크롤 순간 바로 재생
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, function once() {
       if (bgm.paused) start();
       window.removeEventListener(ev, once);
     }, { passive: true });
-  });
-
-  document.getElementById('replay').addEventListener('click', function () {
-    if (!document.getAnimations) { location.reload(); return; }
-    document.getAnimations().forEach(function (a) { a.cancel(); a.play(); });
   });
 })();
 </script>
