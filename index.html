@@ -53,7 +53,7 @@ a{color:#111111}a:hover{color:#555555}
     <div class="mv" style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 3.6vw, 44px); width: 100%; animation: inv 21s cubic-bezier(.4,0,.2,1) 2.6s infinite both">
       <h1 class="mv" style="margin: 0; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.2s both"><img src="logo.png" alt="SEJONG WORKSHOP 2 Film Screening" style="display: block; width: clamp(200px, 26vw, 340px); height: auto"></h1>
 
-      <div class="mv" style="display: flex; flex-direction: column; gap: 14px; max-width: 560px; font-family: 'Noto Sans KR', sans-serif; font-size: clamp(15px, 1.6vw, 19px); font-weight: 400; line-height: 1.7; color: #444444; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.4s both">
+      <div class="mv" style="display: flex; flex-direction: column; gap: 8px; max-width: 480px; font-family: 'Noto Sans KR', sans-serif; font-size: clamp(12px, 1.05vw, 14px); font-weight: 400; line-height: 1.7; letter-spacing: 0.01em; color: #555555; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.4s both">
         <p style="margin: 0">세종대학교 영화제작WS2 상영회<br>&lt;20 PEOPLE 20 STORIES&gt; 입니다.</p>
         <p style="margin: 0">공식 사이트가 2026년 12월 20일에 열립니다.</p>
       </div>
@@ -103,7 +103,7 @@ a{color:#111111}a:hover{color:#555555}
     <svg class="mv" width="100%" height="100%" style="position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; animation: grain 0.5s steps(1) infinite"><filter id="sj-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#sj-grain)"></rect></svg>
   </div>
 
-  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+  <audio id="bgm" src="music.mp3" loop autoplay preload="auto"></audio>
   <button id="sound" type="button" aria-label="배경 음악 켜기" aria-pressed="false" style="position: absolute; left: clamp(8px, 3vw, 40px); bottom: 12px; z-index: 40; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: transparent; color: #666666; border: none; font: 400 13px 'Noto Sans KR', sans-serif; cursor: pointer">
     <svg id="icOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="m23 9-6 6"></path><path d="m17 9 6 6"></path></svg>
     <svg id="icOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
@@ -157,7 +157,8 @@ a{color:#111111}a:hover{color:#555555}
   });
   // 브라우저가 소리 자동재생을 막으면, 화면을 처음 누르거나 키를 누르는 순간 재생
   start();
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+  bgm.addEventListener('canplay', start, { once: true });
+  ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) {
     window.addEventListener(ev, function once(e) {
       if (e.target && e.target.closest && e.target.closest('#sound')) return;
       if (bgm.paused) start();
