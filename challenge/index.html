@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 PEOPLE 20 STORIES 챌린지</title>
+<meta name="description" content="손끝을 모았다가 펼치면, 스무 개의 이야기가 열립니다. 세종대학교 영화제작WS2 상영회 챌린지">
+<meta property="og:title" content="20 PEOPLE 20 STORIES 챌린지">
+<meta property="og:description" content="손끝을 모았다가 펼치면, 스무 개의 이야기가 열립니다. 세종대학교 영화제작WS2 상영회">
+<meta property="og:url" content="https://sejongfilm.com/challenge/">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sejongfilm.com 카운트다운과 같은 목소리 — 흰 종이, 검은 잉크, 말은 적게
+   IDEA: 손끝이 화면을 한 점으로 조였다가, 펼치면 사이트의 흰 종이와 사각형들이 튀어나온다
+   PICTURE: 흑백 셀카 위 파란 선·초록 점 손 인식 → 흰 종이 위 검은/흰 사각형 20개
+   COLOUR and TYPE: #fff 종이, #111 잉크, #555·#666 캡션 / Inter 800 숫자·타이틀, Noto Sans KR 자막
+   LAYOUT: 세로 전체화면 캔버스, 위아래 흰 띠(로고·안내), 모든 글자를 캔버스에 그려 녹화에 담긴다 */
+:root{color-scheme:light;--ink:#111;--dim:#666;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#fff;color:var(--ink);overflow:hidden;font:14px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+video{display:none}
+#ui{position:fixed;z-index:5;top:max(0px,env(safe-area-inset-top));right:6px;display:flex;gap:0}
+#ui button{min-width:44px;min-height:44px;background:none;border:0;color:var(--ink);font:500 12px Inter,"Noto Sans KR",sans-serif;letter-spacing:.02em;cursor:pointer;padding:0 8px}
+#ui button[hidden]{display:none}
+#rec.on{color:#e0201a}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#toast{position:fixed;z-index:8;left:50%;top:16%;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;font:500 13px/1.6 "Noto Sans KR",sans-serif;background:#fff;color:#111;padding:12px 18px;border:2px solid #111;opacity:0;transition:opacity .6s;pointer-events:none;word-break:keep-all}
+#toast.on{opacity:1}
+#save{position:fixed;z-index:9;inset:0;background:rgba(255,255,255,.96);display:none;place-content:center;text-align:center;padding:20px;gap:14px}
+#save.on{display:grid}
+#save video{display:block;max-height:58vh;max-width:86vw;margin:0 auto;border:2px solid #111}
+#save a,#save button{min-height:46px;display:inline-grid;place-items:center;padding:0 22px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;border:2px solid #111}
+#dl{background:#111;color:#fff}
+#close{background:#fff;color:#111}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<video id="v" playsinline muted></video>
+<div id="ui"><button id="rec" hidden>● REC</button><button id="again">처음부터</button><button id="mute">소리 끄기</button></div>
+<div id="toast"></div>
+<div id="save"><video id="pv" playsinline controls loop></video><div><a id="dl" download="20people20stories.mp4">영상 저장하기</a> <button id="close">닫기</button></div></div>
+
+
+<script>
+{
+/* ── 여기만 고치면 문구가 바뀝니다 ── */
+const COPY={
+  lines:[[.6,2.6,'스무 명이 카메라를 들었고'],[2.6,4.5,'스무 개의 세계가 접혀 있었습니다'],[4.5,6.2,'이제, 당신 앞에서 펼쳐집니다']],
+  title:['20 PEOPLE','20 STORIES'],
+  kr:'세종대학교 영화제작WS2 상영회',
+  date:'공식 사이트 2026. 12. 20 SUN OPEN',
+  contact:'sejongfilm.com  ·  @sejongfilm'
+};
+const LOGO_SRC='../logo.png';
+
+const $=id=>document.getElementById(id);
+const cv=$('c'),cx=cv.getContext('2d'),vid=$('v');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HASF='filter' in cx;
+let W=0,H=0,DPR=1,DG=1;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;DG=Math.hypot(W,H);cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-clamp(t),3);
+const back=t=>{t=clamp(t);const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const KR='"Noto Sans KR",sans-serif',EN='Inter,"Noto Sans KR",sans-serif';
+
+/* 로고 */
+const logo=new Image();let logoOK=false;logo.onload=()=>logoOK=true;logo.src=LOGO_SRC;
+
+/* 상태 */
+let mode='wait',camOn=false,state='idle',armT=0,burstT=0,lostT=0,pinchHold=0;
+let hands=[],cxp=.5,cyp=.5,irisR=3000,open=0,hand=null,lm=null,lastVT=-1,last=performance.now();
+let boxes=[];const ptrs=new Map();
+
+/* 손 */
+function openness(l){const p=dist(l[0],l[9])||1e-3;const r=[8,12,16,20].reduce((s,i)=>s+dist(l[0],l[i]),0)/4/p;const sp=dist(l[4],l[20])/p;return clamp(.6*clamp((r-1.05)/.8)+.4*clamp((sp-.9)/1))}
+function pinch(l){const p=dist(l[0],l[9])||1e-3;return[8,12,16].reduce((s,i)=>s+dist(l[4],l[i]),0)/3/p}
+function vmap(){const vw=vid.videoWidth||640,vh=vid.videoHeight||480,s=Math.max(W/vw,H/vh);return{vw,vh,s,dx:(W-vw*s)/2,dy:(H-vh*s)/2}}
+const toS=(p,m)=>[W-(m.dx+p.x*m.vw*m.s),m.dy+p.y*m.vh*m.s];
+
+async function startCam(){
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});vid.srcObject=st;await vid.play()}
+  catch(e){toTouch('이 화면에서는 카메라를 쓸 수 없어요.<br>화면을 꾹 누르고 있다가 손을 떼 보세요.');return}
+  camOn=true;mode='cam';$('rec').hidden=!window.MediaRecorder;
+  try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';const m=await import(V+'/vision_bundle.mjs');
+    const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+    lm=await m.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:2});
+    toast('준비 완료 · 화면을 한 번 탭하면 소리도 켜져요')}
+  catch(e){toTouch('손 인식 모델을 불러오지 못했어요.<br>화면을 꾹 누르고 있다가 손을 떼 보세요.')}
+}
+function toTouch(msg){mode='touch';if(msg)toast(msg)}
+function toast(m){const t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),4200)}
+
+function track(now,dt){
+  if(!lm||vid.readyState<2)return;
+  if(vid.currentTime!==lastVT){lastVT=vid.currentTime;let r;try{r=lm.detectForVideo(vid,now)}catch(e){return}hands=r.landmarks||[];hand=hands[0]||null}
+  if(!hand){lostT+=dt;if(state==='armed'&&lostT>1.2)state='idle';return}
+  lostT=0;const m=vmap(),pc=pinch(hand);open=openness(hand);
+  const P=[4,8,12].map(i=>toS(hand[i],m));const px=(P[0][0]+P[1][0]+P[2][0])/3,py=(P[0][1]+P[1][1]+P[2][1])/3;
+  if(pc<.55){pinchHold+=dt;cxp=px/W;cyp=py/H;if(pinchHold>.25&&(state==='idle'||(state==='burst'&&burstT>3)))arm()}else pinchHold=0;
+  if(state==='armed'){if(pc<.9){cxp=px/W;cyp=py/H}if(open>.7&&armT>.3)burst()}
+}
+
+/* 터치 */
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a,#save'))return;ptrs.set(e.pointerId,1);if(mode==='touch'){cxp=e.clientX/W;cyp=e.clientY/H;if(state!=='burst'||burstT>3)arm()}});
+addEventListener('pointermove',e=>{if(mode==='touch'&&ptrs.has(e.pointerId)&&state==='armed'){cxp=e.clientX/W;cyp=e.clientY/H}});
+const up=e=>{if(!ptrs.delete(e.pointerId))return;if(mode==='touch'&&state==='armed'){if(armT>.25)burst();else state='idle'}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+
+function arm(){state='armed';armT=0;boxes=[];stopPad();droneOn(true)}
+function burst(){state='burst';burstT=0;droneOn(false);boom();pad();
+  const c=[cxp*W,cyp*H],bar=H*.07,u=Math.min(W,H)/390;
+  const SZ=[[90,36],[48,60],[70,24],[60,60],[110,44],[40,52],[84,30],[56,40]];
+  boxes=Array.from({length:20},(_,i)=>{const z=SZ[i%SZ.length],top=i%2===0;
+    return{c,w:z[0]*u*(.8+Math.random()*.5),h:z[1]*u*(.8+Math.random()*.5),
+      tx:W*(.06+Math.random()*.88),ty:top?lerp(bar+H*.04,H*.27,Math.random()):lerp(H*.75,H-bar-H*.04,Math.random()),
+      r0:(Math.random()-.5)*1.4,r:(Math.random()-.5)*.14,fill:i%3===0?'ink':(i%5===1?'cam':'paper'),d:i*.035,s:Math.random()*6,n:i+1}})}
+$('again').onclick=()=>{state='idle';boxes=[];stopPad();droneOn(false)};
+
+/* 소리 */
+let ac,master,msd,drone,dlp,dg,padN=[],muted=false;
+function initAudio(){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:.9;master.connect(ac.destination);
+  if(ac.createMediaStreamDestination){msd=ac.createMediaStreamDestination();master.connect(msd)}
+  drone=ac.createOscillator();drone.type='sawtooth';drone.frequency.value=55;dlp=ac.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=200;dlp.Q.value=6;dg=ac.createGain();dg.gain.value=0;drone.connect(dlp).connect(dg).connect(master);drone.start()}catch(e){ac=null}}
+function droneOn(on){if(!ac)return;const t=ac.currentTime;dg.gain.setTargetAtTime(on?.1:0,t,on?.3:.05);drone.frequency.setValueAtTime(55,t);dlp.frequency.setValueAtTime(200,t);
+  if(on){drone.frequency.linearRampToValueAtTime(98,t+3);dlp.frequency.linearRampToValueAtTime(1400,t+3)}}
+function boom(){if(!ac)return;const t=ac.currentTime;
+  const b=ac.createBuffer(1,ac.sampleRate*1.6,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(6000,t);f.frequency.exponentialRampToValueAtTime(120,t+1.4);g.gain.value=.5;n.connect(f).connect(g).connect(master);n.start(t);
+  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(28,t+1.2);og.gain.setValueAtTime(.8,t);og.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(og).connect(master);o.start(t);o.stop(t+1.5)}
+function tick(){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1800+Math.random()*600;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(master);o.start(t);o.stop(t+.05)}
+function pad(){if(!ac)return;const t=ac.currentTime;stopPad();
+  padN=[110,164.8,220,261.6,329.6,493.9].map((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i<2?'triangle':'sine';o.frequency.value=f;o.detune.value=(Math.random()-.5)*10;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i<2?.07:.035,t+2.5);o.connect(g).connect(master);o.start(t);return{o,g}})}
+function stopPad(){if(!ac)return;const t=ac.currentTime;padN.forEach(p=>{p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,.3);p.o.stop(t+1.5)});padN=[]}
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'소리 켜기':'소리 끄기';if(ac){master.gain.value=muted?0:.9;if(ac.state==='suspended')ac.resume()}};
+function wake(){if(!ac)initAudio();else if(ac.state==='suspended')ac.resume()}
+addEventListener('pointerdown',wake,{capture:true});
+
+/* 녹화 */
+let mr=null,chunks=[];
+$('rec').onclick=()=>{wake();if(mr){mr.stop();return}
+  try{const s=cv.captureStream(30);if(msd)msd.stream.getAudioTracks().forEach(t=>s.addTrack(t));
+    const type=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+    mr=new MediaRecorder(s,type?{mimeType:type,videoBitsPerSecond:6e6}:{});chunks=[];
+    mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=()=>{const b=new Blob(chunks,{type:mr.mimeType||'video/webm'}),u=URL.createObjectURL(b);$('pv').src=u;$('dl').href=u;$('dl').download='20people20stories.'+(b.type.includes('mp4')?'mp4':'webm');$('save').classList.add('on');mr=null;$('rec').classList.remove('on');$('rec').textContent='● REC'};
+    mr.start(250);$('rec').classList.add('on');$('rec').textContent='■ STOP'}
+  catch(e){toast('이 브라우저에서는 녹화를 지원하지 않아요.<br>폰의 화면 녹화를 써 주세요.')}};
+$('close').onclick=()=>$('save').classList.remove('on');
+
+/* 그리기 도구 */
+const grains=[0,1,2].map(()=>{const g=document.createElement('canvas');g.width=g.height=160;const x=g.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=170+Math.random()*85;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return cx.createPattern(g,'repeat')});
+const camOK=()=>camOn&&vid.readyState>=2;
+function mono(x,y,w,h){cx.save();cx.globalCompositeOperation='saturation';cx.fillStyle='#808080';cx.fillRect(x,y,w,h);cx.restore()}
+function text(s,x,y,font,a,col='#111',ls='0px',al='center'){if(a<=0||!s)return;cx.save();cx.globalAlpha=a;cx.font=font;cx.textAlign=al;cx.textBaseline='middle';if('letterSpacing' in cx)cx.letterSpacing=ls;cx.fillStyle=col;cx.fillText(s,x,y);cx.restore()}
+const fade=(T,a,b,k=.45)=>clamp((T-a)/k)*clamp((b-T)/k);
+
+function drawCam(){
+  if(camOK()){const m=vmap();cx.save();cx.translate(W,0);cx.scale(-1,1);if(HASF)cx.filter='contrast(1.15) brightness(1.03)';cx.drawImage(vid,m.dx,m.dy,m.vw*m.s,m.vh*m.s);cx.restore();cx.filter='none';mono(0,0,W,H)}
+  else{cx.fillStyle='#1a1a1a';cx.fillRect(0,0,W,H)}
+}
+function iris(x,y,r){const g=cx.createRadialGradient(x,y,Math.max(0,r*.86),x,y,r+1);g.addColorStop(0,'rgba(17,17,17,0)');g.addColorStop(1,'rgba(17,17,17,.97)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+
+/* 손 인식: 파란 선 + 초록 점 */
+const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[0,9],[9,10],[10,11],[11,12],[0,13],[13,14],[14,15],[15,16],[0,17],[17,18],[18,19],[19,20]];
+function skeleton(){if(!camOn||!hands.length)return;const m=vmap(),a=state==='burst'?Math.max(.18,1-burstT*.2):1;
+  cx.save();cx.globalAlpha=a;cx.lineCap='round';
+  hands.forEach(h=>{const P=h.map(p=>toS(p,m));
+    cx.strokeStyle='#3d46ff';cx.lineWidth=1.6;cx.beginPath();BONES.forEach(([i,j])=>{cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1])});cx.stroke();
+    cx.fillStyle='#22e33b';P.forEach(p=>{cx.beginPath();cx.arc(p[0],p[1],3.6,0,7);cx.fill()})});
+  cx.restore()}
+
+function drawBox(b,T,t){
+  const k=back((T-b.d)/.9);if(T<b.d)return;
+  const x=lerp(b.c[0],b.tx,k),y=lerp(b.c[1],b.ty,k)+Math.sin(t*.9+b.s)*2,sc=lerp(.2,1,clamp(k)),w=b.w*sc,h=b.h*sc,rot=lerp(b.r0,b.r,clamp(k));
+  cx.save();cx.translate(x,y);cx.rotate(rot);
+  if(b.fill==='cam'&&camOK()){cx.save();cx.beginPath();cx.rect(-w/2,-h/2,w,h);cx.clip();const vw=vid.videoWidth,vh=vid.videoHeight,ar=w/h;let sw=vw,sh=vw/ar;if(sh>vh){sh=vh;sw=vh*ar}cx.scale(-1,1);cx.drawImage(vid,(vw-sw)/2,(vh-sh)/2,sw,sh,-w/2,-h/2,w,h);cx.restore();cx.save();cx.rotate(-rot);cx.restore()}
+  else{cx.fillStyle=b.fill==='ink'?'#111':'#fff';cx.fillRect(-w/2,-h/2,w,h)}
+  cx.strokeStyle='#111';cx.lineWidth=2;cx.strokeRect(-w/2,-h/2,w,h);cx.restore();
+  if(b.fill==='cam'&&camOK())mono(x-w,y-h,w*2,h*2);
+}
+
+function frame(now){const dt=Math.min(.05,(now-last)/1000),t=now/1000;last=now;
+  if(mode==='cam')track(now,dt);
+  if(state==='armed')armT+=dt;if(state==='burst'){const pb=burstT;burstT+=dt;boxes.forEach(b=>{if(pb<b.d&&burstT>=b.d)tick()})}
+  const minD=Math.min(W,H),X=cxp*W,Y=cyp*H,bar=Math.max(48,H*.07);
+  let tr=DG;if(state==='armed')tr=mode==='cam'?lerp(minD*.07,minD*.3,clamp(open/.7)):minD*.07*(1+.12*Math.sin(t*6));
+  irisR+=(tr-irisR)*Math.min(1,dt*(state==='burst'?9:5));
+
+  cx.clearRect(0,0,W,H);drawCam();
+  if(irisR<DG*.95)iris(X,Y,irisR);
+
+  if(state==='armed'){const p=1+.25*Math.sin(t*9),R=minD*.018*p;cx.fillStyle='#fff';cx.beginPath();cx.arc(X,Y,R,0,7);cx.fill();
+    text('이제, 펼쳐',W/2,Math.min(H-bar-40,Y+minD*.2),`700 ${clamp(minD*.05,16,22)}px ${KR}`,clamp(armT*2),'#fff','-.01em')}
+
+  if(state==='burst'){const T=burstT;
+    // 흰 종이가 펼쳐진다: 손끝에서 원이 번져 화면을 덮는다
+    const pr=ease(T/.7)*DG;cx.save();cx.beginPath();cx.arc(X,Y,pr,0,7);cx.fillStyle=`rgba(255,255,255,${T<.7?1:lerp(1,.9,clamp((T-.7)/1))})`;cx.fill();cx.restore();
+    boxes.forEach(b=>drawBox(b,T,t));
+    COPY.lines.forEach(([a,b,s])=>{const f=fade(T,a,b);text(s,W/2,H*.5+(1-ease(clamp((T-a)/.6)))*12,`500 ${clamp(minD*.046,16,21)}px ${KR}`,f,'#111','-.01em')});
+    const tA=ease((T-6.3)/.8),sz=Math.min(W*.165,H*.095,120);
+    text(COPY.title[0],W/2,H*.44-sz*.5+(1-tA)*14,`800 ${sz}px ${EN}`,tA,'#111','-.04em');
+    const tB=ease((T-6.6)/.8);text(COPY.title[1],W/2,H*.44+sz*.5+(1-tB)*14,`800 ${sz}px ${EN}`,tB,'#111','-.04em');
+    const by=H*.44+sz*1.3;
+    text(COPY.kr,W/2,by,`500 ${clamp(minD*.037,13,16)}px ${KR}`,clamp((T-7.4)/.7),'#111');
+    text(COPY.date,W/2,by+26,`400 ${clamp(minD*.033,12,14)}px ${EN}`,clamp((T-7.9)/.7),'#666','.02em');
+    text(COPY.contact,W/2,by+48,`400 ${clamp(minD*.033,12,14)}px ${EN}`,clamp((T-8.4)/.7),'#666','.02em');
+    if(T<.25){cx.fillStyle=`rgba(255,255,255,${1-T/.25})`;cx.fillRect(0,0,W,H)}
+  }
+  skeleton();
+
+  // 흰 띠: 로고 / 안내
+  cx.fillStyle='#fff';cx.fillRect(0,0,W,bar);cx.fillRect(0,H-bar,W,bar);
+  if(logoOK){const lh=Math.min(bar*.46,30),lw=lh*logo.naturalWidth/logo.naturalHeight;cx.drawImage(logo,14,(bar-lh)/2,lw,lh)}
+  else{text('SEJONG WORKSHOP 2',14,bar/2,`800 13px ${EN}`,1,'#111','-.02em','left')}
+  const hint=mode==='wait'?'카메라 권한을 허용해 주세요':state==='idle'?(mode==='cam'?(lm?(hand?'손끝을 한 점으로 모아 보세요':'손을 화면에 보여 주세요'):'손을 인식할 준비를 하고 있어요'):'화면을 꾹 누르고 있다가, 손을 떼 보세요'):state==='armed'?'그대로, 화면을 향해 확 펼치기':burstT>10?(mode==='cam'?'손끝을 다시 모으면 처음부터':'다시 누르면 처음부터'):'20 PEOPLE 20 STORIES';
+  text(hint,W/2,H-bar/2,`500 ${clamp(minD*.033,12,14)}px ${KR}`,1,'#555','.01em');
+
+  // 필름 질감
+  cx.save();cx.globalCompositeOperation='multiply';cx.globalAlpha=.16;cx.fillStyle=grains[Math.random()*3|0];cx.translate(Math.random()*160,Math.random()*160);cx.fillRect(-160,-160,W+320,H+320);cx.restore();
+  if(!RM&&Math.random()<.06){cx.fillStyle='rgba(255,255,255,.06)';cx.fillRect(0,0,W,H)}
+  requestAnimationFrame(frame)}
+if(document.fonts){document.fonts.load(`800 40px Inter`);document.fonts.load(`500 16px "Noto Sans KR"`)}
+startCam();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
