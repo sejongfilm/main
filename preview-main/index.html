@@ -100,6 +100,13 @@ td.n{color:var(--mute);width:3.5em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px)}
 .pad{padding:clamp(18px,2.4vw,32px) 16px}
 .spons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sp{aspect-ratio:3/2;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:var(--bg)}
+.sp:hover{border-color:var(--blue)}
+.sp .lg{flex:1;display:grid;place-items:center;font-size:clamp(17px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;text-align:center}
+.sp .lg img{max-width:80%;max-height:56px;object-fit:contain}
+.sp small{font-size:12px;color:var(--mute)}
+.fsp{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.fsp a{font-weight:600;color:var(--ink)}
 .slotbox{aspect-ratio:3/2;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
 .about img{height:54px;width:auto;display:block;margin-bottom:22px}
 :root[data-theme=dark] .about img{filter:invert(1)}
@@ -192,16 +199,16 @@ footer{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding:
     <div>
       <div class="lab">후원·협찬 Support</div>
       <div class="pad">
-        <p class="lead" style="margin-top:0">이 상영회는 학생들이 직접 기획하고 함께 비용을 모아 준비하고 있어요. 스무 편의 첫 상영을 함께 만들어 주실 후원사와 협찬사를 찾습니다.</p>
+        <p class="lead" style="margin-top:0">이 상영회는 학생들이 직접 기획하고 함께 비용을 모아 준비하고 있어요. 스무 편의 첫 상영을 함께 만들어 주실 후원사와 협찬사를 계속 찾고 있습니다.</p>
         <div class="acts" style="margin-top:22px"><a class="btn" href="mailto:SEJONGFILM28@gmail.com?subject=%5B%ED%9B%84%EC%9B%90%C2%B7%ED%98%91%EC%B0%AC%20%EB%AC%B8%EC%9D%98%5D%2020%20PEOPLE%2020%20STORIES">후원 문의하기 →</a></div>
         <p class="note">SEJONGFILM28@gmail.com</p>
       </div>
     </div>
     <div>
-      <div class="lab blue">Your brand here?</div>
+      <div class="lab blue">함께하는 곳 Sponsors</div>
       <div class="pad">
-        <div class="spons"><div class="slotbox">이 자리에 함께할<br>후원사를 찾습니다</div><div class="slotbox">협찬</div><div class="slotbox">협찬</div><div class="slotbox">협찬</div></div>
-        <p class="note">함께하는 후원사와 협찬사는 이곳과 상영회 현장에 소개됩니다.</p>
+        <div class="spons" id="spons"></div>
+        <p class="note">함께해 주셔서 고맙습니다. 후원사와 협찬사는 상영회 현장에도 소개됩니다.</p>
       </div>
     </div>
   </section>
@@ -223,6 +230,7 @@ footer{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding:
   <div class="wrap ft">
     <div>SEJONG WORKSHOP 2 Film Screening<br><span style="color:var(--mute)">세종대학교 영화제작WS2 상영회 집행위원회</span></div>
     <div>문의 : <a href="mailto:SEJONGFILM28@gmail.com">SEJONGFILM28@gmail.com</a><br>Instagram : <a href="https://www.instagram.com/sejongfilm/">@sejongfilm</a></div>
+    <div class="fsp" id="fsp"></div>
     <div>© 2026 SEJONG WORKSHOP 2</div>
   </div>
 </footer>
@@ -293,6 +301,16 @@ const hall=document.getElementById('hall'),tip=document.getElementById('tip');
   hall.addEventListener('mouseleave',()=>tip.textContent='좌석 하나가 한 편의 영화예요. 눌러 보세요.');
 }
 
+
+/* 후원사: 로고 파일이 생기면 logo에 파일 이름을 적어 주세요 (예: 'sponsors/wearwhere.png') */
+const SPONSORS=[
+  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:''},
+  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:''},
+  {name:'ich.firstcider',en:'',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:''}
+];
+document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)}${p.en?' · '+esc(p.en):''}</small></a>`).join('');
+document.getElementById('fsp').innerHTML='<span style="color:var(--mute)">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');
+
 /* 상영작 아카이브 */
 let view='grid',sortK='n',sortD=1;
 try{const v=localStorage.getItem('sj-view');if(v)view=v}catch(e){}
@@ -309,7 +327,6 @@ function render(){
   if(!L.length){out.innerHTML='<p class="empty">찾는 작품이 없어요. 다른 단어로 검색해 보세요.</p>';return}
   if(view==='grid'){
     const cards=L.map(f=>`<button type="button" class="card" data-n="${f.n}"><div class="lab">${esc(title(f))}</div><div class="box"><div class="art">${art(f)}</div></div><div class="cap"><span>${f.en?esc(f.en)+' · ':''}${esc(dir(f))} · ${f.s}회차</span>${sw(f)}</div></button>`);
-    if(!q.value.trim())cards.splice(Math.min(5,cards.length),0,`<a class="card ad" href="#support"><div class="lab blue">Your brand here?</div><div class="box"><h3>이 상영회를<br>함께 만들어 주세요</h3><span class="go" aria-hidden="true">→</span></div><div class="cap"><span>후원·협찬 문의</span></div></a>`);
     out.innerHTML=`<div class="grid">${cards.join('')}</div>`;
   }else{
     const th=(k,l,c='')=>`<th class="${c}"><button type="button" data-k="${k}">${l}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button></th>`;
