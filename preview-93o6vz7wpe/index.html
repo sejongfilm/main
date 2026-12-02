@@ -326,10 +326,11 @@ for(const [id,v] of [['vGrid','grid'],['vList','list']])document.getElementById(
 render();
 
 /* 상영시간표: 2회차, 회차당 10편 */
-document.getElementById('days').innerHTML=SESS.map((S,si)=>{const fs=FILMS.filter(f=>f.s===si+1),tot=fs.reduce((a,f)=>a+(f.rt||0),0);
+function renderSched(){document.getElementById('days').innerHTML=SESS.map((S,si)=>{const fs=FILMS.filter(f=>f.s===si+1),tot=fs.reduce((a,f)=>a+(f.rt||0),0);
   return `<div><div class="lab" style="font-size:20px;background:transparent">${S.name} · ${S.date?esc(S.date):'날짜 공개 예정'}</div><div class="dayb">
   <div class="slot"><time>${S.time?esc(S.time):'--:--'}</time><div><b style="font-weight:500">${fs.length}편 연속 상영 · 관객과의 대화</b><p>${tot?'총 상영 시간 약 '+tot+'분':'총 상영 시간 공개 예정'}</p><div class="dots">${fs.map(f=>`<i style="background:${f.c[0]}"></i>`).join('')}</div></div></div>
-  ${fs.map(f=>`<a class="srow" href="#film-${num(f.n)}"><span class="n">${num(f.n)}</span><span>${esc(title(f))}${f.en?`<small> ${esc(f.en)}</small>`:''}</span><span class="r">${rt(f)}</span></a>`).join('')}</div></div>`}).join('');
+  ${fs.map(f=>`<a class="srow" href="#film-${num(f.n)}"><span class="n">${num(f.n)}</span><span>${esc(title(f))}${f.en?`<small> ${esc(f.en)}</small>`:''}</span><span class="r">${rt(f)}</span></a>`).join('')}</div></div>`}).join('');}
+renderSched();
 
 /* 작품 페이지 (#film-01 ~ #film-20) */
 const fp=document.getElementById('fp'),mainEl=document.getElementById('top');
@@ -372,6 +373,31 @@ function route(){
   const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();
 }
 window.addEventListener('hashchange',route);route();
+
+/* ── 구글 시트 연동 ──
+   시트에서 [파일 → 공유 → 웹에 게시 → (탭 선택) → CSV] 로 게시한 링크를 아래에 붙여 넣으면,
+   시트를 고칠 때마다 사이트에 자동 반영돼요. (구글 쪽 캐시 때문에 최대 5분쯤 걸릴 수 있어요)
+   1행은 머리글: 번호, 회차, 감독, 제목(국문), 제목(영문), 러닝타임, 장르, 로그라인, 시놉시스, 연출 의도,
+   주요 스태프, 주요 출연진, 상영 방식, 해상도, 화면비, 프레임레이트, 사운드, 자막, 이미지
+   스태프·출연진은 한 칸에 "촬영: 홍길동 / 조명: 김철수" 처럼 슬래시나 줄바꿈으로 구분. */
+const SHEET_CSV='';
+function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}return rows}
+const COLS={'번호':'n','회차':'s','감독':'d','제목(국문)':'t','제목(영문)':'en','러닝타임':'rt','장르':'g','로그라인':'log','시놉시스':'syn','연출 의도':'note','연출의도':'note','주요 스태프':'staff','주요 출연진':'cast','상영 방식':'fmt','해상도':'res','화면비':'ar','프레임레이트':'fps','사운드':'snd','자막':'sub','이미지':'img'};
+const pairs=v=>String(v||'').split(/\s*(?:\/|\n|·)\s*/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.+?)\s*[:：]\s*(.+)$/);return m?[m[1],m[2]]:['',x]});
+if(SHEET_CSV){fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{
+  const rows=parseCSV(t.replace(/^﻿/,''));if(rows.length<2)return;
+  const head=rows[0].map(h=>COLS[h.replace(/\s+/g,' ').trim()]||null);
+  rows.slice(1).forEach((r,ri)=>{const o={};head.forEach((k,ci)=>{if(k)o[k]=(r[ci]||'').trim()});
+    const n=parseInt(o.n,10)||ri+1,f=FILMS[n-1];if(!f||!Object.values(o).some(Boolean))return;
+    for(const k of ['t','en','d','g','log','syn','note','fmt','res','ar','fps','snd','sub','img'])if(o[k])f[k]=o[k];
+    if(o.rt){const m=o.rt.match(/\d+/);if(m)f.rt=+m[0]}
+    if(o.s){const m=o.s.match(/[12]/);if(m)f.s=+m[0]}
+    if(o.staff)f.staff=pairs(o.staff);if(o.cast)f.cast=pairs(o.cast);});
+  render();renderSched();route();
+}).catch(()=>{})}
 
 /* 메뉴 현재 위치 */
 const links=[...document.querySelectorAll('nav a')];
