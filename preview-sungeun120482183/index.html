@@ -295,10 +295,10 @@ const hall=document.getElementById('hall'),tip=document.getElementById('tip');
 const SPONSORS=[
   {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png'},
   {name:'플레인 아카이브',en:'Plain Archive',role:'후원',url:'https://smartstore.naver.com/plainarchive',logo:'sponsors/plainarchive.png'},
-  {name:'인천 앞바다 첫사이다',en:'',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png'},
+  {name:'인천 앞바다 첫사이다',en:'인천 앞바다 첫사이다',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png'},
   {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:'sponsors/wearwhere.png'}
 ];
-document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)}${p.en?' · '+esc(p.en):''}</small></a>`).join('');
+document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)} · ${esc(p.en||p.name)}</small></a>`).join('');
 document.getElementById('fsp').innerHTML='<span style="color:var(--mute)">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');
 
 /* 상영작 아카이브 */
