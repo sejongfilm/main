@@ -99,12 +99,12 @@ td.n{color:var(--mute);width:3.5em}
 .g p{margin:8px 0 0;color:var(--mute);font-size:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px)}
 .pad{padding:clamp(18px,2.4vw,32px) 16px}
-.spons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.spons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:760px){.spons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sp{aspect-ratio:3/2;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:var(--bg)}
 .sp:hover{border-color:var(--blue)}
 .sp .lg{flex:1;display:grid;place-items:center;font-size:clamp(17px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;text-align:center}
-.sp .lg img{max-width:80%;max-height:56px;object-fit:contain}
-.sp small{font-size:12px;color:var(--mute)}
+.sp .lg{margin-bottom:10px}:root[data-theme=dark] .sp .lg img{filter:invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sp .lg img{filter:invert(1)}}.sp .lg img{max-width:78%;max-height:clamp(48px,7vw,88px);object-fit:contain}
+.sp small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsp{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .fsp a{font-weight:600;color:var(--ink)}
 .slotbox{aspect-ratio:3/2;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px}
@@ -139,7 +139,7 @@ footer{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding:
     <a class="wm" href="#top" aria-label="처음으로"><img src="logo.png" alt="SEJONG WORKSHOP 2 Film Screening"><small>세종대학교 영화제작WS2 상영회 : 20 people, 20 stories</small></a>
     <nav aria-label="주 메뉴">
       <span class="gl"><button type="button" id="vGrid" aria-pressed="true">Grid</button>/<button type="button" id="vList" aria-pressed="false">List</button></span>
-      <a href="#schedule">Schedule</a><a href="#guide">Guide</a><a href="#support">Support</a><a href="#about">About</a>
+      <a href="#schedule">Schedule</a><a href="#guide">Guide</a><a href="#sponsors">Sponsors</a><a href="#about">About</a>
     </nav>
   </div>
 </header>
@@ -195,21 +195,10 @@ footer{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding:
     </div>
   </section>
 
-  <section class="sec two" id="support">
-    <div>
-      <div class="lab">후원·협찬 Support</div>
-      <div class="pad">
-        <p class="lead" style="margin-top:0">이 상영회는 학생들이 직접 기획하고 함께 비용을 모아 준비하고 있어요. 스무 편의 첫 상영을 함께 만들어 주실 후원사와 협찬사를 계속 찾고 있습니다.</p>
-        <div class="acts" style="margin-top:22px"><a class="btn" href="mailto:SEJONGFILM28@gmail.com?subject=%5B%ED%9B%84%EC%9B%90%C2%B7%ED%98%91%EC%B0%AC%20%EB%AC%B8%EC%9D%98%5D%2020%20PEOPLE%2020%20STORIES">후원 문의하기 →</a></div>
-        <p class="note">SEJONGFILM28@gmail.com</p>
-      </div>
-    </div>
-    <div>
-      <div class="lab blue">함께하는 곳 Sponsors</div>
-      <div class="pad">
-        <div class="spons" id="spons"></div>
-        <p class="note">함께해 주셔서 고맙습니다. 후원사와 협찬사는 상영회 현장에도 소개됩니다.</p>
-      </div>
+  <section class="sec" id="sponsors">
+    <div class="lab blue">Sponsors</div>
+    <div class="pad">
+      <div class="spons" id="spons"></div>
     </div>
   </section>
 
@@ -302,11 +291,12 @@ const hall=document.getElementById('hall'),tip=document.getElementById('tip');
 }
 
 
-/* 후원사: 로고 파일이 생기면 logo에 파일 이름을 적어 주세요 (예: 'sponsors/wearwhere.png') */
+/* Sponsors: 로고는 sponsors 폴더에 있어요 */
 const SPONSORS=[
-  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:''},
-  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:''},
-  {name:'ich.firstcider',en:'',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:''}
+  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png'},
+  {name:'플레인 아카이브',en:'Plain Archive',role:'후원',url:'https://smartstore.naver.com/plainarchive',logo:'sponsors/plainarchive.png'},
+  {name:'인천 앞바다 첫사이다',en:'',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png'},
+  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:'sponsors/wearwhere.png'}
 ];
 document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)}${p.en?' · '+esc(p.en):''}</small></a>`).join('');
 document.getElementById('fsp').innerHTML='<span style="color:var(--mute)">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');
@@ -398,7 +388,7 @@ window.addEventListener('hashchange',route);route();
    머리글에 '제목(국문)', '러닝타임', '시놉시스' 같은 단어가 들어 있으면 알아서 맞는 칸에 들어가요.
    타임스탬프·이메일·연락처·학번 열은 사이트에 표시하지 않아요. '번호'·'회차' 열이 있으면 그 값을 따릅니다.
    스태프·출연진은 한 칸에 "촬영: 홍길동 / 조명: 김철수" 처럼 슬래시나 줄바꿈으로 구분. */
-const SHEET_CSV='https://docs.google.com/spreadsheets/d/1vJuBGo3Yn6QtAlMGWBdBKhQEyW0s2xRskYiz0Tr5UEs/gviz/tq?tqx=out:csv';  /* '상영회 사이트 정리' 시트의 첫 탭 */
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/19DEIhBzp_LLd4zD3Lty315jmBAfXQr0G/gviz/tq?tqx=out:csv&gid=987371194';  /* 내용 업데이트 시트 (gid=987371194 탭) */
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
   if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
   else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
@@ -421,7 +411,7 @@ if(SHEET_CSV){fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.
 /* 메뉴 현재 위치 */
 const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['films','schedule','guide','support','about'].forEach(id=>io.observe(document.getElementById(id)));
+['films','schedule','guide','sponsors','about'].forEach(id=>io.observe(document.getElementById(id)));
 }
 </script>
 </body>
