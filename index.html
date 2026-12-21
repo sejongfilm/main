@@ -47,7 +47,8 @@ a{color:#111111}a:hover{color:#555555}
 .marq .tr{display:inline-flex;animation:mq 60s linear infinite;padding-block:11px}.marq span{padding-inline:1.4em}
 @keyframes mq{to{transform:translateX(-50%)}}
 .ttl{position:relative;display:block;width:clamp(260px,48vw,680px);aspect-ratio:var(--ar)}
-.ttl .sg{position:absolute;display:block;transform-origin:50% 90%;animation:tada .75s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*65ms + 2.2s) both}
+.ttl .sg{position:absolute;display:block;transform-origin:50% 80%;animation:tada .75s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*65ms + 2.2s) both,boil .42s steps(1) calc(var(--i)*-130ms + 3.4s) infinite}
+@keyframes boil{0%{transform:rotate(-2.4deg) translate(0,1.5%)}33%{transform:rotate(1.8deg) translate(1.5%,-1.5%)}66%{transform:rotate(-.8deg) translate(-1.5%,.5%) scale(1.02)}}
 @keyframes tada{0%{transform:translateY(60%) scale(.2) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
 .tag{font:500 clamp(16px,1.6vw,20px)/1.6 'Noto Sans KR',sans-serif;color:#111;letter-spacing:-.02em}.tag b{font-weight:600;color:#0000e6}
 @media(prefers-reduced-motion:reduce){.marq .tr,.ttl .sg{animation:none}}
