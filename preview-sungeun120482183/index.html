@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>걱정 마, 우린 준비됐어! — 세종대학교 영화제작WS2 상영회</title>
 <meta name="description" content="세종대학교 영화제작WS2 상영회 <걱정 마, 우린 준비됐어!> — 처음으로 함께한 스무 편의 영화, 스무 명의 시선">
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+<link rel="icon" type="image/png" href="favicon.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,16 +29,13 @@ button{font:inherit;color:inherit}
 /* 흐르는 띠 */
 .marq{display:block;background:#0000e6;color:#fff;overflow:hidden;white-space:nowrap;font-size:clamp(12px,1.1vw,14px);letter-spacing:.04em}
 .marq:hover{color:#fff}
-.marq .tr{display:inline-flex;animation:mq 38s linear infinite;padding-block:11px}
+.marq .tr{display:inline-flex;animation:mq 60s linear infinite;padding-block:10px}
 .marq span{padding-inline:1.4em}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* 머리 */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;padding-block:14px}
-.wm{display:flex;align-items:center;gap:14px}
-.wm img{display:block;height:clamp(34px,3.4vw,48px);width:auto}
-:root[data-theme=dark] .wm img{filter:invert(1)}
-.wm b{font-weight:600;font-size:clamp(15px,1.4vw,18px);letter-spacing:-.02em;padding-block:8px}
+
 nav{display:flex;flex-wrap:wrap;gap:4px clamp(16px,2.4vw,40px);font-size:clamp(15px,1.5vw,20px)}
 nav a{padding:6px 0;position:relative}
 nav a[aria-current]{color:var(--blue)}
@@ -60,13 +59,12 @@ h3{font-size:18px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 /* 첫 화면 */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.4vw,36px);align-items:stretch}
-.hl{background:var(--sky);border:1px solid var(--line);padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,2.4vw,28px)}
+
 .htop{grid-column:1/-1;padding:clamp(8px,1.4vw,20px) 0 clamp(6px,1vw,14px)}
 .kick{margin:0 0 clamp(10px,1.4vw,18px);font-size:13px;letter-spacing:.06em;color:var(--blue);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .slogan{position:relative;width:100%;aspect-ratio:var(--ar);margin:0;cursor:default}
-.slogan .sg{position:absolute;display:block;transform-origin:50% 90%;animation:pop .7s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*70ms + .15s) both,boil 1.2s steps(1) calc(var(--i)*70ms + 1.2s) infinite}
-.slogan:hover .sg{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both,hop .55s ease calc(var(--i)*45ms) both}
-@keyframes pop{from{transform:translateY(40%) scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.slogan .sg{position:absolute;display:block;transform-origin:50% 90%;animation:pop .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*50ms + .1s) both}
+@keyframes pop{from{transform:translateY(24%);opacity:0}to{transform:none;opacity:1}}
 @keyframes boil{0%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg) translateY(-1px)}}
 @keyframes hop{0%,100%{transform:none}40%{transform:translateY(-14%) rotate(-4deg)}70%{transform:translateY(3%) scale(1.04,.96)}}
 .tag{margin:0;font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.35;text-wrap:balance}
@@ -167,18 +165,69 @@ footer a:hover{color:#fff;text-decoration:underline}
 .ft .dim{opacity:.75}
 .fsp{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .fsp a{font-weight:600}
-.grain{position:fixed;top:-20%;left:-20%;width:140%;height:140%;pointer-events:none;z-index:50;opacity:.07;animation:gr .5s steps(1) infinite}
+.grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:.04}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 @media(max-width:1000px){.hero,.two,.days,.fph,.about .wrapb{grid-template-columns:minmax(0,1fr)}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}.fpart{padding:4% 18%}.guide{grid-template-columns:repeat(2,minmax(0,1fr))}.spons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card .lab{font-size:14px;padding:8px 0}.card .box{padding:3.5%}.cap{font-size:11px}.cap .sw{display:none}.guide{grid-template-columns:minmax(0,1fr)}.search{width:100%}.slot time{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.marq .tr,.slogan .sg,.slogan:hover .sg,.ball,.grain{animation:none!important}html{scroll-behavior:auto}}
+
+/* 머리 로고: 큰 제목이 화면 밖으로 나가면 작은 제목이 튀어나온다 */
+.wm{display:flex;align-items:center;gap:12px;min-height:44px}
+.wm .mk{width:40px;height:40px;display:block;transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+
+:root[data-theme=dark] .wm .mk{filter:invert(1)}
+.htitle{position:relative;display:block;height:clamp(20px,2.2vw,28px);aspect-ratio:var(--ar);visibility:hidden}
+.htitle .sg{position:absolute;display:block;opacity:0;transform-origin:50% 90%}
+header.on .htitle{visibility:visible}
+header.on .htitle .sg{animation:pop .45s cubic-bezier(.2,.8,.2,1) calc(var(--i)*30ms) both}
+:root[data-theme=dark] .htitle .sg{filter:invert(1)}
+/* 큰 제목 옆 불가사리 스티커 */
+.htop{position:relative}
+.sticker{position:absolute;right:clamp(-6px,-.5vw,0px);top:clamp(-14px,-1vw,-4px);width:clamp(64px,9vw,136px);height:auto;transform-origin:50% 55%;animation:stk 1s cubic-bezier(.2,1.6,.4,1) 1s both,spin 24s linear 2s infinite;pointer-events:none;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.18))}
+@keyframes stk{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 첫 화면 아래쪽: 문구 + 입장권 */
+.hl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:end}
+.hcopy{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px)}
+.ticket{border:1px solid var(--line);padding:18px 20px;font-size:14px;background:var(--bg)}
+.tk-h,.tk-f{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.08em}
+.tk-h{color:var(--blue);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:12px;font-weight:600}
+.tk-f{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px;color:var(--mute)}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.ticket dt{color:var(--mute)}.ticket dd{margin:0}
+@media(max-width:1000px){.hl{grid-template-columns:minmax(0,1fr)}.ticket{max-width:440px}}
+.hl{align-self:center}
+@media(max-width:600px){.kick{flex-direction:column;gap:2px}.kick span:last-child{margin-right:0}}
+@media(max-width:600px){.htitle{height:18px}.wm{gap:8px}.wm .mk{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.sticker,header.on .htitle .sg{animation:none!important;opacity:1}}
+
+/* 머리: 제목만 */
+.wm{display:flex;align-items:center;min-height:44px}
+.htitle{position:relative;display:block;height:clamp(22px,2.3vw,30px);aspect-ratio:var(--ar);visibility:visible}
+.htitle .sg{position:absolute;display:block;opacity:1}
+header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*40ms) both}
+:root[data-theme=dark] .htitle .sg{filter:invert(1)}
+/* 첫 화면: 옅은 파랑 판 + 스크린 */
+.hl{background:var(--sky);border:1px solid var(--line);padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:clamp(18px,2.4vw,28px);align-self:stretch}
+.hl .kick{justify-content:space-between}
+.hl .tag{font-size:clamp(30px,4vw,56px);line-height:1.15;letter-spacing:-.035em}
+/* 짜잔: 큰 제목이 튀어나왔다가 사라진다 */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:6vw;transition:opacity .6s ease,visibility .6s}
+#intro .slogan{width:min(92vw,1500px);position:relative;aspect-ratio:var(--ar);transition:transform .6s cubic-bezier(.6,0,.4,1)}
+#intro .sg{position:absolute;display:block;transform-origin:50% 90%;animation:tada .75s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*65ms + .2s) both}
+@keyframes tada{0%{transform:translateY(60%) scale(.2) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+#intro.out{opacity:0;visibility:hidden}
+#intro.out .slogan{transform:scale(1.08)}
+:root[data-theme=dark] #intro .sg{filter:invert(1)}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
-<a class="marq" href="#schedule" aria-label="걱정 마, 우린 준비됐어! 상영 일정 보기"><span class="tr" aria-hidden="true"><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027년 1월 · 세종 아트홀 혼</span><span>✶</span><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027년 1월 · 세종 아트홀 혼</span><span>✶</span></span></a>
-<header>
+<div id="intro" aria-hidden="true"><div class="slogan" style="--ar:7.3623"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></div></div>
+<a class="marq" href="#schedule" aria-label="상영 일정 보기"><span class="tr" aria-hidden="true"><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span></span></a>
+<header id="hdr">
   <div class="wrap hd">
-    <a class="wm" href="#top" aria-label="처음으로"><b>세종대학교 영화제작WS2 상영회</b></a>
+    <a class="wm" href="#top" aria-label="걱정 마, 우린 준비됐어! 처음으로"><span class="htitle" style="--ar:7.3623" aria-hidden="true"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></span></a>
     <nav aria-label="주 메뉴">
       <a href="#films">Films</a><a href="#schedule">Schedule</a><a href="#guide">Guide</a><a href="#sponsors">Sponsors</a><a href="#about">About</a>
     </nav>
@@ -187,15 +236,12 @@ footer a:hover{color:#fff;text-decoration:underline}
 
 <main id="top" class="wrap">
   <section class="hero">
-    <div class="htop">
-      <p class="kick"><span>SEJONG WORKSHOP 2 FILM SCREENING</span><span>2027 · 세종 아트홀 혼</span></p>
-      <h1 class="slogan" aria-label="걱정 마, 우린 준비됐어!" style="--ar:7.3623"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></h1>
-    </div>
     <div class="hl">
-      <p class="tag">처음으로 함께한 <b>스무 편의 영화</b>,<br><b>스무 명의 시선</b></p>
+      <p class="kick"><span>세종대학교 영화제작WS2 상영회</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span></p>
+      <h1 class="tag">처음으로 함께한 <b>스무 편의 영화</b>,<br><b>스무 명의 시선</b></h1>
       <p class="lead">한 학기 동안 서로의 촬영장에서 스태프가 되어 준 스무 명이, 각자의 첫 이야기를 들고 관객 앞에 섭니다. 세종대학교 영화제작WS2 상영회에 초대합니다.</p>
       <dl class="meta">
-        <dt>일정</dt><dd>2027년 1월 · 날짜 공개 예정</dd>
+        <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토)</dd>
         <dt>장소</dt><dd>세종 아트홀 혼</dd>
         <dt>상영작</dt><dd>스무 편의 단편 · 2회차</dd>
       </dl>
@@ -222,7 +268,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 
   <section class="sec" id="schedule">
     <div class="lab">상영시간표 Schedule</div>
-    <p class="note" style="padding:0 16px">총 2회차로 나누어 상영합니다. 날짜와 시간은 확정되는 대로 업데이트됩니다.</p>
+    <p class="note" style="padding:0 16px">총 2회차로 나누어 상영합니다. 1회차는 1월 15일(금), 2회차는 1월 16일(토)이에요. 상영 시간은 곧 공개됩니다.</p>
     <div class="days" id="days"></div>
   </section>
 
@@ -269,6 +315,10 @@ footer a:hover{color:#fff;text-decoration:underline}
 <svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 
 <script>
+/* 짜잔 인트로 */
+{const it=document.getElementById('intro');if(it){const skip=/^#film-/.test(location.hash)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hd=document.getElementById('hdr');const end=()=>{it.classList.add('out');setTimeout(()=>{it.remove();hd&&hd.classList.add('on')},350);setTimeout(()=>it.remove(),700)};
+  if(skip)it.remove();else{document.documentElement.style.overflow='hidden';const t=setTimeout(fin,2300);function fin(){clearTimeout(t);document.documentElement.style.overflow='';end()}it.addEventListener('click',fin)}}}
 {
 /* ── 상영작 정보: 확정되면 여기만 고치면 돼요 ──
    t: 제목, d: 감독, rt: 러닝타임(분), g: 장르, s: 회차(1~4), syn: 시놉시스 */
@@ -351,7 +401,7 @@ window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,box=im.parentN
   const t=trimOf(im),cx0=t[0]*W,cy0=t[1]*H,cw=(t[2]-t[0])*W,ch=(t[3]-t[1])*H,k=Math.max(bw/cw,bh/ch),vw=bw/k,vh=bh/k;
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const sx=cl(+im.dataset.fx*W-vw/2,cx0,cx0+cw-vw),sy=cl(+im.dataset.fy*H-vh/2,cy0,cy0+ch-vh);
   Object.assign(im.style,{inset:'auto',left:(-sx*k/bw*100)+'%',top:(-sy*k/bh*100)+'%',width:(W*k/bw*100)+'%',height:(H*k/bh*100)+'%',maxWidth:'none',objectFit:'fill'})};
-const SESS=[{name:'1회차',date:'',time:''},{name:'2회차',date:'',time:''}];  /* date: '1월 ○일(토)', time: '14:00' 처럼 입력 */
+const SESS=[{name:'1회차',date:'1월 15일(금)',time:''},{name:'2회차',date:'1월 16일(토)',time:''}];  /* date: '1월 ○일(토)', time: '14:00' 처럼 입력 */
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const num=n=>String(n).padStart(2,'0');
@@ -388,7 +438,7 @@ const sw=f=>`<span class="sw" aria-hidden="true"><i style="background:${f.c[0]}"
 /* 영화관 그림 */
 const hall=document.getElementById('hall'),tip=document.getElementById('tip');
 {
-  let s=`<rect x="170" y="14" width="420" height="150" fill="#f0f0f0"/><polygon points="170,164 590,164 400,470 360,470" fill="#f0f0f0" opacity=".06"/><image href="slogan/line.png" x="200" y="64" width="360" height="49"/>`;
+  let s=`<rect x="170" y="14" width="420" height="150" fill="#f0f0f0"/><image href="slogan/line.png" x="200" y="64" width="360" height="49"/><polygon points="170,164 590,164 400,470 360,470" fill="#f0f0f0" opacity=".06"/>`;
   const rows=[{y:232,w:46,h:20,gap:22},{y:284,w:54,h:24,gap:26},{y:342,w:62,h:27,gap:30},{y:408,w:70,h:30,gap:34}];
   rows.forEach((rw,ri)=>{
     const total=5*rw.w+4*rw.gap,x0=380-total/2;
