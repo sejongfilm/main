@@ -95,9 +95,9 @@ h3{font-size:18px}
 .card .lab::before{display:none}
 .card .lab .no{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .card:hover .lab{color:var(--blue)}
-.card .box{aspect-ratio:1/1;display:grid;place-items:center;padding:12%;transition:background .2s}
+.card .box{aspect-ratio:4/5;display:grid;place-items:center;padding:3.5%;transition:background .2s}
 .card:hover .box{background:#0000e6}
-.card .art{height:100%;aspect-ratio:4/5;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.card .art{width:100%;height:100%;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
 .card:hover .art{transform:rotate(-2deg) scale(1.03)}
 .card svg,.fpart svg{display:block;width:100%;height:100%}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 2px 0;font-size:13px;color:var(--mute)}
@@ -150,7 +150,7 @@ td.n{color:var(--mute);width:3.5em}
 #fp{padding-block:28px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .fph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,40px)}
-.fpart{display:grid;place-items:center;padding:10%}.fpart .art{width:100%;aspect-ratio:4/5}
+.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:4/5}
 .fpt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2.4vw,28px) 0}
 .en{margin:10px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--mute)}
 .logl{font-size:clamp(19px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;margin:0;max-width:30em}
@@ -169,8 +169,8 @@ footer a:hover{color:#fff;text-decoration:underline}
 .fsp a{font-weight:600}
 .grain{position:fixed;top:-20%;left:-20%;width:140%;height:140%;pointer-events:none;z-index:50;opacity:.07;animation:gr .5s steps(1) infinite}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-@media(max-width:1000px){.hero,.two,.days,.fph,.about .wrapb{grid-template-columns:minmax(0,1fr)}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}.fpart{padding:8% 24%}.guide{grid-template-columns:repeat(2,minmax(0,1fr))}.spons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card .lab{font-size:14px;padding:8px 0}.card .box{padding:10%}.cap{font-size:11px}.cap .sw{display:none}.guide{grid-template-columns:minmax(0,1fr)}.search{width:100%}.slot time{font-size:22px}}
+@media(max-width:1000px){.hero,.two,.days,.fph,.about .wrapb{grid-template-columns:minmax(0,1fr)}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}.fpart{padding:4% 18%}.guide{grid-template-columns:repeat(2,minmax(0,1fr))}.spons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card .lab{font-size:14px;padding:8px 0}.card .box{padding:3.5%}.cap{font-size:11px}.cap .sw{display:none}.guide{grid-template-columns:minmax(0,1fr)}.search{width:100%}.slot time{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.marq .tr,.slogan .sg,.slogan:hover .sg,.ball,.grain{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -282,8 +282,13 @@ const PAL=[['#E8432B','#111111'],['#2F4BFF','#F2EEE6'],['#F2C230','#111111'],['#
 const FILM_COUNT=21;  /* 목록에 보여 줄 작품 수 (스무 편 + 1편). 좌석 그림은 앞의 20편만 */
 const newFilm=i=>({n:i+1,t:'',en:'',d:'',rt:null,rtx:'',g:'',s:i<10?1:2,log:'',syn:'',note:'',staff:[],cast:[],fmt:'',res:'',ar:'',fps:'',snd:'',sub:'',img:'',c:PAL[i%PAL.length]});
 const FILMS=Array.from({length:FILM_COUNT},(_,i)=>newFilm(i));
-/* 포스터: 구글 드라이브 'poster thumnails' 폴더 사진 (번호: [파일 ID, 인물 중심 가로 위치, 세로 위치] 0~1)
-   새 사진을 넣으려면 드라이브 공유 링크의 /d/ 뒤 ID를 적거나, 시트의 '포스터' 열에 링크를 붙이세요 */
+/* ── 포스터 자동 연동 ──
+   1) FOLDER_API: 구글 드라이브 'poster thumnails' 폴더 목록을 주는 Apps Script 웹 앱 주소.
+      폴더에 사진을 넣으면 파일 이름(제목·감독 이름·번호)으로 작품을 찾아 자동으로 붙어요.
+   2) 인물 중심 맞춤: 처음 보는 사진은 브라우저가 사람을 찾아 4:5 칸 가운데로 맞추고, 결과를 기억해요.
+   3) 시트에 '포스터' 열이 있으면 그 링크가 가장 우선이에요.
+   아래 POSTERS는 Apps Script가 없을 때 쓰는 기본값이고, 숫자는 미리 맞춰 둔 인물 위치(가로, 세로 0~1)예요. */
+const FOLDER_API='https://script.google.com/macros/s/AKfycbz-m0qoDp5-GY6M_UlkaGOyF9vGatPoW8RcHtKXQwq2S0TknPtcyPN3dqS6PiVtvcln/exec';  /* poster thumnails 폴더 목록 (Apps Script) */
 const POSTERS={
   1:['1IOQSk2ddoB9N1ejxxI225t3lqEoBrHsK',.30,.45],   /* 매직카펫라이드 */
   2:['1c3hihgMAuvYGNUZ3ocAP6g1E_2GTpyT7',.50,.55],   /* 긍지 높은 마법소녀 쵸우카 */
@@ -300,10 +305,52 @@ const POSTERS={
   19:['1Yuloj5auwmlmmBiVHx7MoKQC2FBivY69',.47,.40],  /* 그리고, 들러리 */
   20:['1285EFj3I6C4f_BL1bFIKeslZaGRjtRC4',.28,.60]   /* 카덴차 */
 };
-for(const [n,[id,fx,fy]] of Object.entries(POSTERS)){const f=FILMS[n-1];if(f){f.img='https://drive.google.com/file/d/'+id+'/view';f.fx=fx;f.fy=fy}}
-/* 4:5 칸 안에서 인물 중심이 가운데 오도록 자르기 */
-window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,bw=im.clientWidth,bh=im.clientHeight;if(!W||!bw)return;const k=Math.max(bw/W,bh/H),iw=W*k,ih=H*k;
-  const ax=(c,img,box)=>img-box<1?50:Math.max(0,Math.min(100,(c*img-box/2)/(img-box)*100));im.style.objectPosition=`${ax(+im.dataset.fx,iw,bw)}% ${ax(+im.dataset.fy,ih,bh)}%`};
+const FOCAL={};for(const [n,[id,fx,fy]] of Object.entries(POSTERS))FOCAL[id]=[fx,fy];
+const driveId=u=>(String(u||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/)||[])[1]||'';
+function setImg(f,url,src){f.img=url;f.imgSrc=src;const id=driveId(url);let p=FOCAL[id];if(!p&&id){try{p=JSON.parse(localStorage.getItem('focal:'+id)||'null')}catch(e){}}f.fx=p?p[0]:undefined;f.fy=p?p[1]:undefined}
+for(const [n,[id]] of Object.entries(POSTERS)){const f=FILMS[n-1];if(f)setImg(f,'https://drive.google.com/file/d/'+id+'/view','default')}
+
+/* 파일 이름 ↔ 작품 짝짓기 */
+const nrm=x=>String(x||'').toLowerCase().replace(/\.[a-z0-9]{2,5}$/,'').replace(/[(（][^)）]*[)）]/g,'').replace(/(스틸\s*컷|스틸|still|포스터|poster|썸네일|thumbnail|thumb)\s*_?\d*/gi,'').replace(/[^0-9a-z가-힣]/g,'');
+function nameScore(f,file){const nm=nrm(file);if(!nm)return 0;let sc=0;const t=nrm(f.t);
+  if(t){if(nm.includes(t))sc=1;else if(t.length>1){const bg=[];for(let i=0;i<t.length-1;i++)bg.push(t.slice(i,i+2));sc=bg.filter(b=>nm.includes(b)).length/bg.length}}
+  const d=nrm(f.d);if(d.length>=2&&nm.includes(d))sc=Math.max(sc,f.t?Math.min(1,sc+.3):.8);
+  const m=String(file).match(/^\s*(\d{1,2})(?!\d)/);if(m&&+m[1]===f.n)sc=1;return sc}
+function matchFolder(files){const pairs=[];FILMS.forEach(f=>{if(f.imgSrc==='sheet')return;files.forEach(x=>{const sc=nameScore(f,x.name);if(sc>=.55)pairs.push([sc,f,x])})});
+  pairs.sort((a,b)=>b[0]-a[0]);const doneF=new Set(),doneX=new Set();
+  for(const [,f,x] of pairs){if(doneF.has(f)||doneX.has(x.id))continue;doneF.add(f);doneX.add(x.id);setImg(f,'https://drive.google.com/file/d/'+x.id+'/view','folder')}}
+
+/* 사람 찾기 (처음 보는 사진만, 한 번) */
+let detP=null;
+function detector(){return detP||(detP=(async()=>{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';const m=await import(V+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  return m.ObjectDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite'},runningMode:'IMAGE',scoreThreshold:.3,categoryAllowlist:['person']})})().catch(()=>null))}
+function pickFocal(ds,W,H){const P=ds.map(d=>{const b=d.boundingBox,a=b.width*b.height/(W*H),s=d.categories[0].score;return{x:(b.originX+b.width/2)/W,y:(b.originY+b.height*(a>.5?.5:.2))/H,w:a*s}}).sort((p,q)=>q.w-p.w);
+  if(!P.length)return[.5,.45];const p=P[0],q=P[1];if(q&&q.w>p.w*.6&&Math.abs(q.x-p.x)<.4)return[(p.x+q.x)/2,(p.y+q.y)/2];return[p.x,p.y]}
+async function autoFocal(f){const id=driveId(f.img);if(!id)return;const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
+  await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src='https://lh3.googleusercontent.com/d/'+id+'=w640'});
+  const od=await detector();if(!od)return;const p=pickFocal(od.detect(im).detections,im.naturalWidth,im.naturalHeight).map(v=>+v.toFixed(3));
+  f.fx=p[0];f.fy=p[1];try{localStorage.setItem('focal:'+id,JSON.stringify(p))}catch(e){}
+  document.querySelectorAll(`img[data-n="${f.n}"]`).forEach(el=>{el.dataset.fx=p[0];el.dataset.fy=p[1];fp(el)})}
+let focalRun=false;
+async function scheduleFocal(){if(focalRun)return;focalRun=true;await new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:2000}));
+  for(const f of FILMS)if(f.img&&f.fx===undefined){try{await autoFocal(f)}catch(e){}}focalRun=false}
+
+/* 위아래·양옆 검은 띠 찾기 → 사진 부분만 [x0,y0,x1,y1] (0~1) */
+function trimOf(im){const id=im.dataset.id||'';if(im._trim)return im._trim;let t=null;
+  if(id){try{t=JSON.parse(localStorage.getItem('trim2:'+id)||'null')}catch(e){}}
+  if(!t){t=[0,0,1,1];if(im.crossOrigin){try{const w=160,h=Math.max(1,Math.round(w*im.naturalHeight/im.naturalWidth)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+      const L=(i)=>d[i]*.299+d[i+1]*.587+d[i+2]*.114;
+      const rowBar=y=>{let mx=0,sm=0;for(let i=0;i<w;i++){const v=L((y*w+i)*4);mx=Math.max(mx,v);sm+=v}return mx<28&&sm/w<12};
+      const colBar=X=>{let mx=0,sm=0;for(let j=0;j<h;j++){const v=L((j*w+X)*4);mx=Math.max(mx,v);sm+=v}return mx<28&&sm/h<12};
+      let y0=0,y1=h-1,x0=0,x1=w-1;while(y0<h*.35&&rowBar(y0))y0++;while(y1>h*.65&&rowBar(y1))y1--;while(x0<w*.35&&colBar(x0))x0++;while(x1>w*.65&&colBar(x1))x1--;if(!(x0>0&&x1<w-1&&Math.abs(x0-(w-1-x1))<=3)){x0=0;x1=w-1}
+      const pad=1;t=[x0?(x0+pad)/w:0,y0?(y0+pad)/h:0,x1<w-1?(x1-pad+1)/w:1,y1<h-1?(y1-pad+1)/h:1].map(v=>+v.toFixed(4));
+      if(id)try{localStorage.setItem('trim2:'+id,JSON.stringify(t))}catch(e){}}catch(e){}}}
+  return im._trim=t}
+/* 4:5 칸 안에서 검은 띠를 빼고, 인물 중심이 가운데 오도록 자르기 */
+window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,box=im.parentNode,bw=box.clientWidth,bh=box.clientHeight;if(!W||!bw||!bh)return;
+  const t=trimOf(im),cx0=t[0]*W,cy0=t[1]*H,cw=(t[2]-t[0])*W,ch=(t[3]-t[1])*H,k=Math.max(bw/cw,bh/ch),vw=bw/k,vh=bh/k;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const sx=cl(+im.dataset.fx*W-vw/2,cx0,cx0+cw-vw),sy=cl(+im.dataset.fy*H-vh/2,cy0,cy0+ch-vh);
+  Object.assign(im.style,{inset:'auto',left:(-sx*k/bw*100)+'%',top:(-sy*k/bh*100)+'%',width:(W*k/bw*100)+'%',height:(H*k/bh*100)+'%',maxWidth:'none',objectFit:'fill'})};
 const SESS=[{name:'1회차',date:'',time:''},{name:'2회차',date:'',time:''}];  /* date: '1월 ○일(토)', time: '14:00' 처럼 입력 */
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -319,7 +366,8 @@ function rnd(seed){let s=seed*9301+49297;return()=>(s=(s*9301+49297)%233280)/233
 function imgURL(u){u=String(u||'').trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/)||u.match(/docs\.google\.com\/.*\/d\/([\w-]{20,})/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w1200`:u}
 function art(f,id){
   if(f.img){const keep=f.img;f.img='';const svg=art(f,id);f.img=keep;
-    return `<div style="position:relative;width:100%;height:100%">${svg}<img src="${esc(imgURL(f.img))}" alt="${esc(title(f))} 포스터" loading="lazy" referrerpolicy="no-referrer" data-fx="${f.fx??.5}" data-fy="${f.fy??.4}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onload="fp(this)" onerror="this.remove()"></div>`}
+    const u=imgURL(f.img),dz=/googleusercontent\.com/.test(u);
+    return `<div style="position:relative;width:100%;height:100%;overflow:hidden">${svg}<img src="${esc(u)}"${dz?' crossorigin="anonymous"':''} data-id="${esc(driveId(f.img))}" alt="${esc(title(f))} 포스터" loading="lazy" referrerpolicy="no-referrer" data-n="${f.n}" data-fx="${f.fx??.5}" data-fy="${f.fy??.45}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onload="fp(this)" onerror="this.remove()"></div>`}
   const r=rnd(f.n*7+3),[A,B]=f.c,W=200,H=250,dark=['#1A1A1A','#3A3A3A','#2B2D6E','#111111'].includes(A);
   const third=dark?'#F2EEE6':'#111111';let out='';
   const k=2+Math.floor(r()*2);
@@ -466,18 +514,20 @@ const colKey=h=>{h=String(h||'').replace(/\s+/g,' ').trim();if(/타임스탬프|
 const pairs=v=>{v=String(v||'').trim();if(!v)return[];let parts=v.split(/\s*(?:\/|\n|·|,|，)\s*/);
   if(parts.length===1&&/^[가-힣]{2,4}(\s+[가-힣]{2,4})+$/.test(v))parts=v.split(/\s+/);
   return parts.map(x=>x.trim()).filter(Boolean).map(x=>{let m=x.match(/^(.+?)\s*[:：]\s*(.+)$/);if(m)return[m[1],m[2]];m=x.match(/^(.+?)\s*[(（](.+?)[)）]$/);return m?[m[2],m[1]]:['',x]})};
-if(SHEET_CSV){fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{
+const sheetP=!SHEET_CSV?Promise.resolve():fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{
   const rows=parseCSV(t.replace(/^﻿/,''));if(rows.length<2)return;
   const head=[],used=new Set();rows[0].forEach(h=>{const k=colKey(h);head.push(k&&!used.has(k)?(used.add(k),k):null)});
   let cnt=0;rows.slice(1).forEach((r,ri)=>{const o={};head.forEach((k,ci)=>{if(k)o[k]=(r[ci]||'').trim()});
     if(!(o.t||o.d)||/예시/.test((o.t||'')+(o.d||'')))return;cnt++;const no=parseInt(o.no,10),idx=no>0&&no<100?no:cnt;
     while(FILMS.length<idx)FILMS.push(newFilm(FILMS.length));const f=FILMS[idx-1];
-    if(o.img){f.fx=undefined;f.fy=undefined}for(const k of ['t','en','d','g','log','syn','note','fmt','res','ar','fps','snd','sub','img'])if(o[k])f[k]=o[k];
+    if(o.img)setImg(f,o.img,'sheet');for(const k of ['t','en','d','g','log','syn','note','fmt','res','ar','fps','snd','sub'])if(o[k])f[k]=o[k];
     if(o.rt){f.rtx=o.rt;const m=o.rt.match(/(\d+)\s*분(?:\s*(\d+)\s*초)?/)||o.rt.match(/(\d+)/);if(m)f.rt=+m[1]+(m[2]?+m[2]/60:0)}
     if(o.s){const m=o.s.match(/[12]/);if(m)f.s=+m[0]}
     if(o.staff)f.staff=pairs(o.staff);if(o.cast)f.cast=pairs(o.cast);});
   render();renderSched();route();
-}).catch(()=>{})}
+}).catch(()=>{});
+const folderP=!FOLDER_API?Promise.resolve(null):fetch(FOLDER_API,{cache:'no-store'}).then(r=>r.json()).then(j=>j.files||[]).catch(()=>null);
+Promise.all([sheetP,folderP]).then(([,files])=>{if(files&&files.length){matchFolder(files);render();renderSched();route()}scheduleFocal()});
 
 /* 메뉴 현재 위치 */
 const links=[...document.querySelectorAll('header nav a')];
