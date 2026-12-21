@@ -428,7 +428,7 @@ const SPONSORS=[
 ];
 document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');}
 /* ── 예약 ── */
-{const SESS=window.__SESS||[],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const BOOK_API='https://script.google.com/macros/s/AKfycby2UNOx2CEsCV5_t9mvSWUVQdaXEW8nixS0WaEeKgDo2bk_LPD9KB2xPLSix4eAeXQ/exec';  /* 예약 Apps Script 웹 앱 주소 (…/exec) */
+{const SESS=window.__SESS||[],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const BOOK_API='https://script.google.com/macros/s/AKfycbzz_KI06SwAWNcPd8nkdqQKDuPT8lmFO5nfKw8EBz87GSzkKYL7JkgBT9TqyUr4trQ6Mg/exec';  /* 예약 Apps Script 웹 앱 주소 (…/exec) */
  const $=id=>document.getElementById(id),list=$('sessList'),form=$('bk'),msg=$('bMsg'),btn=$('bSubmit'),map=$('seatMap'),selTx=$('seatSel'),done=$('bDone');let SEAT={blocks:['A','B'],rows:7,cols:5},picked=[];
  const seatName=id=>{const m=/^(\d+)-(\d+)$/.exec(id);return m?`${m[1]}열 ${m[2]}번`:id};
  let sess=SESS.map((S,i)=>({id:'S'+(i+1),name:S.name,date:S.date?'2027. '+S.date.replace('월 ','. ').replace('일','').replace(/\(.\)/,m=>' '+m):'',time:S.time||'시간 공개 예정',cap:70,left:70,open:false,taken:[]})),max=2,sid='',n=1,live=false;
