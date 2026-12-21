@@ -224,6 +224,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 /* 오시는 길 창 */
 .way{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.5);backdrop-filter:blur(3px);display:grid;place-items:center;padding:clamp(10px,3vw,32px);opacity:0;transition:opacity .35s}
 .way.on{opacity:1}
+.way[hidden]{display:none}
 .wayc{background:var(--bg);color:var(--ink);border:1px solid #111;width:min(1040px,100%);max-height:min(92vh,920px);display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
 .way.on .wayc{transform:none}
 .wayb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);flex:1;min-height:0;overflow:auto}
