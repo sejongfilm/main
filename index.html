@@ -1,698 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>걱정 마, 우린 준비됐어! — 세종대학교 영화제작WS2 상영회</title>
-<meta name="description" content="세종대학교 영화제작WS2 상영회 <걱정 마, 우린 준비됐어!> — 처음으로 함께한 스무 편의 영화, 스무 명의 시선">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-<link rel="icon" type="image/png" href="/favicon.png?v=11">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=11">
+<title>걱정 마, 우린 준비됐어! — 2027.1.4 오픈 예정</title>
+<meta name="description" content="세종대학교 영화제작WS2 상영회 <걱정 마, 우린 준비됐어!> 공식 사이트가 2027년 1월 4일에 열립니다.">
+<meta property="og:title" content="걱정 마, 우린 준비됐어! — 세종대학교 영화제작WS2 상영회">
+<meta property="og:description" content="처음으로 함께한 스무 편의 영화, 스무 명의 시선 — 2027.1.4 OPEN">
+<meta property="og:image" content="https://sejongfilm.com/favicon.png">
+<meta property="og:url" content="https://sejongfilm.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+KR:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-/* VOICE: 첫 상영을 앞둔 들뜬 목소리. 담담한 아카이브 위에 큰 소리 한 번.
-   IDEA: 상영관 매표소 간판 — 파란 글자가 하나씩 튀어 올라 "걱정 마, 우린 준비됐어!"를 외친다.
-   PICTURE: 꿈틀대는 파란 타이틀 + 검은 상자 안 스크린과 스무 개의 좌석.
-   COLOUR and TYPE: 회색 종이 #f0f0f0, 잉크 #111, 순수한 파랑 #0000e6 하나, 옅은 파랑 바탕 / Inter + Noto Sans KR.
-   LAYOUT: 흐르는 파란 띠 → 로고·메뉴 → 타이틀과 스크린 → 라벨 바 섹션들, 최대 1440px. */
-:root{color-scheme:light;--bg:light-dark(#f0f0f0,#111);--ink:light-dark(#111,#e8e8e8);--mute:light-dark(#5a5a5a,#9a9a9a);--lab:light-dark(#d4d6e6,#23253a);--line:light-dark(#111,#e8e8e8);--blue:light-dark(#0000e6,#7d88ff);--sky:light-dark(#e2e5ff,#171a33);--box:#000}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Inter','Noto Sans KR',system-ui,-apple-system,sans-serif;overflow-x:clip;word-break:keep-all}
-a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:clamp(14px,2vw,28px)}
-/* 흐르는 띠 */
-.marq{display:block;background:#0000e6;color:#fff;overflow:hidden;white-space:nowrap;font-size:clamp(12px,1.1vw,14px);letter-spacing:.04em}
-.marq:hover{color:#fff}
-.marq .tr{display:inline-flex;animation:mq 60s linear infinite;padding-block:10px}
-.marq span{padding-inline:1.4em}
+body{margin:0;background:#f0f0f0}
+a{color:#111111}a:hover{color:#555555}
+@keyframes slit{0%{transform:scaleY(0);opacity:1}12%{opacity:.35}18%{opacity:1}26%{opacity:.6}32%{opacity:1}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) scaleX(80);opacity:0}}
+@keyframes part{from{transform:translateX(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+@keyframes flicker{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.93}50%{opacity:1}73%{opacity:.96}74%{opacity:1}}
+@keyframes k1{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(-6.4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}4.762%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(-4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}6.667%,8.333%{transform:translate(-50%,-50%) translate(0px,0px) rotate(-4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}9.048%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}9.714%{transform:translate(-50%,-50%) translate(0px,1px) rotate(1.4deg);animation-timing-function:ease-in-out}10.476%{transform:translate(-50%,-50%) translate(0px,4px) rotate(-0.6deg);animation-timing-function:ease-in-out}11.238%,34.286%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}39.048%{transform:translate(-50%,-50%) translate(310px,85px) rotate(0deg);width:70px;height:24px;background:#111111}40.238%{transform:translate(-50%,-50%) translate(310px,82px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}42.857%{transform:translate(-50%,-50%) translate(310px,82px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(310px,82px) rotate(0deg);width:70px;height:24px;background:#222222;border-color:#3A3A3A}81.905%,84.762%{transform:translate(-50%,-50%) translate(310px,82px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}91.429%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(-6.4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:0}}
+@keyframes k2{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(4.800000000000001deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}5.333%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(3deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}7.238%,11.905%{transform:translate(-50%,-50%) translate(0px,0px) rotate(3deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}12.619%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}13.286%{transform:translate(-50%,-50%) translate(0px,1px) rotate(-1.4deg);animation-timing-function:ease-in-out}14.048%{transform:translate(-50%,-50%) translate(0px,4px) rotate(0.6deg);animation-timing-function:ease-in-out}14.81%,33.333%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:48px;height:60px;background:#111111;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}38.095%{transform:translate(-50%,-50%) translate(115px,125px) rotate(0deg);width:70px;height:24px;background:#111111}39.286%{transform:translate(-50%,-50%) translate(115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}42.857%{transform:translate(-50%,-50%) translate(115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(115px,122px) rotate(0deg);width:70px;height:24px;background:#222222;border-color:#3A3A3A}81.905%,85.143%{transform:translate(-50%,-50%) translate(115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}91.81%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(4.800000000000001deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:0}}
+@keyframes k3{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(-3.2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}5.905%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(-2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}7.81%,15.476%{transform:translate(-50%,-50%) translate(0px,0px) rotate(-2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}16.19%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}16.857%{transform:translate(-50%,-50%) translate(0px,1px) rotate(1.4deg);animation-timing-function:ease-in-out}17.619%{transform:translate(-50%,-50%) translate(0px,4px) rotate(-0.6deg);animation-timing-function:ease-in-out}18.381%,32.381%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}37.143%{transform:translate(-50%,-50%) translate(40px,59px) rotate(0deg);width:52px;height:20px;background:#111111}38.333%{transform:translate(-50%,-50%) translate(40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}42.857%{transform:translate(-50%,-50%) translate(40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(40px,56px) rotate(0deg);width:52px;height:20px;background:#222222;border-color:#3A3A3A}81.905%,85.524%{transform:translate(-50%,-50%) translate(40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}92.19%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(-3.2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:0}}
+@keyframes k4{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(0.0deg);width:110px;height:46px;background:#FFFFFF;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}6.476%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(0deg);width:110px;height:46px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}8.381%,19.048%{transform:translate(-50%,-50%) translate(0px,0px) rotate(0deg);width:110px;height:46px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}19.762%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}20.429%{transform:translate(-50%,-50%) translate(0px,1px) rotate(1.4deg);animation-timing-function:ease-in-out}21.19%{transform:translate(-50%,-50%) translate(0px,4px) rotate(-0.6deg);animation-timing-function:ease-in-out}21.952%,31.429%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:110px;height:46px;background:#FFFFFF;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}36.19%{transform:translate(-50%,-50%) translate(0px,-43px) rotate(0deg);width:340px;height:124px;background:#FFFFFF}37.381%,45.238%{transform:translate(-50%,-50%) translate(0px,-46px) rotate(0deg);width:340px;height:124px;background:#FFFFFF;box-shadow:0 0 0 0 rgba(255,220,160,0)}50.0%,72.857%{transform:translate(-50%,-50%) translate(0px,-46px) rotate(0deg);width:340px;height:124px;background:#FFF6E0;box-shadow:0 0 60px 14px rgba(255,220,160,0.5)}76.19%,85.905%{transform:translate(-50%,-50%) translate(0px,-46px) rotate(0deg);width:340px;height:124px;background:#FFFFFF;box-shadow:0 0 0 0 rgba(255,220,160,0);opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}92.571%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(0.0deg);width:110px;height:46px;background:#FFFFFF;border-color:#111111;opacity:0}}
+@keyframes k5{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(3.2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}7.048%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}8.952%,22.619%{transform:translate(-50%,-50%) translate(0px,0px) rotate(2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}23.333%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}24.0%{transform:translate(-50%,-50%) translate(0px,1px) rotate(-1.4deg);animation-timing-function:ease-in-out}24.762%{transform:translate(-50%,-50%) translate(0px,4px) rotate(0.6deg);animation-timing-function:ease-in-out}25.524%,32.857%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}37.619%{transform:translate(-50%,-50%) translate(-40px,59px) rotate(0deg);width:52px;height:20px;background:#111111}38.81%{transform:translate(-50%,-50%) translate(-40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}42.857%{transform:translate(-50%,-50%) translate(-40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(-40px,56px) rotate(0deg);width:52px;height:20px;background:#222222;border-color:#3A3A3A}81.905%,86.286%{transform:translate(-50%,-50%) translate(-40px,56px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}92.952%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(3.2deg);width:70px;height:44px;background:#FFFFFF;border-color:#111111;opacity:0}}
+@keyframes k6{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(-4.800000000000001deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}7.619%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(-3deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}9.524%,26.19%{transform:translate(-50%,-50%) translate(0px,0px) rotate(-3deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}26.905%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}27.571%{transform:translate(-50%,-50%) translate(0px,1px) rotate(1.4deg);animation-timing-function:ease-in-out}28.333%{transform:translate(-50%,-50%) translate(0px,4px) rotate(-0.6deg);animation-timing-function:ease-in-out}29.095%,33.81%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:48px;height:60px;background:#111111;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}38.571%{transform:translate(-50%,-50%) translate(-115px,125px) rotate(0deg);width:70px;height:24px;background:#111111}39.762%{transform:translate(-50%,-50%) translate(-115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}42.857%{transform:translate(-50%,-50%) translate(-115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(-115px,122px) rotate(0deg);width:70px;height:24px;background:#222222;border-color:#3A3A3A}81.905%,86.667%{transform:translate(-50%,-50%) translate(-115px,122px) rotate(0deg);width:70px;height:24px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}93.333%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(-4.800000000000001deg);width:48px;height:60px;background:#111111;border-color:#111111;opacity:0}}
+@keyframes k7{0%{transform:translate(-50%,-50%) translate(0px,18px) rotate(6.4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}8.19%{transform:translate(-50%,-50%) translate(0px,-2px) rotate(4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:ease-in-out}10.095%,29.762%{transform:translate(-50%,-50%) translate(0px,0px) rotate(4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}30.476%{transform:translate(-50%,-50%) translate(0px,8px) rotate(0deg);animation-timing-function:ease-out}31.143%{transform:translate(-50%,-50%) translate(0px,1px) rotate(-1.4deg);animation-timing-function:ease-in-out}31.905%{transform:translate(-50%,-50%) translate(0px,4px) rotate(0.6deg);animation-timing-function:ease-in-out}32.667%,32.143%{transform:translate(-50%,-50%) translate(0px,3px) rotate(0deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;animation-timing-function:cubic-bezier(.7,0,.2,1)}36.905%{transform:translate(-50%,-50%) translate(-310px,41px) rotate(0deg);width:52px;height:20px;background:#111111}38.095%{transform:translate(-50%,-50%) translate(-310px,38px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}38.571%{transform:translate(-50%,-50%) translate(-310px,38px) rotate(0deg)}39.048%{transform:translate(-50%,-50%) translate(-310px,42px) rotate(0deg)}40.0%{transform:translate(-50%,-50%) translate(-310px,37px) rotate(0deg)}42.857%{transform:translate(-50%,-50%) translate(-310px,38px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111}47.619%,77.143%{transform:translate(-50%,-50%) translate(-310px,38px) rotate(0deg);width:52px;height:20px;background:#222222;border-color:#3A3A3A}81.905%,87.048%{transform:translate(-50%,-50%) translate(-310px,38px) rotate(0deg);width:52px;height:20px;background:#111111;border-color:#111111;opacity:1;animation-timing-function:cubic-bezier(.7,0,.2,1)}93.714%,100%{transform:translate(-50%,-50%) translate(0px,-22px) rotate(6.4deg);width:90px;height:36px;background:#FFFFFF;border-color:#111111;opacity:0}}
+@keyframes bx{0%,3.81%{transform:translateX(-70px)}8.429%,8.857%{transform:translateX(70px)}12.0%,12.429%{transform:translateX(175px)}15.571%,16.0%{transform:translateX(280px)}19.143%,19.571%{transform:translateX(380px)}22.714%,23.143%{transform:translateX(480px)}26.286%,26.714%{transform:translateX(585px)}29.857%,30.286%{transform:translateX(690px)}38.571%,83.333%{transform:translateX(380px)}89.048%,100%{transform:translateX(820px)}}
+@keyframes by{0%,3.81%{transform:translateY(130px) scale(1);opacity:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}4.762%{opacity:1}6.095%{transform:translateY(56px) scale(.94,1.07);animation-timing-function:cubic-bezier(.6,0,.8,.3)}8.429%{transform:translateY(172.0px) scale(1.05,.95);}8.571%{transform:translateY(172.0px) scale(1.28,.72);}8.857%{transform:translateY(172.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}10.357%{transform:translateY(72.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}12.0%{transform:translateY(120.0px) scale(1.05,.95);}12.143%{transform:translateY(120.0px) scale(1.28,.72);}12.429%{transform:translateY(120.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}13.929%{transform:translateY(72.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}15.571%{transform:translateY(150.0px) scale(1.05,.95);}15.714%{transform:translateY(150.0px) scale(1.28,.72);}16.0%{transform:translateY(150.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}17.5%{transform:translateY(47.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}19.143%{transform:translateY(95.0px) scale(1.05,.95);}19.286%{transform:translateY(95.0px) scale(1.28,.72);}19.571%{transform:translateY(95.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}21.071%{transform:translateY(47.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}22.714%{transform:translateY(150.0px) scale(1.05,.95);}22.857%{transform:translateY(150.0px) scale(1.28,.72);}23.143%{transform:translateY(150.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}24.643%{transform:translateY(72.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}26.286%{transform:translateY(120.0px) scale(1.05,.95);}26.429%{transform:translateY(120.0px) scale(1.28,.72);}26.714%{transform:translateY(120.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}28.214%{transform:translateY(72.0px) scale(.95,1.06);animation-timing-function:cubic-bezier(.6,0,.8,.3)}29.857%{transform:translateY(172.0px) scale(1.05,.95);}30.0%{transform:translateY(172.0px) scale(1.28,.72);}30.286%{transform:translateY(172.0px) scale(.96,1.05);animation-timing-function:cubic-bezier(.2,.7,.4,1)}33.571%{transform:translateY(-22px) scale(.93,1.08);animation-timing-function:cubic-bezier(.6,0,.8,.3)}38.571%{transform:translateY(218px) scale(1.3,.7);animation-timing-function:cubic-bezier(.2,.7,.4,1)}39.762%{transform:translateY(200px) scale(.97,1.04);animation-timing-function:cubic-bezier(.6,0,.8,.3)}40.952%{transform:translateY(218px) scale(1.12,.88);animation-timing-function:cubic-bezier(.2,.7,.4,1)}41.667%{transform:translateY(213px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}42.381%{transform:translateY(218px) scale(1.04,.96);}43.095%,82.381%{transform:translateY(218px) scale(1);opacity:1}83.333%{transform:translateY(218px) scale(1.3,.7);animation-timing-function:cubic-bezier(.2,.7,.4,1)}85.714%{transform:translateY(-40px) scale(.93,1.08);animation-timing-function:cubic-bezier(.6,0,.8,.3)}87.619%{opacity:1}89.048%,100%{transform:translateY(200px);opacity:0}}
+@keyframes bcol{0%,42.857%{background:#111111}47.619%,77.143%{background:#F4F2EC}81.905%,100%{background:#111111}}
+@keyframes room{0%,42.857%{opacity:0}47.619%,77.143%{opacity:1}81.905%,100%{opacity:0}}
+@keyframes inv{0%,42.857%{filter:none}47.619%,77.143%{filter:invert(1) hue-rotate(180deg)}81.905%,100%{filter:none}}
+@keyframes beam{0%,47.143%{opacity:0}50.952%{opacity:1}58.095%{opacity:1}58.476%{opacity:.7}58.857%,71.429%{opacity:1}71.905%{opacity:.5}72.286%{opacity:.9}74.286%,100%{opacity:0}}
+@keyframes film{0%,49.524%{opacity:0}51.429%,69.524%{opacity:1}71.429%,100%{opacity:0}}
+@keyframes dust{from{transform:translate(0,0)}to{transform:translate(14px,-90px)}}
+@keyframes fx{0%,51.429%{left:8%}69.524%,100%{left:88%}}
+@keyframes fy{0%,51.429%{transform:translateY(0)}51.429%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}53.238%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}55.048%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}56.857%{transform:translateY(-29px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}58.667%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}60.476%{transform:translateY(-24px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}62.286%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}64.095%{transform:translateY(-19px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}65.905%{transform:translateY(0) scale(1.2,.8);animation-timing-function:cubic-bezier(.2,.7,.4,1)}67.714%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.6,0,.8,.3)}69.524%,100%{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){.mv{animation:none!important}}
+
+.marq{position:fixed;top:0;left:0;right:0;z-index:20;background:#0000e6;color:#fff;overflow:hidden;white-space:nowrap;font:500 13px/1 'Noto Sans KR',Inter,sans-serif;letter-spacing:.04em}
+.marq .tr{display:inline-flex;animation:mq 60s linear infinite;padding-block:11px}.marq span{padding-inline:1.4em}
 @keyframes mq{to{transform:translateX(-50%)}}
-/* 머리 */
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;padding-block:14px}
-
-nav{display:flex;flex-wrap:wrap;gap:4px clamp(16px,2.4vw,40px);font-size:clamp(15px,1.5vw,20px)}
-nav a{padding:6px 0;position:relative}
-nav a[aria-current]{color:var(--blue)}
-nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue)}
-main{padding-block:clamp(20px,3vw,40px)}
-/* 공통 */
-.lab{display:flex;align-items:center;gap:12px;background:var(--lab);border-top:1px solid var(--line);padding:12px 16px;font-size:clamp(18px,1.8vw,26px);line-height:1.25}
-.lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
-.lab .cnt{margin-left:auto;font-size:14px;color:var(--mute)}
-.lab.blue{color:var(--blue)}
-.box{background:var(--box);color:#f0f0f0}
-.sec{margin-top:clamp(48px,6vw,88px)}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(32px,4.6vw,60px);letter-spacing:-.04em}
-h3{font-size:18px}
-.note{font-size:13px;color:var(--mute);margin:12px 0 0}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--blue);color:#fff;border:1px solid var(--blue);cursor:pointer;font-size:15px;border-radius:999px;transition:transform .15s}
-.btn:hover{color:#fff;transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{color:var(--blue);border-color:var(--blue)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-/* 첫 화면 */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.4vw,36px);align-items:stretch}
-
-.htop{grid-column:1/-1;padding:clamp(8px,1.4vw,20px) 0 clamp(6px,1vw,14px)}
-.kick{margin:0 0 clamp(10px,1.4vw,18px);font-size:13px;letter-spacing:.06em;color:var(--blue);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.slogan{position:relative;width:100%;aspect-ratio:var(--ar);margin:0;cursor:default}
-.slogan .sg{position:absolute;display:block;transform-origin:50% 90%;animation:pop .6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*50ms + .1s) both}
-@keyframes pop{from{transform:translateY(24%);opacity:0}to{transform:none;opacity:1}}
-@keyframes boil{0%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg) translateY(-1px)}}
-@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-14%) rotate(-4deg)}70%{transform:translateY(3%) scale(1.04,.96)}}
-.tag{margin:0;font-size:clamp(22px,2.6vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.35;text-wrap:balance}
-.tag b{font-weight:500;color:var(--blue)}
-.lead{font-size:15px;max-width:36em;margin:0;color:var(--mute)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
-.meta dt{color:var(--mute)}.meta dd{margin:0}
-.hr{display:flex;flex-direction:column}
-.hr .box{flex:1;display:flex;flex-direction:column}.hr .fig{margin-block:auto}
-.fig{position:relative;aspect-ratio:760/470;margin:clamp(16px,3vw,36px)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:#f0f0f0}
-.seat{cursor:pointer;transition:transform .2s}
-.seat:hover,.seat:focus-visible{transform:translateY(-6px)}.seat:focus{outline:none}
-.tip{font-size:13px;color:#9a9a9a;padding:0 16px 14px;min-height:35px;margin:0}
-.ball{animation:bob 2.4s cubic-bezier(.45,0,.55,1) infinite;transform-origin:center bottom;transform-box:fill-box}
-@keyframes bob{0%,100%{transform:translateY(0) scale(1.1,.9)}12%{transform:translateY(-2px) scale(1)}50%{transform:translateY(-26px)}}
-/* 상영작 */
-.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 20px}
-.search{min-height:44px;border:1px solid var(--line);padding:0 16px;font:16px 'Inter','Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);width:300px;border-radius:999px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{min-height:44px;padding:0 18px;background:none;border:0;cursor:pointer;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(22px,2.4vw,32px) clamp(14px,1.6vw,24px)}
-.card{display:block;text-align:left;background:none;border:0;padding:0;cursor:pointer;width:100%}
-.card .lab{font-size:clamp(16px,1.4vw,20px);background:transparent;border-top:2px solid var(--line);padding:10px 2px}
-.card .lab::before{display:none}
-.card .lab .no{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.card:hover .lab{color:var(--blue)}
-.card .box{aspect-ratio:4/5;display:grid;place-items:center;padding:3.5%;transition:background .2s}
-.card:hover .box{background:#0000e6}
-.card .art{width:100%;height:100%;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
-.card:hover .art{transform:rotate(-2deg) scale(1.03)}
-.card svg,.fpart svg{display:block;width:100%;height:100%}
-.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 2px 0;font-size:13px;color:var(--mute)}
-.sw{display:inline-flex;gap:4px;align-items:center}
-.sw i{width:12px;height:12px;display:block;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-thead th{font-weight:400;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line)}
-th button{background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;font-size:13px}
-tbody tr{cursor:pointer}tbody tr:hover{color:var(--blue)}
-td.n{color:var(--mute);width:3.5em}
-.mini{width:36px;height:45px;display:block}
-.empty{padding:40px 0;color:var(--mute)}
-/* 시간표·가이드 */
-.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:16px}
-.day{border:1px solid var(--line);background:var(--bg)}
-.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#0000e6;color:#fff;padding:12px 16px;font-size:20px}
-.dayh small{font-size:13px;opacity:.8}
-.dayb{padding:0 16px 6px}
-.slot{display:grid;grid-template-columns:5em 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.slot time{font-size:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.slot p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.dots{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
-.dots i{width:18px;height:24px;display:block;border:1px solid var(--line)}
-.srow{display:grid;grid-template-columns:3em 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.srow:last-child{border-bottom:0}
-.srow .n,.srow .r,.srow small{color:var(--mute)}.srow .r{white-space:nowrap}
-.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:16px}
-.g{padding:20px;border:1px solid var(--line);background:var(--bg)}
-.g:hover{background:var(--sky)}
-.g h3::before{content:"✶ ";color:var(--blue)}
-.g p{margin:8px 0 0;color:var(--mute);font-size:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
-.pad{padding:clamp(18px,2.4vw,32px) 16px}
-/* 후원 */
-.spons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
-.sp{aspect-ratio:3/2;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:var(--bg);transition:background .2s}
-.sp:hover{background:var(--sky);color:var(--ink)}
-.sp .lg{flex:1;display:grid;place-items:center;margin-bottom:10px}
-:root[data-theme=dark] .sp .lg img{filter:invert(1)}
-.sp .lg img{max-width:78%;max-height:clamp(44px,6vw,84px);object-fit:contain}
-.sp small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 소개 */
-.about .wrapb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,48px);padding:clamp(20px,3vw,40px) 16px;align-items:start}
-.about .mini-slogan{width:min(100%,460px);aspect-ratio:var(--ar);position:relative}
-.about .mini-slogan .sg{position:absolute;display:block}
-:root[data-theme=dark] .slogan .sg,:root[data-theme=dark] .mini-slogan .sg{filter:invert(1)}
-.about p{margin:0 0 14px;font-size:16px;max-width:38em}
-/* 작품 페이지 */
-#fp{padding-block:28px}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
-.fph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,40px)}
-.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:4/5}
-.fpt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2.4vw,28px) 0}
-.en{margin:10px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--mute)}
-.logl{font-size:clamp(19px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;margin:0;max-width:30em}
-.prose{white-space:pre-line;font-size:16px;line-height:1.8;max-width:40em}
-.names{margin:0;font-size:16px;line-height:1.9}
-.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 16px}
-.tech div{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tech span{font-size:13px;color:var(--mute)}.tech b{font-weight:500}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:16px;font-size:15px}
-.pn a{min-height:44px;display:block}
-footer{margin-top:clamp(48px,6vw,88px);background:#0000e6;color:#fff;padding:32px 0 48px;font-size:13px}
-footer a:hover{color:#fff;text-decoration:underline}
-.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
-.ft .dim{opacity:.75}
-.fsp{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.fsp a{font-weight:600}
-.grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;opacity:.04}
-@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-@media(max-width:1000px){.hero,.two,.days,.fph,.about .wrapb{grid-template-columns:minmax(0,1fr)}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}.fpart{padding:4% 18%}.guide{grid-template-columns:repeat(2,minmax(0,1fr))}.spons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card .lab{font-size:14px;padding:8px 0}.card .box{padding:3.5%}.cap{font-size:11px}.cap .sw{display:none}.guide{grid-template-columns:minmax(0,1fr)}.search{width:100%}.slot time{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.marq .tr,.slogan .sg,.slogan:hover .sg,.ball,.grain{animation:none!important}html{scroll-behavior:auto}}
-
-/* 머리 로고: 큰 제목이 화면 밖으로 나가면 작은 제목이 튀어나온다 */
-.wm{display:flex;align-items:center;gap:12px;min-height:44px}
-.wm .mk{width:40px;height:40px;display:block;transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
-
-:root[data-theme=dark] .wm .mk{filter:invert(1)}
-.htitle{position:relative;display:block;height:clamp(20px,2.2vw,28px);aspect-ratio:var(--ar);visibility:hidden}
-.htitle .sg{position:absolute;display:block;opacity:0;transform-origin:50% 90%}
-header.on .htitle{visibility:visible}
-header.on .htitle .sg{animation:pop .45s cubic-bezier(.2,.8,.2,1) calc(var(--i)*30ms) both}
-:root[data-theme=dark] .htitle .sg{filter:invert(1)}
-/* 큰 제목 옆 불가사리 스티커 */
-.htop{position:relative}
-.sticker{position:absolute;right:clamp(-6px,-.5vw,0px);top:clamp(-14px,-1vw,-4px);width:clamp(64px,9vw,136px);height:auto;transform-origin:50% 55%;animation:stk 1s cubic-bezier(.2,1.6,.4,1) 1s both,spin 24s linear 2s infinite;pointer-events:none;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.18))}
-@keyframes stk{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* 첫 화면 아래쪽: 문구 + 입장권 */
-.hl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:end}
-.hcopy{display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px)}
-.ticket{border:1px solid var(--line);padding:18px 20px;font-size:14px;background:var(--bg)}
-.tk-h,.tk-f{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.08em}
-.tk-h{color:var(--blue);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:12px;font-weight:600}
-.tk-f{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px;color:var(--mute)}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
-.ticket dt{color:var(--mute)}.ticket dd{margin:0}
-@media(max-width:1000px){.hl{grid-template-columns:minmax(0,1fr)}.ticket{max-width:440px}}
-.hl{align-self:center}
-@media(max-width:600px){.kick{flex-direction:column;gap:2px}.kick span:last-child{margin-right:0}}
-@media(max-width:600px){.htitle{height:18px}.wm{gap:8px}.wm .mk{width:32px;height:32px}}
-@media(prefers-reduced-motion:reduce){.sticker,header.on .htitle .sg{animation:none!important;opacity:1}}
-
-/* 머리: 제목만 */
-.wm{display:flex;align-items:center;min-height:44px}
-.htitle{position:relative;display:block;height:clamp(22px,2.3vw,30px);aspect-ratio:var(--ar);visibility:visible}
-.htitle .sg{position:absolute;display:block;opacity:1}
-header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*40ms) both}
-:root[data-theme=dark] .htitle .sg{filter:invert(1)}
-/* 첫 화면: 옅은 파랑 판 + 스크린 */
-.hl{background:var(--sky);border:1px solid var(--line);padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:clamp(18px,2.4vw,28px);align-self:stretch}
-.hl .kick{justify-content:space-between}
-.hl .tag{font-size:clamp(30px,4vw,56px);line-height:1.15;letter-spacing:-.035em}
-/* 짜잔: 큰 제목이 튀어나왔다가 사라진다 */
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:6vw;transition:opacity .6s ease,visibility .6s}
-#intro .slogan{width:min(92vw,1500px);position:relative;aspect-ratio:var(--ar);transition:transform .6s cubic-bezier(.6,0,.4,1)}
-#intro .sg{position:absolute;display:block;transform-origin:50% 90%;animation:tada .75s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*65ms + .2s) both}
+.ttl{position:relative;display:block;width:clamp(260px,48vw,680px);aspect-ratio:var(--ar)}
+.ttl .sg{position:absolute;display:block;transform-origin:50% 90%;animation:tada .75s cubic-bezier(.2,1.7,.4,1) calc(var(--i)*65ms + 2.2s) both}
 @keyframes tada{0%{transform:translateY(60%) scale(.2) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
-#intro.out{opacity:0;visibility:hidden}
-#intro.out .slogan{transform:scale(1.08)}
-:root[data-theme=dark] #intro .sg{filter:invert(1)}
-@media(prefers-reduced-motion:reduce){#intro{display:none}}
-
-/* 오시는 길 창 */
-.way{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.5);backdrop-filter:blur(3px);display:grid;place-items:center;padding:clamp(10px,3vw,32px);opacity:0;transition:opacity .35s}
-.way.on{opacity:1}
-.wayc{background:var(--bg);color:var(--ink);border:1px solid #111;width:min(1040px,100%);max-height:min(92vh,920px);display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
-.way.on .wayc{transform:none}
-.wayb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);flex:1;min-height:0;overflow:auto}
-.waym{background:var(--sky);display:grid;place-items:center;min-height:0;overflow:hidden;border-right:1px solid #111}
-.waym svg{width:100%;height:auto;max-height:calc(min(92vh,920px) - 2px);display:block}
-.mbg{fill:var(--sky)}
-.mgrid path{stroke:#0000e6;stroke-opacity:.08;stroke-width:1.5}
-.msh{fill:#0000e6;opacity:.14}.msh.msd{fill:#111;opacity:.9}
-.mb{fill:#fff;stroke:#111;stroke-width:2;stroke-linejoin:round}
-.mb.md{fill:#0000e6;stroke:#111}
-.mf{fill:none;stroke:#0000e6;stroke-opacity:.45;stroke-width:2;stroke-dasharray:4 8;stroke-linecap:round}
-.ml{font:600 23px 'Noto Sans KR',sans-serif;fill:#111;text-anchor:middle;dominant-baseline:middle;letter-spacing:-.5px}
-.ml.mdl{fill:#fff;font-size:27px;font-weight:700}
-.mfl{font:500 21px 'Noto Sans KR',sans-serif;fill:#0000e6;fill-opacity:.55;text-anchor:middle;dominant-baseline:middle}
-.mrail{stroke:#111;stroke-width:2;fill:none}
-.msub{font:500 18px 'Noto Sans KR',sans-serif;fill:#5a5a5a;text-anchor:middle}
-.mexit circle{fill:#fff;stroke:#111;stroke-width:2}.mexit text{font:700 22px Inter,sans-serif;text-anchor:middle;fill:#111}
-.mgate{font:700 22px 'Noto Sans KR',sans-serif;fill:#111}
-.wbase{fill:none;stroke:#0000e6;stroke-opacity:.25;stroke-width:3;stroke-dasharray:1 12;stroke-linecap:round}
-.wline{fill:none;stroke:#0000e6;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 1}
-.wdot{fill:#fff;stroke:#0000e6;stroke-width:6}
-.mk{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .35s}
-.mk.on{opacity:1}
-.mk circle{fill:#111}.mk text{font:700 20px Inter,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
-.mk.end circle{fill:#0000e6;stroke:#fff;stroke-width:4}
-.mnorth path{fill:#111}.mnorth text{font:600 18px Inter,sans-serif;text-anchor:middle;fill:#111}
-.wayh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.wayk{margin:0 0 2px;font-size:13px;color:var(--blue)}
-.wayh h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em}
-.wayx{min-width:44px;min-height:44px;border:1px solid #111;border-radius:50%;background:var(--bg);color:#111;font-size:18px;cursor:pointer}
-.wayx:hover{background:#0000e6;color:#fff;border-color:#0000e6}
-.ways{padding:clamp(18px,2.6vw,36px);display:flex;flex-direction:column;gap:clamp(14px,2vw,22px)}
-.wdst{margin:0;display:flex;flex-direction:column;gap:2px;border-top:1px solid #111;padding-top:14px}
-.wdst b{font-size:18px;font-weight:600;color:var(--blue)}.wdst span{font-size:14px;color:var(--mute)}
-.ways ol{list-style:none;margin:0;padding:0;counter-reset:st}
-.ways li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:baseline;padding:13px 0;border-top:1px solid color-mix(in srgb,var(--line) 18%,transparent);color:var(--mute);transition:color .35s}
-.ways li::before{content:counter(st,decimal-leading-zero);font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--mute) 60%,transparent);transition:color .35s}
-.ways li.on{color:var(--ink)}.ways li.on::before{color:#0000e6}
-.ways li b{font-weight:600}
-.ways .acts{margin-top:auto}
-@media(max-width:760px){.waym{border-right:0;border-bottom:1px solid #111}.wayb{display:block}.waym{padding:10px 0}.waym svg{width:auto;height:36vh;max-width:100%;max-height:none;margin:0 auto}.ways{gap:12px}.ways li{padding:8px 0;font-size:14px}.ways li::before{font-size:18px}}
-.about-facts{margin:22px 0 18px;max-width:34em}
-.about p.about-end{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em;color:var(--blue);margin-top:6px}
+.tag{font:500 clamp(16px,1.6vw,20px)/1.6 'Noto Sans KR',sans-serif;color:#111;letter-spacing:-.02em}.tag b{font-weight:600;color:#0000e6}
+@media(prefers-reduced-motion:reduce){.marq .tr,.ttl .sg{animation:none}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="slogan" style="--ar:7.3623"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></div></div>
-<a class="marq" href="#schedule" aria-label="상영 일정 보기"><span class="tr" aria-hidden="true"><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span></span></a>
-<header id="hdr">
-  <div class="wrap hd">
-    <a class="wm" href="#top" aria-label="걱정 마, 우린 준비됐어! 처음으로"><span class="htitle" style="--ar:7.3623" aria-hidden="true"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></span></a>
-    <nav aria-label="주 메뉴">
-      <a href="#films">Films</a><a href="#schedule">Schedule</a><a href="#guide">Guide</a><a href="#sponsors">Sponsors</a><a href="#about">About</a>
-    </nav>
+<div class="marq" aria-hidden="true"><span class="tr"><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span><span>공식 사이트 2027. 1. 4 OPEN</span><span>✶</span><span>걱정 마, 우린 준비됐어!</span><span>✶</span><span>처음으로 함께한 스무 편의 영화, 스무 명의 시선</span><span>✶</span><span>세종대학교 영화제작WS2 상영회</span><span>✶</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span><span>✶</span><span>공식 사이트 2027. 1. 4 OPEN</span><span>✶</span></span></div>
+<div style="position: relative; min-height: 100vh; overflow: hidden; background: #f0f0f0; color: #111111; font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif">
+
+  <div class="mv" aria-hidden="true" style="position: absolute; inset: 0; background: #0A0A0A; opacity: 0; pointer-events: none; animation: room 21s cubic-bezier(.4,0,.2,1) 2.6s infinite both"></div>
+
+  <main class="mv" style="position: relative; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(56px, 8vh, 110px); padding: clamp(110px,16vh,180px) 20px 72px; text-align: center; animation: flicker 6s linear 4.4s infinite">
+
+    <div class="mv" style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(40px, 6.5vh, 76px); width: 100%; animation: inv 21s cubic-bezier(.4,0,.2,1) 2.6s infinite both">
+      <h1 style="margin: 0; width: 100%; display: grid; place-items: center"><span class="ttl" role="img" aria-label="걱정 마, 우린 준비됐어!" style="--ar:7.3623"><img class="sg" src="/preview-sungeun120482183/slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="/preview-sungeun120482183/slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="/preview-sungeun120482183/slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="/preview-sungeun120482183/slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="/preview-sungeun120482183/slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="/preview-sungeun120482183/slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="/preview-sungeun120482183/slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="/preview-sungeun120482183/slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="/preview-sungeun120482183/slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="/preview-sungeun120482183/slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="/preview-sungeun120482183/slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></span></h1>
+
+      <div class="mv" style="display: flex; flex-direction: column; gap: 8px; max-width: 640px; font-family: 'Noto Sans KR', sans-serif; font-size: clamp(12px, 1.05vw, 14px); font-weight: 400; line-height: 1.7; letter-spacing: 0.01em; color: #555555; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.4s both">
+        <p class="tag" style="margin: 0 0 14px">처음으로 함께한 <b>스무 편의 영화</b>, <b>스무 명의 시선</b></p><p style="margin: 0">세종대학교 영화제작WS2 상영회<br>2027. 1. 15 – 16 · 세종 아트홀 혼</p>
+        <p style="margin: 0">공식 사이트가 2027년 1월 4일에 열립니다.</p>
+      </div>
+
+      <div id="countdown" style="display: contents">
+        <div class="mv" role="timer" aria-label="사이트 오픈까지 남은 시간" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 4vw, 56px); width: 100%; max-width: 620px; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.6s both">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: clamp(40px, 8.5vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-t="days">00</span></span><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; color: #666666">일</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: clamp(40px, 8.5vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-t="hours">00</span></span><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; color: #666666">시간</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: clamp(40px, 8.5vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-t="mins">00</span></span><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; color: #666666">분</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px"><span style="font-size: clamp(40px, 8.5vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span data-t="secs">00</span></span><span style="font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; color: #666666">초</span></div>
+        </div>
+      </div>
+      <div id="opened" style="display: none">
+        <p style="margin: 0; font-size: clamp(44px, 9vw, 88px); font-weight: 700; letter-spacing: -0.03em">Now Open</p>
+      </div>
+
+      <p class="mv" style="margin: 0; font-size: 14px; font-weight: 400; letter-spacing: 0.02em; color: #666666; animation: fade 1.2s cubic-bezier(.2,.8,.2,1) 2.8s both">2027. 1. 4 MON 00:00 KST</p>
+    </div>
+
+    <div aria-hidden="true" id="stage" style="position: relative; width: 760px; height: 300px; flex: none">
+      <div style="position: absolute; left: 0; top: 0; width: 760px; height: 300px; transform-origin: top left" id="stageInner">
+        <div class="mv" style="position: absolute; left: 210px; top: 10px; width: 340px; height: 300px; clip-path: polygon(0 0, 100% 0, 51.5% 100%, 48.5% 100%); background: linear-gradient(to top, rgba(255,244,220,0.42), rgba(255,244,220,0.08)); opacity: 0; animation: beam 21s linear 2.6s infinite both"><div class="mv" style="position: absolute; left: 46%; top: 70%; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,248,230,0.8); animation: dust 6s linear 0s infinite alternate"></div><div class="mv" style="position: absolute; left: 53%; top: 55%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,248,230,0.8); animation: dust 7.5s linear 1.2s infinite alternate"></div><div class="mv" style="position: absolute; left: 49%; top: 40%; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,248,230,0.8); animation: dust 5.5s linear 2.1s infinite alternate"></div><div class="mv" style="position: absolute; left: 55%; top: 78%; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,248,230,0.8); animation: dust 8s linear 0.6s infinite alternate"></div><div class="mv" style="position: absolute; left: 44%; top: 52%; width: 3px; height: 3px; border-radius: 50%; background: rgba(255,248,230,0.8); animation: dust 6.8s linear 3s infinite alternate"></div></div>
+        <div class="mv" style="position: absolute; left: 70px; top: 190px; width: 90px; height: 36px; box-sizing: border-box; border: 1.5px solid #111111; background: #FFFFFF; overflow: hidden; transform: translate(-50%,-50%) rotate(-4deg); animation: k1 21s linear 2.6s infinite both"></div>
+        <div class="mv" style="position: absolute; left: 175px; top: 150px; width: 48px; height: 60px; box-sizing: border-box; border: 1.5px solid #111111; background: #111111; overflow: hidden; transform: translate(-50%,-50%) rotate(3deg); animation: k2 21s linear 2.6s infinite both"></div>
+        <div class="mv" style="position: absolute; left: 280px; top: 172px; width: 70px; height: 44px; box-sizing: border-box; border: 1.5px solid #111111; background: #FFFFFF; overflow: hidden; transform: translate(-50%,-50%) rotate(-2deg); animation: k3 21s linear 2.6s infinite both"></div>
+        <div class="mv" style="position: absolute; left: 380px; top: 118px; width: 110px; height: 46px; box-sizing: border-box; border: 1.5px solid #111111; background: #FFFFFF; overflow: hidden; transform: translate(-50%,-50%) rotate(0deg); animation: k4 21s linear 2.6s infinite both"><div class="mv" style="position: absolute; inset: 0; opacity: 0; animation: film 21s linear 2.6s infinite both"><div style="position: absolute; left: 6%; right: 6%; bottom: 22%; height: 1px; background: #111111"></div><div class="mv" style="position: absolute; bottom: 22%; left: 8%; width: 9px; height: 9px; margin-left: -4.5px; animation: fx 21s linear 2.6s infinite both"><div class="mv" style="width: 9px; height: 9px; border-radius: 50%; background: #111111; transform-origin: center bottom; animation: fy 21s linear 2.6s infinite both"></div></div></div></div>
+        <div class="mv" style="position: absolute; left: 480px; top: 172px; width: 70px; height: 44px; box-sizing: border-box; border: 1.5px solid #111111; background: #FFFFFF; overflow: hidden; transform: translate(-50%,-50%) rotate(2deg); animation: k5 21s linear 2.6s infinite both"></div>
+        <div class="mv" style="position: absolute; left: 585px; top: 150px; width: 48px; height: 60px; box-sizing: border-box; border: 1.5px solid #111111; background: #111111; overflow: hidden; transform: translate(-50%,-50%) rotate(-3deg); animation: k6 21s linear 2.6s infinite both"></div>
+        <div class="mv" style="position: absolute; left: 690px; top: 190px; width: 90px; height: 36px; box-sizing: border-box; border: 1.5px solid #111111; background: #FFFFFF; overflow: hidden; transform: translate(-50%,-50%) rotate(4deg); animation: k7 21s linear 2.6s infinite both"></div>
+        <div style="position: absolute; left: 0; top: 0; width: 0; height: 0">
+          <div class="mv" style="transform: translateX(380px); animation: bx 21s linear 2.6s infinite both">
+            <div class="mv" style="position: absolute; left: -10px; top: -20px; width: 20px; height: 20px; border-radius: 50%; background: #111111; transform-origin: center bottom; transform: translateY(218px); animation: by 21s linear 2.6s infinite both, bcol 21s linear 2.6s infinite both"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 20">
+    <div class="mv" style="position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: #0A0A0A; transform: translateX(-101%); animation: part 1.1s cubic-bezier(.77,0,.18,1) 1.2s both"></div>
+    <div class="mv" style="position: absolute; top: 0; bottom: 0; right: 0; width: 50%; background: #0A0A0A; transform: translateX(101%); animation: part 1.1s cubic-bezier(.77,0,.18,1) 1.2s both"></div>
+    <div class="mv" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #FFFFFF; box-shadow: 0 0 24px 6px rgba(255,255,255,0.85), 0 0 80px 20px rgba(255,244,220,0.45); opacity: 0; animation: slit 1.6s cubic-bezier(.6,0,.3,1) 0.3s both"></div>
   </div>
-</header>
 
-<main id="top" class="wrap">
-  <section class="hero">
-    <div class="hl">
-      <p class="kick"><span>세종대학교 영화제작WS2 상영회</span><span>2027. 1. 15 – 16 · 세종 아트홀 혼</span></p>
-      <h1 class="tag">처음으로 함께한 <b>스무 편의 영화</b>,<br><b>스무 명의 시선</b></h1>
-      <p class="lead">한 학기 동안 서로의 촬영장에서 스태프가 되어 준 스무 명이, 각자의 첫 이야기를 들고 관객 앞에 섭니다. 세종대학교 영화제작WS2 상영회에 초대합니다.</p>
-      <dl class="meta">
-        <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토)</dd>
-        <dt>장소</dt><dd>세종 아트홀 혼</dd>
-        <dt>상영작</dt><dd>스무 편의 단편 · 2회차</dd>
-      </dl>
-      <div class="acts"><a class="btn" href="#films">상영작 보기 →</a><a class="btn ghost" href="#schedule">상영시간표</a></div>
-    </div>
-    <div class="hr">
-      <div class="lab blue">Now showing</div>
-      <div class="box">
-        <div class="fig"><svg id="hall" viewBox="0 0 760 470" role="img" aria-label="스크린 앞 스무 개의 좌석. 좌석을 누르면 작품 정보가 열립니다."></svg></div>
-        <p class="tip" id="tip">좌석 하나가 한 편의 영화예요. 눌러 보세요.</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec" id="films">
-    <div class="lab">상영작 Films <span class="cnt" id="cnt"></span></div>
-    <div class="tools">
-      <label for="q" style="position:absolute;left:-9999px">작품 검색</label>
-      <input id="q" class="search" type="search" placeholder="제목·감독·장르 검색">
-      <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vGrid" aria-pressed="true">Grid</button><button type="button" id="vList" aria-pressed="false">List</button></span>
-    </div>
-    <div id="out"></div>
-  </section>
-
-  <section class="sec" id="schedule">
-    <div class="lab">상영시간표 Schedule</div>
-    <p class="note" style="padding:0 16px">총 2회차로 나누어 상영합니다. 1회차는 1월 15일(금), 2회차는 1월 16일(토)이에요. 상영 시간은 곧 공개됩니다.</p>
-    <div class="days" id="days"></div>
-  </section>
-
-  <section class="sec" id="guide">
-    <div class="lab">관객 가이드 Guide</div>
-    <div class="guide">
-      <div class="g"><h3>입장</h3><p>상영 시작 10분 전부터 입장할 수 있어요. 상영이 시작된 뒤에는 다른 관객을 위해 입장이 제한될 수 있습니다.</p></div>
-      <div class="g"><h3>관람 매너</h3><p>상영 중에는 휴대전화를 꺼 주세요. 화면 밝기와 진동도 다른 관객의 몰입을 방해할 수 있어요.</p></div>
-      <div class="g"><h3>촬영·녹음</h3><p>상영 중 화면 촬영과 녹음은 할 수 없습니다. 작품은 연출자들의 소중한 첫 작업물입니다.</p></div>
-      <div class="g"><h3>관객과의 대화</h3><p>회차가 끝나면 연출자들과 짧은 대화 시간이 이어질 예정이에요. 궁금한 점을 자유롭게 물어봐 주세요.</p></div>
-      <div class="g"><h3>오시는 길</h3><p>7호선 어린이대공원역(세종대) 6번 출구 → 정문 → 충무관(세종 아트홀 혼).</p><p><button type="button" class="btn ghost" id="wayOpen" style="min-height:40px;font-size:14px">길 안내 애니메이션 보기</button></p></div>
-      <div class="g"><h3>접근성</h3><p>휠체어 좌석이나 자막 등 관람에 도움이 필요하시면 미리 문의해 주세요. 최대한 준비하겠습니다.</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="sponsors">
-    <div class="lab blue">Sponsors</div>
-    <div class="spons" id="spons"></div>
-  </section>
-
-  <section class="sec about" id="about">
-    <div class="lab">소개 About</div>
-    <div class="wrapb">
-      <div class="mini-slogan" role="img" aria-label="걱정 마, 우린 준비됐어!" style="--ar:7.3623"><img class="sg" src="slogan/h01.png" alt="" style="--i:0;left:0.00%;top:0.00%;width:8.71%;height:87.92%"><img class="sg" src="slogan/h02.png" alt="" style="--i:1;left:9.43%;top:0.00%;width:8.61%;height:87.92%"><img class="sg" src="slogan/h03.png" alt="" style="--i:2;left:18.76%;top:0.00%;width:9.23%;height:87.92%"><img class="sg" src="slogan/h04.png" alt="" style="--i:3;left:28.65%;top:73.58%;width:1.95%;height:26.42%"><img class="sg" src="slogan/h05.png" alt="" style="--i:4;left:35.01%;top:2.64%;width:9.02%;height:85.28%"><img class="sg" src="slogan/h06.png" alt="" style="--i:5;left:44.75%;top:1.89%;width:8.61%;height:86.04%"><img class="sg" src="slogan/h07.png" alt="" style="--i:6;left:57.77%;top:0.00%;width:9.02%;height:87.92%"><img class="sg" src="slogan/h08.png" alt="" style="--i:7;left:67.50%;top:2.64%;width:8.10%;height:85.28%"><img class="sg" src="slogan/h09.png" alt="" style="--i:8;left:76.32%;top:0.00%;width:11.33%;height:87.92%"><img class="sg" src="slogan/h10.png" alt="" style="--i:9;left:88.36%;top:2.64%;width:8.76%;height:85.28%"><img class="sg" src="slogan/h11.png" alt="" style="--i:10;left:97.85%;top:2.64%;width:2.15%;height:85.28%"></div>
-      <div>
-        <p>&lt;걱정 마, 우린 준비됐어!&gt;는 세종대학교 영화예술학과 28기가 영화제작WS2 수업에서 만든 단편영화를 처음으로 관객 앞에 거는 상영회입니다.</p>
-        <p>2026년 2학기, 스무 명이 각자 한 편씩 이야기를 쓰고 연출했습니다. 내 영화를 찍지 않는 날에는 서로의 촬영장에서 촬영·조명·미술·사운드 스태프가 되어 주었고, 그렇게 스무 편이 완성되었습니다.</p>
-        <p>극영화부터 판타지, 스릴러, SF, 오컬트, 멜로까지. 8분짜리 짧은 작품부터 40분이 넘는 작품까지 장르도 길이도 제각각이지만, 모두 스무 명이 처음으로 함께 만든 결과물입니다. 상영회 역시 수강생들이 기획부터 운영까지 직접 꾸렸습니다.</p>
-        <dl class="meta about-facts">
-          <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토), 2회차</dd>
-          <dt>장소</dt><dd>세종 아트홀 혼</dd>
-          <dt>상영작</dt><dd>스무 편의 단편영화</dd>
-          <dt>만든 사람들</dt><dd>세종대학교 영화예술학과 28기 · 영화제작WS2</dd>
-        </dl>
-        <p class="about-end">처음이라 서툴지만, 걱정마, 우린 준비됐어!</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section id="fp" class="wrap" hidden></section>
-
-<div id="way" class="way" role="dialog" aria-modal="true" aria-labelledby="wayT" hidden>
-  <div class="wayc">
-    <div class="wayb">
-      <div class="waym"><svg id="wayMap" viewBox="100 110 800 1200" role="img" aria-label="어린이대공원역 6번 출구에서 정문을 지나 충무관까지 가는 길">
-  <rect x="100" y="110" width="800" height="1200" class="mbg"/>
-  <g class="mgrid"><path d="M100,110 V1310"/><path d="M160,110 V1310"/><path d="M220,110 V1310"/><path d="M280,110 V1310"/><path d="M340,110 V1310"/><path d="M400,110 V1310"/><path d="M460,110 V1310"/><path d="M520,110 V1310"/><path d="M580,110 V1310"/><path d="M640,110 V1310"/><path d="M700,110 V1310"/><path d="M760,110 V1310"/><path d="M820,110 V1310"/><path d="M880,110 V1310"/><path d="M100,110 H900"/><path d="M100,170 H900"/><path d="M100,230 H900"/><path d="M100,290 H900"/><path d="M100,350 H900"/><path d="M100,410 H900"/><path d="M100,470 H900"/><path d="M100,530 H900"/><path d="M100,590 H900"/><path d="M100,650 H900"/><path d="M100,710 H900"/><path d="M100,770 H900"/><path d="M100,830 H900"/><path d="M100,890 H900"/><path d="M100,950 H900"/><path d="M100,1010 H900"/><path d="M100,1070 H900"/><path d="M100,1130 H900"/><path d="M100,1190 H900"/><path d="M100,1250 H900"/><path d="M100,1310 H900"/></g>
-  <path class="mrail" d="M922,720 L660,1310"/><path class="mrail" d="M902,711 L640,1301"/>
-  <text class="msub" x="836" y="930" transform="rotate(-66 836 930)">7호선 어린이대공원역</text>
-  <polygon class="msh msd" points="309,177 355,133 537,235 495,279"/><polygon class="mb md" points="300,168 346,124 528,226 486,270"/><text class="ml mdl" x="414" y="197" transform="rotate(29 414 197)">충무관</text><polygon class="msh" points="309,339 349,299 479,377 439,419"/><polygon class="mb" points="300,330 340,290 470,368 430,410"/><text class="ml" x="385" y="350" transform="rotate(29 385 350)">율곡관</text><polygon class="msh" points="127,851 249,731 339,821 217,941"/><polygon class="mb" points="118,842 240,722 330,812 208,932"/><text class="ml" x="224" y="827" transform="rotate(-45 224 827)">광개토관</text><polygon class="mf" points="482,800 602,690 760,842 640,952"/><text class="mfl" x="621" y="821" >운동장</text><polygon class="msh" points="597,1061 699,955 751,1009 649,1117"/><polygon class="mb" points="588,1052 690,946 742,1000 640,1108"/><text class="ml" x="665" y="1027" transform="rotate(-45 665 1027)">학생회관</text><polygon class="msh" points="639,661 731,571 879,709 787,801"/><polygon class="mb" points="630,652 722,562 870,700 778,792"/><text class="ml" x="750" y="677" transform="rotate(43 750 677)">대양AI센터</text>
-  <path class="wbase" d="M684,1196 C670.0,1193.3 627.0,1189.0 600,1180 C573.0,1171.0 543.7,1158.3 522,1142 C500.3,1125.7 482.0,1105.7 470,1082 C458.0,1058.3 461.3,1023.7 450,1000 C438.7,976.3 411.7,960.0 402,940 C392.3,920.0 388.3,898.7 392,880 C395.7,861.3 409.0,845.0 424,828 C439.0,811.0 468.0,797.3 482,778 C496.0,758.7 507.0,733.3 508,712 C509.0,690.7 501.0,668.7 488,650 C475.0,631.3 451.7,615.0 430,600 C408.3,585.0 382.7,573.3 358,560 C333.3,546.7 304.7,536.3 282,520 C259.3,503.7 234.0,481.7 222,462 C210.0,442.3 205.7,421.7 210,402 C214.3,382.3 230.0,361.3 248,344 C266.0,326.7 298.3,310.0 318,298 C337.7,286.0 358.0,276.3 366,272"/>
-  <path id="wayLine" class="wline" d="M684,1196 C670.0,1193.3 627.0,1189.0 600,1180 C573.0,1171.0 543.7,1158.3 522,1142 C500.3,1125.7 482.0,1105.7 470,1082 C458.0,1058.3 461.3,1023.7 450,1000 C438.7,976.3 411.7,960.0 402,940 C392.3,920.0 388.3,898.7 392,880 C395.7,861.3 409.0,845.0 424,828 C439.0,811.0 468.0,797.3 482,778 C496.0,758.7 507.0,733.3 508,712 C509.0,690.7 501.0,668.7 488,650 C475.0,631.3 451.7,615.0 430,600 C408.3,585.0 382.7,573.3 358,560 C333.3,546.7 304.7,536.3 282,520 C259.3,503.7 234.0,481.7 222,462 C210.0,442.3 205.7,421.7 210,402 C214.3,382.3 230.0,361.3 248,344 C266.0,326.7 298.3,310.0 318,298 C337.7,286.0 358.0,276.3 366,272" pathLength="1"/>
-  <g class="mexit"><circle cx="652" cy="1250" r="22"/><text x="652" y="1258">6</text></g>
-  <text class="mgate" x="712" y="1214">정문</text>
-  <g id="wayMarks"></g>
-  <circle id="wayDot" class="wdot" r="11" cx="684" cy="1196"/>
-  <g class="mnorth" transform="translate(846,180)"><path d="M0,-34 L12,6 L0,0 L-12,6Z"/><text y="32">N</text></g>
-</svg></div>
-      <div class="ways">
-        <div class="wayh"><div><p class="wayk">Directions</p><h2 id="wayT">오시는 길</h2></div><button type="button" id="wayX" class="wayx" aria-label="닫기">✕</button></div>
-        <p class="wdst"><b>세종대학교 충무관</b><span>세종 아트홀 혼 · 2027. 1. 15 – 16</span></p>
-        <ol id="waySteps">
-          <li><span>7호선 <b>어린이대공원역(세종대) 6번 출구</b>로 나와요.</span></li>
-          <li><span>바로 앞 <b>정문</b>으로 들어와요.</span></li>
-          <li><span><b>학생회관</b>을 오른쪽에 두고 운동장 옆 길로 올라가요.</span></li>
-          <li><span><b>광개토관</b> 앞을 지나 학교 안쪽으로 계속 걸어요.</span></li>
-          <li><span><b>율곡관</b> 뒤편, <b>충무관</b>에 도착!</span></li>
-        </ol>
-        <div class="acts"><button type="button" class="btn ghost" id="wayR">다시 보기</button><button type="button" class="btn" id="wayOk">확인했어요</button></div>
-      </div>
-    </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; opacity: 0.14">
+    <svg class="mv" width="100%" height="100%" style="position: absolute; top: -20%; left: -20%; width: 140%; height: 140%; animation: grain 0.5s steps(1) infinite"><filter id="sj-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#sj-grain)"></rect></svg>
   </div>
+
+  <audio id="bgm" src="music.mp3" loop autoplay preload="auto"></audio>
 </div>
-
-
-<footer id="contact">
-  <div class="wrap ft">
-    <div><b style="font-weight:600">걱정 마, 우린 준비됐어!</b><br><span class="dim">세종대학교 영화제작WS2 상영회 집행위원회</span></div>
-    <div>문의 : <a href="mailto:SEJONGFILM28@gmail.com">SEJONGFILM28@gmail.com</a><br>Instagram : <a href="https://www.instagram.com/sejongfilm/">@sejongfilm</a></div>
-    <div class="fsp" id="fsp"></div>
-    <div class="dim">© 2026 SEJONG WORKSHOP 2</div>
-  </div>
-</footer>
-
-<svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
-
 <script>
-/* 짜잔 인트로 */
-{const it=document.getElementById('intro');if(it){const skip=/^#film-/.test(location.hash)||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hd=document.getElementById('hdr');const end=()=>{it.classList.add('out');setTimeout(()=>{it.remove();hd&&hd.classList.add('on')},350);setTimeout(()=>{it.remove();window.afterIntro&&window.afterIntro()},800)};
-  if(skip){it.remove();setTimeout(()=>window.afterIntro&&window.afterIntro(),300)}else{document.documentElement.style.overflow='hidden';const t=setTimeout(fin,2300);function fin(){clearTimeout(t);document.documentElement.style.overflow='';end()}it.addEventListener('click',fin)}}}
-{
-/* ── 상영작 정보: 확정되면 여기만 고치면 돼요 ──
-   t: 제목, d: 감독, rt: 러닝타임(분), g: 장르, s: 회차(1~4), syn: 시놉시스 */
-const PAL=[['#E8432B','#111111'],['#2F4BFF','#F2EEE6'],['#F2C230','#111111'],['#1F8A5B','#F2EEE6'],['#F39BB7','#2F4BFF'],['#1A1A1A','#E8432B'],['#9FB8D6','#111111'],['#D9D3C7','#E8432B'],['#6B3FA0','#F2C230'],['#FF7A1A','#2F4BFF'],['#0E6E6E','#F39BB7'],['#C8E04A','#111111'],['#B23A48','#F2EEE6'],['#3A3A3A','#C8E04A'],['#FFD9C2','#0E6E6E'],['#2B2D6E','#FF7A1A'],['#E6E1D3','#111111'],['#7FC8A9','#6B3FA0'],['#F5E6A8','#B23A48'],['#5A6B7A','#F2EEE6']];
-/* 작품 한 편의 항목 (비워 두면 '공개 예정'으로 표시)
-   t: 제목(국문)  en: 제목(영문)  d: 감독  rt: 러닝타임(분)  g: 장르  s: 상영 회차(1 또는 2)
-   log: 로그라인  syn: 시놉시스  note: 연출 의도
-   staff: 주요 스태프 [['촬영','홍길동'], ...]  cast: 주요 출연진 [['수아','김배우'], ...]
-   fmt: 상영 방식  res: 해상도  ar: 화면비  fps: 프레임레이트  snd: 사운드  sub: 자막
-   img: 포스터·스틸 이미지 파일 이름 (예: 'films/01.jpg') */
-const FILM_COUNT=21;  /* 목록에 보여 줄 작품 수 (스무 편 + 1편). 좌석 그림은 앞의 20편만 */
-const newFilm=i=>({n:i+1,t:'',en:'',d:'',rt:null,rtx:'',g:'',s:i<10?1:2,log:'',syn:'',note:'',staff:[],cast:[],fmt:'',res:'',ar:'',fps:'',snd:'',sub:'',img:'',c:PAL[i%PAL.length]});
-const FILMS=Array.from({length:FILM_COUNT},(_,i)=>newFilm(i));
-/* ── 포스터 자동 연동 ──
-   1) FOLDER_API: 구글 드라이브 'poster thumnails' 폴더 목록을 주는 Apps Script 웹 앱 주소.
-      폴더에 사진을 넣으면 파일 이름(제목·감독 이름·번호)으로 작품을 찾아 자동으로 붙어요.
-   2) 인물 중심 맞춤: 처음 보는 사진은 브라우저가 사람을 찾아 4:5 칸 가운데로 맞추고, 결과를 기억해요.
-   3) 시트에 '포스터' 열이 있으면 그 링크가 가장 우선이에요.
-   아래 POSTERS는 Apps Script가 없을 때 쓰는 기본값이고, 숫자는 미리 맞춰 둔 인물 위치(가로, 세로 0~1)예요. */
-const FOLDER_API='https://script.google.com/macros/s/AKfycbz-m0qoDp5-GY6M_UlkaGOyF9vGatPoW8RcHtKXQwq2S0TknPtcyPN3dqS6PiVtvcln/exec';  /* poster thumnails 폴더 목록 (Apps Script) */
-const POSTERS={
-  1:['1IOQSk2ddoB9N1ejxxI225t3lqEoBrHsK',.30,.45],   /* 매직카펫라이드 */
-  2:['1c3hihgMAuvYGNUZ3ocAP6g1E_2GTpyT7',.50,.55],   /* 긍지 높은 마법소녀 쵸우카 */
-  3:['10evFkHQWq95vzcCVovyCx0s2rHuZRK3h',.49,.55],   /* 입학식 */
-  5:['1im1IFLif0MziJuQ5fqZXiVCjm1CSOJTE',.42,.50],   /* 앞니가 사라졌다 */
-  7:['1S0elQSqJje0F8cp3gktW58fXDpXDTY9P',.64,.60],   /* 복숭이 */
-  9:['1koq87Qqt41vq-MhsU1oGVxZRzTTBzuVG',.55,.50],   /* 언-플러그드 */
-  10:['15sSGGXvJOyg3qObvY9PuO23ISxI5Wovh',.50,.40],  /* 축! 첫 파자마파티 */
-  11:['1FaFxs1eoTYhR_k0HcKBXXrzf5VMkI3xQ',.48,.60],  /* 루시 */
-  13:['1saJKJRy9zy7v7SjJ9HRfwL2Tzlj0SrY-',.55,.50],  /* 빨래 */
-  15:['1WaVmjRX7BV1hJUP3E_-W0D-L5zfO2Ohm',.63,.40],  /* 임정원 (자살면접) */
-  17:['1URhjDdlKDxL1MbsPf41OWJIpIdue8TNJ',.51,.50],  /* 빌어먹을 메시아 */
-  18:['1pvCPto4mkbCvhFuGvXylO7lxy_GwNYzx',.57,.35],  /* 문경에게 */
-  19:['1Yuloj5auwmlmmBiVHx7MoKQC2FBivY69',.47,.40],  /* 그리고, 들러리 */
-  20:['1285EFj3I6C4f_BL1bFIKeslZaGRjtRC4',.28,.60]   /* 카덴차 */
-};
-const FOCAL={};for(const [n,[id,fx,fy]] of Object.entries(POSTERS))FOCAL[id]=[fx,fy];
-const driveId=u=>(String(u||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/)||[])[1]||'';
-function setImg(f,url,src){f.img=url;f.imgSrc=src;const id=driveId(url);let p=FOCAL[id];if(!p&&id){try{p=JSON.parse(localStorage.getItem('focal:'+id)||'null')}catch(e){}}f.fx=p?p[0]:undefined;f.fy=p?p[1]:undefined}
-for(const [n,[id]] of Object.entries(POSTERS)){const f=FILMS[n-1];if(f)setImg(f,'https://drive.google.com/file/d/'+id+'/view','default')}
-
-/* 파일 이름 ↔ 작품 짝짓기 */
-const nrm=x=>String(x||'').normalize('NFC').toLowerCase().replace(/\.[a-z0-9]{2,5}$/,'').replace(/[(（][^)）]*[)）]/g,'').replace(/(스틸\s*컷|스틸|still|포스터|poster|썸네일|thumbnail|thumb)\s*_?\d*/gi,'').replace(/[^0-9a-z가-힣]/g,'');
-function nameScore(f,file){const nm=nrm(file);if(!nm)return 0;let sc=0;const t=nrm(f.t);
-  if(t){if(nm.includes(t))sc=1;else if(t.length>1){const bg=[];for(let i=0;i<t.length-1;i++)bg.push(t.slice(i,i+2));sc=bg.filter(b=>nm.includes(b)).length/bg.length}}
-  const d=nrm(f.d);if(d.length>=2&&nm.includes(d))sc=Math.max(sc,f.t?Math.min(1,sc+.3):.8);
-  const m=String(file).normalize('NFC').match(/^\s*(\d{1,2})(?!\d)/);if(m&&+m[1]===f.n)sc=1;return sc}
-function matchFolder(files){const pairs=[];FILMS.forEach(f=>{if(f.imgSrc==='sheet')return;files.forEach(x=>{const sc=nameScore(f,x.name);if(sc>=.55)pairs.push([sc,f,x])})});
-  pairs.sort((a,b)=>b[0]-a[0]);const doneF=new Set(),doneX=new Set();
-  for(const [,f,x] of pairs){if(doneF.has(f)||doneX.has(x.id))continue;doneF.add(f);doneX.add(x.id);setImg(f,'https://drive.google.com/file/d/'+x.id+'/view','folder')}}
-
-/* 사람 찾기 (처음 보는 사진만, 한 번) */
-let detP=null;
-function detector(){return detP||(detP=(async()=>{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';const m=await import(V+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
-  return m.ObjectDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite'},runningMode:'IMAGE',scoreThreshold:.3,categoryAllowlist:['person']})})().catch(()=>null))}
-function pickFocal(ds,W,H){const P=ds.map(d=>{const b=d.boundingBox,a=b.width*b.height/(W*H),s=d.categories[0].score;return{x:(b.originX+b.width/2)/W,y:(b.originY+b.height*(a>.5?.5:.2))/H,w:a*s}}).sort((p,q)=>q.w-p.w);
-  if(!P.length)return[.5,.45];const p=P[0],q=P[1];if(q&&q.w>p.w*.6&&Math.abs(q.x-p.x)<.4)return[(p.x+q.x)/2,(p.y+q.y)/2];return[p.x,p.y]}
-async function autoFocal(f){const id=driveId(f.img);if(!id)return;const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
-  await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src='https://lh3.googleusercontent.com/d/'+id+'=w640'});
-  const od=await detector();if(!od)return;const p=pickFocal(od.detect(im).detections,im.naturalWidth,im.naturalHeight).map(v=>+v.toFixed(3));
-  f.fx=p[0];f.fy=p[1];try{localStorage.setItem('focal:'+id,JSON.stringify(p))}catch(e){}
-  document.querySelectorAll(`img[data-n="${f.n}"]`).forEach(el=>{el.dataset.fx=p[0];el.dataset.fy=p[1];fp(el)})}
-let focalRun=false;
-async function scheduleFocal(){if(focalRun)return;focalRun=true;await new Promise(r=>(window.requestIdleCallback||setTimeout)(r,{timeout:2000}));
-  for(const f of FILMS)if(f.img&&f.fx===undefined){try{await autoFocal(f)}catch(e){}}focalRun=false}
-
-/* 위아래·양옆 검은 띠 찾기 → 사진 부분만 [x0,y0,x1,y1] (0~1) */
-function trimOf(im){const id=im.dataset.id||'';if(im._trim)return im._trim;let t=null;
-  if(id){try{t=JSON.parse(localStorage.getItem('trim2:'+id)||'null')}catch(e){}}
-  if(!t){t=[0,0,1,1];if(im.crossOrigin){try{const w=160,h=Math.max(1,Math.round(w*im.naturalHeight/im.naturalWidth)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
-      const L=(i)=>d[i]*.299+d[i+1]*.587+d[i+2]*.114;
-      const rowBar=y=>{let mx=0,sm=0;for(let i=0;i<w;i++){const v=L((y*w+i)*4);mx=Math.max(mx,v);sm+=v}return mx<28&&sm/w<12};
-      const colBar=X=>{let mx=0,sm=0;for(let j=0;j<h;j++){const v=L((j*w+X)*4);mx=Math.max(mx,v);sm+=v}return mx<28&&sm/h<12};
-      let y0=0,y1=h-1,x0=0,x1=w-1;while(y0<h*.35&&rowBar(y0))y0++;while(y1>h*.65&&rowBar(y1))y1--;while(x0<w*.35&&colBar(x0))x0++;while(x1>w*.65&&colBar(x1))x1--;if(!(x0>0&&x1<w-1&&Math.abs(x0-(w-1-x1))<=3)){x0=0;x1=w-1}
-      const pad=1;t=[x0?(x0+pad)/w:0,y0?(y0+pad)/h:0,x1<w-1?(x1-pad+1)/w:1,y1<h-1?(y1-pad+1)/h:1].map(v=>+v.toFixed(4));
-      if(id)try{localStorage.setItem('trim2:'+id,JSON.stringify(t))}catch(e){}}catch(e){}}}
-  return im._trim=t}
-/* 4:5 칸 안에서 검은 띠를 빼고, 인물 중심이 가운데 오도록 자르기 */
-window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,box=im.parentNode,bw=box.clientWidth,bh=box.clientHeight;if(!W||!bw||!bh)return;
-  const t=trimOf(im),cx0=t[0]*W,cy0=t[1]*H,cw=(t[2]-t[0])*W,ch=(t[3]-t[1])*H,k=Math.max(bw/cw,bh/ch),vw=bw/k,vh=bh/k;
-  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const sx=cl(+im.dataset.fx*W-vw/2,cx0,cx0+cw-vw),sy=cl(+im.dataset.fy*H-vh/2,cy0,cy0+ch-vh);
-  Object.assign(im.style,{inset:'auto',left:(-sx*k/bw*100)+'%',top:(-sy*k/bh*100)+'%',width:(W*k/bw*100)+'%',height:(H*k/bh*100)+'%',maxWidth:'none',objectFit:'fill'})};
-const SESS=[{name:'1회차',date:'1월 15일(금)',time:''},{name:'2회차',date:'1월 16일(토)',time:''}];  /* date: '1월 ○일(토)', time: '14:00' 처럼 입력 */
-
-const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const num=n=>String(n).padStart(2,'0');
-const title=f=>f.t||`작품 ${num(f.n)}`;
-const TBA='<span style="color:var(--mute)">공개 예정</span>';
-const val=v=>v?esc(v):TBA;
-const dir=f=>f.d||'감독 공개 예정';
-const rt=f=>f.rtx||(f.rt?`${f.rt}분`:'—');
-
-function rnd(seed){let s=seed*9301+49297;return()=>(s=(s*9301+49297)%233280)/233280}
-/* 구글 드라이브 공유 링크 → 바로 보이는 이미지 주소 */
-function imgURL(u){u=String(u||'').trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]{20,})/)||u.match(/docs\.google\.com\/.*\/d\/([\w-]{20,})/);return m?`https://lh3.googleusercontent.com/d/${m[1]}=w1200`:u}
-function art(f,id){
-  if(f.img){const keep=f.img;f.img='';const svg=art(f,id);f.img=keep;
-    const u=imgURL(f.img),dz=/googleusercontent\.com/.test(u);
-    return `<div style="position:relative;width:100%;height:100%;overflow:hidden">${svg}<img src="${esc(u)}"${dz?' crossorigin="anonymous"':''} data-id="${esc(driveId(f.img))}" alt="${esc(title(f))} 포스터" loading="lazy" referrerpolicy="no-referrer" data-n="${f.n}" data-fx="${f.fx??.5}" data-fy="${f.fy??.45}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onload="fp(this)" onerror="this.remove()"></div>`}
-  const r=rnd(f.n*7+3),[A,B]=f.c,W=200,H=250,dark=['#1A1A1A','#3A3A3A','#2B2D6E','#111111'].includes(A);
-  const third=dark?'#F2EEE6':'#111111';let out='';
-  const k=2+Math.floor(r()*2);
-  for(let j=0;j<k;j++){
-    const w=40+r()*90,h=24+r()*80,x=18+r()*(W-w-36),y=50+r()*(H-h-90),rot=(r()-.5)*14;
-    const col=j===0?B:(r()>.5?third:B),fill=r()>.3;
-    out+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${(x+w/2).toFixed(1)} ${(y+h/2).toFixed(1)})" fill="${fill?col:'none'}" stroke="${col}" stroke-width="2"/>`;
+(function () {
+  var target = Date.parse('2027-01-04T00:00:00+09:00');
+  var cd = document.getElementById('countdown'), op = document.getElementById('opened');
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var ms = Math.max(0, target - Date.now()), s = Math.floor(ms / 1000);
+    var v = { days: Math.floor(s / 86400), hours: Math.floor((s % 86400) / 3600), mins: Math.floor((s % 3600) / 60), secs: s % 60 };
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = pad(v[el.dataset.t]); });
+    cd.style.display = ms > 0 ? 'contents' : 'none';
+    op.style.display = ms > 0 ? 'none' : 'contents';
   }
-  const bx=30+r()*(W-60),by=40+r()*60;
-  out+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(8+r()*6).toFixed(1)}" fill="${third}"/>`;
-  out+=`<line x1="18" x2="${W-18}" y1="${H-30}" y2="${H-30}" stroke="${third}" stroke-width="1.5" opacity=".7"/>`;
-  out+=`<text x="18" y="${H-12}" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="${third}">${num(f.n)}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${W}" height="${H}" fill="${A}"/>${out}</svg>`;
-}
-const sw=f=>`<span class="sw" aria-hidden="true"><i style="background:${f.c[0]}"></i><i style="background:${f.c[1]}"></i></span>`;
+  tick(); setInterval(tick, 1000);
+
+  var stage = document.getElementById('stage'), inner = document.getElementById('stageInner');
+  function fit() {
+    var sc = Math.min(1, Math.max(0.35, (window.innerWidth - 32) / 760));
+    stage.style.width = Math.round(760 * sc) + 'px';
+    stage.style.height = Math.round(300 * sc) + 'px';
+    inner.style.transform = 'scale(' + sc + ')';
+  }
+  fit(); window.addEventListener('resize', fit);
 
 
-/* 영화관 그림 */
-const hall=document.getElementById('hall'),tip=document.getElementById('tip');
-{
-  let s=`<rect x="170" y="14" width="420" height="150" fill="#f0f0f0"/><image href="slogan/line.png" x="200" y="64" width="360" height="49"/><polygon points="170,164 590,164 400,470 360,470" fill="#f0f0f0" opacity=".06"/>`;
-  const rows=[{y:232,w:46,h:20,gap:22},{y:284,w:54,h:24,gap:26},{y:342,w:62,h:27,gap:30},{y:408,w:70,h:30,gap:34}];
-  rows.forEach((rw,ri)=>{
-    const total=5*rw.w+4*rw.gap,x0=380-total/2;
-    for(let c=0;c<5;c++){
-      const f=FILMS[ri*5+c],x=x0+c*(rw.w+rw.gap),rot=((c-2)*1.2*(ri%2?1:-1)).toFixed(1);
-      s+=`<g class="seat" tabindex="0" role="button" data-n="${f.n}" aria-label="${esc(title(f))} 열기"><rect x="${x}" y="${rw.y}" width="${rw.w}" height="${rw.h}" fill="${f.c[0]}" stroke="#000" stroke-width="1.5" transform="rotate(${rot} ${x+rw.w/2} ${rw.y+rw.h/2})"/></g>`;
-    }
+  var bgm = document.getElementById('bgm');
+  bgm.volume = 0.6;
+  function start() { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); }
+  start();
+  bgm.addEventListener('canplay', start, { once: true });
+  // 브라우저가 소리 자동재생을 막으면, 첫 터치·클릭·키·스크롤 순간 바로 재생
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, function once() {
+      if (bgm.paused) start();
+      window.removeEventListener(ev, once);
+    }, { passive: true });
   });
-  const seatX=380,seatTop=342-1;
-  s+=`<circle class="ball" cx="${seatX}" cy="${seatTop-11}" r="11" fill="currentColor"/>`;
-  hall.innerHTML=s;
-  hall.addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)go(+g.dataset.n)});
-  hall.addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+g.dataset.n)}});
-  hall.addEventListener('mouseover',e=>{const g=e.target.closest('.seat');if(g){const f=FILMS[g.dataset.n-1];tip.textContent=`${title(f)} · ${dir(f)} · ${f.s}회차`}});
-  hall.addEventListener('mouseleave',()=>tip.textContent='좌석 하나가 한 편의 영화예요. 눌러 보세요.');
-}
-
-
-/* Sponsors: 로고는 sponsors 폴더에 있어요 */
-const SPONSORS=[
-  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png'},
-  {name:'플레인 아카이브',en:'Plain Archive',role:'후원',url:'https://smartstore.naver.com/plainarchive',logo:'sponsors/plainarchive.png'},
-  {name:'인천 앞바다 첫사이다',en:'인천 앞바다 첫사이다',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png'},
-  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:'sponsors/wearwhere.png'}
-];
-document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)} · ${esc(p.en||p.name)}</small></a>`).join('');
-document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');
-
-/* 상영작 아카이브 */
-let view='grid',sortK='n',sortD=1;
-try{const v=localStorage.getItem('sj-view');if(v)view=v}catch(e){}
-const out=document.getElementById('out'),q=document.getElementById('q');
-function list(){
-  const s=q.value.trim().toLowerCase();
-  return FILMS.filter(f=>!s||(title(f)+' '+dir(f)+' '+f.g).toLowerCase().includes(s))
-    .sort((a,b)=>{const va=sortK==='t'?title(a):sortK==='d'?dir(a):a[sortK]??0,vb=sortK==='t'?title(b):sortK==='d'?dir(b):b[sortK]??0;return(va>vb?1:va<vb?-1:a.n-b.n)*sortD});
-}
-function render(){
-  document.getElementById('vGrid').setAttribute('aria-pressed',view==='grid');
-  document.getElementById('vList').setAttribute('aria-pressed',view==='list');
-  const L=list();document.getElementById('cnt').textContent=q.value.trim()?`${L.length}편 찾음`:'';
-  if(!L.length){out.innerHTML='<p class="empty">찾는 작품이 없어요. 다른 단어로 검색해 보세요.</p>';return}
-  if(view==='grid'){
-    const cards=L.map(f=>`<button type="button" class="card" data-n="${f.n}"><div class="lab"><span>${esc(title(f))}</span><span class="no" style="margin-left:auto">${num(f.n)}</span></div><div class="box"><div class="art">${art(f)}</div></div><div class="cap"><span>${esc(dir(f))}${f.rtx||f.rt?' · '+esc(rt(f)):''} · ${f.s}회차</span>${sw(f)}</div></button>`);
-    out.innerHTML=`<div class="grid">${cards.join('')}</div>`;
-  }else{
-    const th=(k,l,c='')=>`<th class="${c}"><button type="button" data-k="${k}">${l}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button></th>`;
-    out.innerHTML=`<table class="stack"><thead><tr>${th('n','No.')}<th aria-label="이미지"></th>${th('t','제목')}${th('d','감독')}${th('rt','러닝타임','col-hide')}${th('s','회차')}<th class="col-hide">색</th></tr></thead><tbody>${L.map(f=>`<tr data-n="${f.n}" tabindex="0"><td class="n">${num(f.n)}</td><td><span class="mini">${art(f)}</span></td><td><b style="font-weight:600">${esc(title(f))}</b></td><td>${esc(dir(f))}</td><td class="col-hide">${rt(f)}</td><td>${f.s}회차</td><td class="col-hide">${sw(f)}</td></tr>`).join('')}</tbody></table>`;
-  }
-}
-out.addEventListener('click',e=>{
-  const h=e.target.closest('th button');if(h){const k=h.dataset.k;sortD=sortK===k?-sortD:1;sortK=k;render();return}
-  const c=e.target.closest('[data-n]');if(c){e.preventDefault();go(+c.dataset.n)}
-});
-out.addEventListener('keydown',e=>{const r=e.target.closest('tr[data-n]');if(r&&e.key==='Enter')go(+r.dataset.n)});
-q.addEventListener('input',render);
-for(const [id,v] of [['vGrid','grid'],['vList','list']])document.getElementById(id).addEventListener('click',()=>{view=v;try{localStorage.setItem('sj-view',v)}catch(e){}render();document.getElementById('films').scrollIntoView()});
-render();
-
-/* 상영시간표: 2회차, 회차당 10편 */
-function renderSched(){document.getElementById('days').innerHTML=SESS.map((S,si)=>{const fs=FILMS.filter(f=>f.s===si+1),tot=Math.round(fs.reduce((a,f)=>a+(f.rt||0),0));
-  return `<div class="day"><div class="dayh"><span>${S.name}</span><small>${S.date?esc(S.date):'날짜 공개 예정'}</small></div><div class="dayb">
-  <div class="slot"><time>${S.time?esc(S.time):'--:--'}</time><div><b style="font-weight:500">${fs.length}편 연속 상영 · 관객과의 대화</b><p>${tot?'총 상영 시간 약 '+tot+'분':'총 상영 시간 공개 예정'}</p><div class="dots">${fs.map(f=>`<i style="background:${f.c[0]}"></i>`).join('')}</div></div></div>
-  ${fs.map(f=>`<a class="srow" href="#film-${num(f.n)}"><span class="n">${num(f.n)}</span><span>${esc(title(f))}${f.en?`<small> ${esc(f.en)}</small>`:''}</span><span class="r">${rt(f)}</span></a>`).join('')}</div></div>`}).join('');}
-renderSched();
-
-/* 작품 페이지 (#film-01 ~ #film-21) */
-const fp=document.getElementById('fp'),mainEl=document.getElementById('top');
-function go(n){location.hash='film-'+num(n)}
-function filmPage(f){
-  const N=FILMS.length,prev=FILMS[(f.n-2+N)%N],next=FILMS[f.n%N];
-  const cr=(arr)=>!arr||!arr.length?`<p class="note" style="margin:0">공개 예정</p>`:arr.some(([r])=>r)?`<dl class="meta" style="border:0;padding:0">${arr.map(([r,nm])=>`<dt>${esc(r)}</dt><dd>${esc(nm)}</dd>`).join('')}</dl>`:`<p class="names">${arr.map(([,nm])=>esc(nm)).join(' · ')}</p>`;
-  const tech=[['상영 방식',f.fmt],['해상도',f.res],['화면비',f.ar],['프레임레이트',f.fps],['사운드',f.snd],['자막',f.sub]];
-  return `<a class="back" href="#films">← 상영작 목록</a>
-  <div class="lab blue" style="margin-top:14px">작품 ${num(f.n)} · ${f.s}회차</div>
-  <div class="fph">
-    <div class="box fpart"><div class="art">${art(f)}</div></div>
-    <div class="fpt">
-      <div><span class="sw">${sw(f)}</span>
-      <h1 style="margin-top:14px">${esc(title(f))}</h1>
-      <p class="en">${f.en?esc(f.en):'English title TBA'}</p></div>
-      <dl class="meta"><dt>감독</dt><dd>${val(f.d)}</dd><dt>러닝타임</dt><dd>${f.rtx||f.rt?esc(rt(f)):TBA}</dd><dt>장르</dt><dd>${val(f.g)}</dd><dt>상영</dt><dd>${SESS[f.s-1].name}${SESS[f.s-1].date?' · '+esc(SESS[f.s-1].date):''}${SESS[f.s-1].time?' '+esc(SESS[f.s-1].time):''}</dd></dl>
-      <p class="logl">${f.log?esc(f.log):'<span style="color:var(--mute)">로그라인이 곧 공개됩니다.</span>'}</p>
-    </div>
-  </div>
-  <div class="two sec" style="margin-top:clamp(28px,4vw,48px)">
-    <div><div class="lab">시놉시스 Synopsis</div><div class="pad prose">${f.syn?esc(f.syn):TBA}</div></div>
-    <div><div class="lab">연출 의도 Director's note</div><div class="pad prose">${f.note?esc(f.note):TBA}</div></div>
-  </div>
-  <div class="two sec">
-    <div><div class="lab">주요 스태프 Staff</div><div class="pad">${cr(f.staff)}</div></div>
-    <div><div class="lab">주요 출연진 Cast</div><div class="pad">${cr(f.cast)}</div></div>
-  </div>
-  <div class="sec"><div class="lab">상영 정보 Technical</div>
-    <div class="tech">${tech.map(([k,v])=>`<div><span>${k}</span><b>${val(v)}</b></div>`).join('')}</div></div>
-  <nav class="pn" aria-label="다른 작품">
-    <a href="#film-${num(prev.n)}">← ${num(prev.n)} ${esc(title(prev))}</a>
-    <a href="#film-${num(next.n)}" style="text-align:right">${num(next.n)} ${esc(title(next))} →</a>
-  </nav>`;
-}
-function route(){
-  const m=location.hash.match(/^#film-(\d{1,2})$/),f=m&&FILMS[+m[1]-1];
-  if(f){fp.innerHTML=filmPage(f);fp.hidden=false;mainEl.hidden=true;document.title=`${title(f)} — 걱정 마, 우린 준비됐어!`;window.scrollTo(0,0);return}
-  fp.hidden=true;mainEl.hidden=false;document.title='걱정 마, 우린 준비됐어! — 세종대학교 영화제작WS2 상영회';
-  const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();
-}
-window.addEventListener('hashchange',route);route();
-
-/* ── 구글 시트 연동 ──
-   시트에서 [파일 → 공유 → 웹에 게시 → (탭 선택) → CSV] 로 게시한 링크를 아래에 붙여 넣으면,
-   시트를 고칠 때마다 사이트에 자동 반영돼요. (구글 쪽 캐시 때문에 최대 5분쯤 걸릴 수 있어요)
-   '응답 정리' 탭을 그대로 게시해도 돼요. 응답이 들어온 순서대로 작품 01, 02 … 번호가 붙고,
-   머리글에 '제목(국문)', '러닝타임', '시놉시스' 같은 단어가 들어 있으면 알아서 맞는 칸에 들어가요.
-   타임스탬프·이메일·연락처·학번 열은 사이트에 표시하지 않아요. '번호'·'회차' 열이 있으면 그 값을 따릅니다.
-   스태프·출연진은 한 칸에 "촬영: 홍길동 / 조명: 김철수" 처럼 슬래시나 줄바꿈으로 구분. */
-const SHEET_CSV='https://docs.google.com/spreadsheets/d/1vJuBGo3Yn6QtAlMGWBdBKhQEyW0s2xRskYiz0Tr5UEs/gviz/tq?tqx=out:csv&gid=0';  /* 상영작 정보 시트 (첫 탭, gid=0). 'No.' 열 번호가 작품 번호가 돼요 */
-function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
-  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
-  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
-  if(c||r.length){r.push(c);rows.push(r)}return rows}
-const RULES=[['no',/^\s*(no\.?|번호)\s*$/i],['en',/영문|english/i],['t',/국문|제목|title/i],['rt',/러닝|상영\s*시간|runtime/i],['g',/장르|genre/i],['log',/로그\s*라인|logline/i],['syn',/시놉|줄거리|synopsis/i],['note',/연출\s*의도|기획\s*의도|director/i],['staff',/스태프|staff/i],['cast',/출연|배우|cast/i],['fmt',/상영\s*방식|상영\s*포맷|format/i],['res',/해상도|resolution/i],['ar',/화면\s*비|aspect/i],['fps',/프레임|fps/i],['snd',/사운드|음향|sound/i],['sub',/자막|subtitle/i],['img',/이미지|포스터|스틸|image/i],['s',/회차/],['d',/감독|연출자|^\s*(이름|성명)\s*$/]];
-const colKey=h=>{h=String(h||'').replace(/\s+/g,' ').trim();if(/타임스탬프|timestamp|이메일|email|연락처|전화|학번|링크|파일|저작권|음원|초상권|동의|확인|요청|동반|주의|비고|GV/i.test(h))return null;const r=RULES.find(([,re])=>re.test(h));return r?r[0]:null};
-const pairs=v=>{v=String(v||'').trim();if(!v)return[];let parts=v.split(/\s*(?:\/|\n|·|,|，)\s*/);
-  if(parts.length===1&&/^[가-힣]{2,4}(\s+[가-힣]{2,4})+$/.test(v))parts=v.split(/\s+/);
-  return parts.map(x=>x.trim()).filter(Boolean).map(x=>{let m=x.match(/^(.+?)\s*[:：]\s*(.+)$/);if(m)return[m[1],m[2]];m=x.match(/^(.+?)\s*[(（](.+?)[)）]$/);return m?[m[2],m[1]]:['',x]})};
-const sheetP=!SHEET_CSV?Promise.resolve():fetch(SHEET_CSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{
-  const rows=parseCSV(t.replace(/^﻿/,''));if(rows.length<2)return;
-  const head=[],used=new Set();rows[0].forEach(h=>{const k=colKey(h);head.push(k&&!used.has(k)?(used.add(k),k):null)});
-  let cnt=0;rows.slice(1).forEach((r,ri)=>{const o={};head.forEach((k,ci)=>{if(k)o[k]=(r[ci]||'').trim()});
-    if(!(o.t||o.d)||/예시/.test((o.t||'')+(o.d||'')))return;cnt++;const no=parseInt(o.no,10),idx=no>0&&no<100?no:cnt;
-    while(FILMS.length<idx)FILMS.push(newFilm(FILMS.length));const f=FILMS[idx-1];
-    if(o.img)setImg(f,o.img,'sheet');for(const k of ['t','en','d','g','log','syn','note','fmt','res','ar','fps','snd','sub'])if(o[k])f[k]=o[k];
-    if(o.rt){f.rtx=o.rt;const m=o.rt.match(/(\d+)\s*분(?:\s*(\d+)\s*초)?/)||o.rt.match(/(\d+)/);if(m)f.rt=+m[1]+(m[2]?+m[2]/60:0)}
-    if(o.s){const m=o.s.match(/[12]/);if(m)f.s=+m[0]}
-    if(o.staff)f.staff=pairs(o.staff);if(o.cast)f.cast=pairs(o.cast);});
-  render();renderSched();route();
-}).catch(()=>{});
-const folderP=!FOLDER_API?Promise.resolve(null):fetch(FOLDER_API,{cache:'no-store'}).then(r=>r.json()).then(j=>j.files||[]).catch(()=>null);
-Promise.all([sheetP,folderP]).then(([,files])=>{if(files&&files.length){matchFolder(files);render();renderSched();route()}scheduleFocal()});
-
-/* 메뉴 현재 위치 */
-const links=[...document.querySelectorAll('header nav a')];
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['films','schedule','guide','sponsors','about'].forEach(id=>io.observe(document.getElementById(id)));
-}
-
-/* 오시는 길 창: 처음 들어올 때 한 번 + 가이드에서 다시 열기 */
-{const W=document.getElementById('way');if(W){const line=document.getElementById('wayLine'),dot=document.getElementById('wayDot'),steps=[...document.querySelectorAll('#waySteps li')],len=line.getTotalLength();
-  const STOP=[0,.06,.3,.55,.98];const mg=document.getElementById('wayMarks');mg.innerHTML=STOP.map((f,i)=>{const p=line.getPointAtLength(f*line.getTotalLength());const ox=i===0?-74:i===4?-40:-36,oy=i===0?54:i===4?-26:0;return `<g class="mk${i===4?' end':''}" transform="translate(${p.x+ox},${p.y+oy})"><circle r="19"/><text>${i+1}</text></g>`}).join('');const marks=[...mg.querySelectorAll('.mk')];let raf=0,t0=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function frame(now){const D=5200,p=Math.min(1,(now-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-    line.style.strokeDasharray=`${e} 1`;const pt=line.getPointAtLength(e*len);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
-    steps.forEach((li,i)=>li.classList.toggle('on',e>=STOP[i]));marks.forEach((m,i)=>m.classList.toggle('on',e>=STOP[i]));if(p<1)raf=requestAnimationFrame(frame)}
-  function play(){cancelAnimationFrame(raf);steps.forEach(l=>l.classList.remove('on'));marks.forEach(m=>m.classList.remove('on'));
-    if(RM){line.style.strokeDasharray='1 1';const pt=line.getPointAtLength(len);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);steps.forEach(l=>l.classList.add('on'));marks.forEach(m=>m.classList.add('on'));return}
-    line.style.strokeDasharray='0 1';setTimeout(()=>{t0=performance.now();raf=requestAnimationFrame(frame)},450)}
-  let last=null;
-  window.openWay=function(){last=document.activeElement;W.hidden=false;requestAnimationFrame(()=>W.classList.add('on'));document.documentElement.style.overflow='hidden';document.getElementById('wayX').focus({preventScroll:true});W.querySelector('.wayb').scrollTop=0;play()};
-  function close(){W.classList.remove('on');document.documentElement.style.overflow='';setTimeout(()=>{W.hidden=true},300);cancelAnimationFrame(raf);try{sessionStorage.setItem('waySeen','1')}catch(e){}if(last&&last.focus)last.focus()}
-  document.getElementById('wayX').onclick=close;document.getElementById('wayOk').onclick=close;document.getElementById('wayR').onclick=play;
-  W.addEventListener('click',e=>{if(e.target===W)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)close()});
-  const op=document.getElementById('wayOpen');if(op)op.onclick=()=>openWay();
-  let seen=false;try{seen=sessionStorage.getItem('waySeen')==='1'}catch(e){}
-  window.__wayAuto=!seen&&!/^#film-/.test(location.hash);}}
-
-window.afterIntro=function(){if(window.__wayAuto&&window.openWay){window.__wayAuto=false;openWay()}};if(!document.getElementById('intro'))afterIntro();
+})();
 </script>
 </body>
 </html>
