@@ -154,7 +154,7 @@ td.n{color:var(--mute);width:3.5em}
 .logl{font-size:clamp(19px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;margin:0;max-width:30em}
 .prose{white-space:pre-line;font-size:16px;line-height:1.8;max-width:40em}
 .names{margin:0;font-size:16px;line-height:1.9}
-.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 16px}
+.tech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16px}
 .tech div{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
 .tech span{font-size:13px;color:var(--mute)}.tech b{font-weight:500}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line);padding-top:16px;font-size:15px}
@@ -735,7 +735,8 @@ function go(n){location.hash='film-'+num(n)}
 function filmPage(f){
   const N=ORDER.length,prev=ORDER[(f.o-2+N)%N],next=ORDER[f.o%N];
   const cr=(arr)=>!arr||!arr.length?`<p class="note" style="margin:0">공개 예정</p>`:arr.some(([r])=>r)?`<dl class="meta" style="border:0;padding:0">${arr.map(([r,nm])=>`<dt>${esc(r)}</dt><dd>${esc(nm)}</dd>`).join('')}</dl>`:`<p class="names">${arr.map(([,nm])=>esc(nm)).join(' · ')}</p>`;
-  const tech=[['상영 방식',f.fmt],['해상도',f.res],['화면비',f.ar],['프레임레이트',f.fps],['사운드',f.snd],['자막',f.sub]];
+  /* 상영 정보: 관객에게 필요한 것만. 더 보여 주려면 ['사운드',f.snd] 처럼 추가하세요. 시트가 빈 항목은 숨겨요 */
+  const tech=[['화면비',f.ar],['자막',f.sub]].filter(([,v])=>v);
   return `<a class="back" href="#films">← 상영작 목록</a>
   <div class="lab blue" style="margin-top:14px">섹션 ${f.sec.no} ${esc(f.sec.name)}</div>
   <div class="fph">
@@ -757,8 +758,7 @@ function filmPage(f){
     <div><div class="lab">주요 스태프 Staff</div><div class="pad">${cr(f.staff)}</div></div>
     <div><div class="lab">주요 출연진 Cast</div><div class="pad">${cr(f.cast)}</div></div>
   </div>
-  <div class="sec"><div class="lab">상영 정보 Technical</div>
-    <div class="tech">${tech.map(([k,v])=>`<div><span>${k}</span><b>${val(v)}</b></div>`).join('')}</div></div>
+  ${tech.length?`<div class="sec"><div class="lab">상영 정보</div><div class="tech">${tech.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div></div>`:''}
   <nav class="pn" aria-label="다른 작품">
     <a href="#film-${num(prev.n)}">← ${prev.at} ${esc(title(prev))}</a>
     <a href="#film-${num(next.n)}" style="text-align:right">${next.at} ${esc(title(next))} →</a>
