@@ -350,6 +350,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 .thero p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.7}
 .thero .back{font-size:14px;color:var(--blue);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .tpage #tickets{padding-top:0;border-top:0}.tpage #tickets>.lab{display:none}
+.sess{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.sc b{line-height:1.3}.sc .left{margin-top:auto}
 </style>
 </head>
 <body>
@@ -370,10 +371,10 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
     <a class="back" href="../#guide">오시는 길 · 관람 안내 →</a>
   </div>
   <section class="sec" id="tickets">
-    <div class="lab blue">예약 Tickets <span class="cnt">무료 · 회차별 70석 · 좌석 지정</span></div>
+    <div class="lab blue">예약 Tickets <span class="cnt">무료 · 섹션별 70석 · 좌석 지정</span></div>
     <div class="tkw">
       <form id="bk" class="tkf" novalidate>
-        <fieldset class="tset"><legend>회차 선택</legend><div id="sessList" class="sess"></div></fieldset>
+        <fieldset class="tset"><legend>섹션 선택 <small>섹션마다 따로 예매해 주세요</small></legend><div id="sessList" class="sess"></div></fieldset>
         <fieldset class="tset"><legend>좌석 선택 <small>한 번에 최대 2석</small></legend><div id="seatMap" class="smap"></div><p id="seatSel" class="ssel"></p></fieldset>
         <div class="frow">
           <div class="fld"><label for="bName">이름</label><input id="bName" autocomplete="name" maxlength="30" required></div>
@@ -418,7 +419,14 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 
 <svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <script>
-window.__SESS=[{name:'1회차',date:'1월 15일(금)',time:''},{name:'2회차',date:'1월 16일(토)',time:''}];
+/* 섹션 이름·시간. 예약 시트의 '회차' 탭에 같은 ID(P1~P5) 줄이 있으면 예매가 열려요 */
+window.__SESS=[
+  {id:'P1',name:'번지점프를 하다',date:'2027. 1. 15 (금)',time:'16:00–18:00'},
+  {id:'P2',name:'좋은 놈, 나쁜 놈, 이상한 놈',date:'2027. 1. 15 (금)',time:'19:00–21:00'},
+  {id:'P3',name:'미술관 옆 동물원',date:'2027. 1. 16 (토)',time:'12:00–14:00'},
+  {id:'P4',name:'지구를 지켜라!',date:'2027. 1. 16 (토)',time:'15:00–17:00'},
+  {id:'P5',name:'미워도 다시 한 번',date:'2027. 1. 16 (토)',time:'18:00–20:00'}
+];
 {const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPONSORS=[
   {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png'},
@@ -431,10 +439,12 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
 {const SESS=window.__SESS||[],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const BOOK_API='https://script.google.com/macros/s/AKfycbwwfGFxrZajYTocpGB1suHbys8POFJBob9zjPTX1hlk_Zmb540lSPZCAuEJKzrJ4LUl9Q/exec';  /* 예약 Apps Script 웹 앱 주소 (…/exec) */
  const $=id=>document.getElementById(id),list=$('sessList'),form=$('bk'),msg=$('bMsg'),btn=$('bSubmit'),map=$('seatMap'),selTx=$('seatSel'),done=$('bDone');let SEAT={blocks:['A','B'],rows:7,cols:5},picked=[];
  const seatName=id=>{const m=/^(\d+)-(\d+)$/.exec(id);return m?`${m[1]}열 ${m[2]}번`:id};
- let sess=SESS.map((S,i)=>({id:'S'+(i+1),name:S.name,date:S.date?'2027. '+S.date.replace('월 ','. ').replace('일','').replace(/\(.\)/,m=>' '+m):'',time:S.time||'시간 공개 예정',cap:70,left:70,open:false,taken:[]})),max=2,sid='',n=1,live=false;
+ /* 서버에서 받은 예매 현황을 섹션 5개에 맞춘다. 아직 시트에 없는 섹션은 '준비 중' */
+ const fit=list=>SESS.map((S,i)=>({cap:70,left:70,taken:[],open:false,...(list||[]).find(x=>x.id===S.id),...S,no:i+1,has:(list||[]).some(x=>x.id===S.id)}));
+ let sess=fit(),max=2,sid='',live=false;const want='P'+(new URLSearchParams(location.search).get('s')||'');
  const fmtPhone=v=>{const d=v.replace(/\D/g,'').slice(0,11);return d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4)};
  ['bPhone','lPhone'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=fmtPhone(e.target.value)}));
- function drawMap(){const s=sess.find(x=>x.id===sid),taken=new Set(s?s.taken||[]:[]),off=!live||!s;
+ function drawMap(){const s=sess.find(x=>x.id===sid),taken=new Set(s?s.taken||[]:[]),off=!live||!s||!s.open;
    map.classList.toggle('off',off);
    const W=700,H=830,R0=300,RP=70,BW=232,GAP=96,X0=(W-2*BW-GAP)/2,P=BW/SEAT.cols,SZ=P*.8,nR=SEAT.rows,RB=R0+nR*RP,pc=(v,t)=>`${(v/t*100).toFixed(3)}%`;
    let g='',st='';for(let y=R0;y<=RB;y+=RP)g+=`<line x1="34" y1="${y}" x2="666" y2="${y}"/>`;
@@ -452,36 +462,36 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
      <text x="350" y="${RB+36}" class="pl">통로</text><text x="48" y="${RB+36}" class="pl">계단</text><text x="652" y="${RB+36}" class="pl">계단</text></svg>`;
    const seats=SEAT.blocks.map((b,k)=>Array.from({length:nR},(_,r)=>Array.from({length:SEAT.cols},(_,c)=>{const no=k*SEAT.cols+c+1,id=`${r+1}-${no}`,t=taken.has(id),x=X0+k*(BW+GAP)+c*P+(P-SZ)/2,y=R0+r*RP+(RP-SZ)/2;return `<button type="button" class="seat" data-id="${id}" style="left:${pc(x,W)};top:${pc(y,H)};width:${pc(SZ,W)};height:${pc(SZ,H)}" aria-label="${seatName(id)}${t?' 예약됨':''}" aria-pressed="${picked.includes(id)}"${t||off?' disabled':''}>${no}</button>`}).join('')).join('')).join('');
    map.innerHTML=`<div class="plan">${svg}${seats}</div><div class="slg"><span><i></i>선택 가능</span><span class="s"><i></i>선택한 좌석</span><span class="t"><i></i>예약된 좌석</span></div>`;
-   selTx.innerHTML=!live?'예약이 열리면 좌석을 고를 수 있어요.':!s?'회차를 먼저 골라 주세요.':picked.length?`선택한 좌석 <b>${picked.map(seatName).join(', ')}</b>`:`좌석을 골라 주세요 (최대 ${max}석).`}
+   selTx.innerHTML=!live||!sess.some(x=>x.open)?'예매가 열리면 좌석을 고를 수 있어요.':!s?'섹션을 먼저 골라 주세요.':picked.length?`선택한 좌석 <b>${picked.map(seatName).join(', ')}</b>`:`좌석을 골라 주세요 (최대 ${max}석).`}
  map.addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b||b.disabled)return;const id=b.dataset.id;
    if(picked.includes(id))picked=picked.filter(x=>x!==id);else{if(picked.length>=max){say(`한 번에 최대 ${max}석까지 고를 수 있어요.`);return}picked.push(id)}say('');drawMap()});
  function drawS(){list.innerHTML=sess.map(s=>{const off=!live||!s.open||s.left<=0,pct=s.cap?Math.round((1-s.left/s.cap)*100):0;
-   const st=!live?'예약 오픈 준비 중':!s.open?'예약 마감':s.left<=0?'매진':`잔여 ${s.left}석`;
-   return `<label class="sc${off?' off':''}"><input type="radio" name="sid" value="${esc(s.id)}"${sid===s.id?' checked':''}${off?' disabled':''}><b>${esc(s.name)}</b><span>${esc(s.date)} · ${esc(s.time)}</span>${live&&s.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<em class="left" style="font-style:normal">${st}</em></label>`}).join('');
-   btn.disabled=!live;drawMap()}
+   const st=!live||!s.has?'예매 준비 중':!s.open?'예약 마감':s.left<=0?'매진':`잔여 ${s.left}석`;
+   return `<label class="sc${off?' off':''}"><input type="radio" name="sid" value="${esc(s.id)}"${sid===s.id?' checked':''}${off?' disabled':''}><span>섹션 ${s.no}</span><b>${esc(s.name)}</b><span>${esc(s.date)}<br>${esc(s.time)}</span>${live&&s.has&&s.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<em class="left" style="font-style:normal">${st}</em></label>`}).join('');
+   btn.disabled=!live||!sess.some(s=>s.open);drawMap()}
  list.addEventListener('change',e=>{if(e.target.name==='sid'){sid=e.target.value;picked=[];drawMap()}});
  function say(t,ok){msg.textContent=t;msg.classList.toggle('ok',!!ok)}
  async function post(body){const r=await fetch(BOOK_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
  async function load(){if(!BOOK_API){drawS();say('예약은 곧 열려요.');return}
-   try{const j=await fetch(BOOK_API,{cache:'no-store'}).then(r=>r.json());if(j.ok){sess=j.sessions;max=j.max||2;if(j.seat)SEAT=j.seat;live=true;say('')}}catch(e){say('예약 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.')}drawS()}
+   try{const j=await fetch(BOOK_API,{cache:'no-store'}).then(r=>r.json());if(j.ok){sess=fit(j.sessions);max=j.max||2;if(j.seat)SEAT=j.seat;live=true;const w=sess.find(x=>x.id===want);if(w&&w.open&&w.left>0)sid=want;say(sess.some(x=>x.open)?'':'섹션별 예매를 준비하고 있어요.')}}catch(e){say('예약 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.')}drawS()}
  form.addEventListener('submit',async e=>{e.preventDefault();if(!live)return;
    const name=$('bName').value.trim(),phone=$('bPhone').value,email=$('bEmail').value.trim();
-   if(!sid)return say('회차를 골라 주세요.');if(!picked.length)return say('좌석을 골라 주세요.');if(!name){$('bName').focus();return say('이름을 입력해 주세요.')}
+   if(!sid)return say('섹션을 골라 주세요.');if(!picked.length)return say('좌석을 골라 주세요.');if(!name){$('bName').focus();return say('이름을 입력해 주세요.')}
    if(!/^01\d{8,9}$/.test(phone.replace(/\D/g,''))){$('bPhone').focus();return say('휴대전화 번호를 확인해 주세요.')}
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('bEmail').focus();return say('확인 메일을 받을 이메일 주소를 적어 주세요.')}
    if(!$('bAgree').checked)return say('개인정보 수집·이용에 동의해 주세요.');
    btn.disabled=true;btn.textContent='예약 중…';say('');
    try{const j=await post({action:'book',sid,name,phone,email,seats:picked,agree:true,hp:$('bHp').value});
-     if(j.sessions){sess=j.sessions;if(!j.ok){const t=new Set((sess.find(x=>x.id===sid)||{}).taken||[]);picked=picked.filter(x=>!t.has(x))}drawS()}
+     if(j.sessions){sess=fit(j.sessions);if(!j.ok){const t=new Set((sess.find(x=>x.id===sid)||{}).taken||[]);picked=picked.filter(x=>!t.has(x))}drawS()}
      if(!j.ok){say(j.msg||'예약하지 못했어요.')}
-     else{const s=j.session;done.hidden=false;done.innerHTML=`<p class="k">예약 완료 · 예약번호</p><p class="code">${esc(j.code)}</p><dl><dt>회차</dt><dd>${esc(s.name)} · ${esc(s.date)} ${esc(s.time)}</dd><dt>장소</dt><dd>세종 아트홀 혼</dd><dt>좌석</dt><dd>${esc((j.seats||[]).map(seatName).join(', '))}</dd><dt>이름</dt><dd>${esc(j.name)}</dd></dl><p class="nt">입장할 때 예약번호와 이름을 말씀해 주세요.<br>이 화면을 캡처해 두면 편해요.<br>${j.mailed===false?'확인 메일을 보내지 못했어요. 이 화면을 꼭 캡처해 주세요.':`확인 메일을 <b>${esc(email)}</b>로 보냈어요.`}</p>`;
+     else{const s=j.session;done.hidden=false;done.innerHTML=`<p class="k">예약 완료 · 예약번호</p><p class="code">${esc(j.code)}</p><dl><dt>상영</dt><dd>${esc(s.name)} · ${esc(s.date)} ${esc(s.time)}</dd><dt>장소</dt><dd>세종 아트홀 혼</dd><dt>좌석</dt><dd>${esc((j.seats||[]).map(seatName).join(', '))}</dd><dt>이름</dt><dd>${esc(j.name)}</dd></dl><p class="nt">입장할 때 예약번호와 이름을 말씀해 주세요.<br>이 화면을 캡처해 두면 편해요.<br>${j.mailed===false?'확인 메일을 보내지 못했어요. 이 화면을 꼭 캡처해 주세요.':`확인 메일을 <b>${esc(email)}</b>로 보냈어요.`}</p>`;
        form.reset();sid='';picked=[];drawS();say('예약이 완료됐어요.',true);$('lCode').value=j.code;$('lPhone').value=fmtPhone(phone);done.scrollIntoView({behavior:'smooth',block:'center'})}}
    catch(err){say('연결이 불안정해요. 잠시 후 다시 시도해 주세요.')}
    btn.disabled=false;btn.textContent='예약하기'});
  const lres=$('lRes');let pend=null;
- function showRes(j){const s=j.session||{};const c=j.status!=='예약';lres.innerHTML=`<dl><dt>예약번호</dt><dd>${esc(j.code)}</dd><dt>회차</dt><dd>${esc(s.name||'')} · ${esc(s.date||'')} ${esc(s.time||'')}</dd><dt>좌석</dt><dd>${esc((j.seats||[]).map(seatName).join(', '))}</dd><dt>이름</dt><dd>${esc(j.name)}</dd><dt>상태</dt><dd class="st${c?' c':''}">${c?'취소됨':'예약 완료'}</dd></dl>${c?'':'<button type="button" class="btn ghost" id="lCancel">예약 취소</button>'}`;
+ function showRes(j){const s=j.session||{};const c=j.status!=='예약';lres.innerHTML=`<dl><dt>예약번호</dt><dd>${esc(j.code)}</dd><dt>상영</dt><dd>${esc(s.name||'')} · ${esc(s.date||'')} ${esc(s.time||'')}</dd><dt>좌석</dt><dd>${esc((j.seats||[]).map(seatName).join(', '))}</dd><dt>이름</dt><dd>${esc(j.name)}</dd><dt>상태</dt><dd class="st${c?' c':''}">${c?'취소됨':'예약 완료'}</dd></dl>${c?'':'<button type="button" class="btn ghost" id="lCancel">예약 취소</button>'}`;
    const cb=$('lCancel');if(cb)cb.onclick=async()=>{if(cb.dataset.sure!=='1'){cb.dataset.sure='1';cb.textContent='정말 취소할까요? 한 번 더 누르면 취소돼요';return}
-     cb.disabled=true;try{const r=await post({action:'cancel',code:j.code,phone:pend});if(r.ok){if(r.sessions){sess=r.sessions;drawS()}showRes({...j,status:'취소'});lres.insertAdjacentHTML('beforeend','<p>예약이 취소됐어요.</p>')}else{lres.insertAdjacentHTML('beforeend',`<p>${esc(r.msg||'취소하지 못했어요.')}</p>`);cb.disabled=false}}catch(e){cb.disabled=false}}}
+     cb.disabled=true;try{const r=await post({action:'cancel',code:j.code,phone:pend});if(r.ok){if(r.sessions){sess=fit(r.sessions);drawS()}showRes({...j,status:'취소'});lres.insertAdjacentHTML('beforeend','<p>예약이 취소됐어요.</p>')}else{lres.insertAdjacentHTML('beforeend',`<p>${esc(r.msg||'취소하지 못했어요.')}</p>`);cb.disabled=false}}catch(e){cb.disabled=false}}}
  $('lk').addEventListener('submit',async e=>{e.preventDefault();if(!BOOK_API){lres.textContent='예약은 곧 열려요.';return}
    const code=$('lCode').value.trim(),phone=$('lPhone').value;if(!code||!phone){lres.textContent='예약번호와 휴대전화 번호를 입력해 주세요.';return}
    lres.textContent='확인 중…';try{const j=await post({action:'lookup',code,phone});pend=phone;if(j.ok)showRes(j);else lres.textContent=j.msg||'예약을 찾지 못했어요.'}catch(err){lres.textContent='연결이 불안정해요. 잠시 후 다시 시도해 주세요.'}});
