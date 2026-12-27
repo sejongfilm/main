@@ -371,7 +371,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
     <a class="back" href="../#guide">오시는 길 · 관람 안내 →</a>
   </div>
   <section class="sec" id="tickets">
-    <div class="lab blue">예약 Tickets <span class="cnt">무료 · 섹션별 70석 · 좌석 지정</span></div>
+    <div class="lab blue">예약 Tickets <span class="cnt">무료 · 좌석 지정</span></div>
     <div class="tkw">
       <form id="bk" class="tkf" novalidate>
         <fieldset class="tset"><legend>섹션 선택 <small>섹션마다 따로 예매해 주세요</small></legend><div id="sessList" class="sess"></div></fieldset>
@@ -466,7 +466,7 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
  map.addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b||b.disabled)return;const id=b.dataset.id;
    if(picked.includes(id))picked=picked.filter(x=>x!==id);else{if(picked.length>=max){say(`한 번에 최대 ${max}석까지 고를 수 있어요.`);return}picked.push(id)}say('');drawMap()});
  function drawS(){list.innerHTML=sess.map(s=>{const off=!live||!s.open||s.left<=0,pct=s.cap?Math.round((1-s.left/s.cap)*100):0;
-   const st=!live||!s.has?'예매 준비 중':!s.open?'예약 마감':s.left<=0?'매진':`잔여 ${s.left}석`;
+   const st=!live||!s.has?'예매 준비 중':s.soon?'1월 4일 0시 오픈':!s.open?'예약 마감':s.left<=0?'매진':`잔여 ${s.left}석`;
    return `<label class="sc${off?' off':''}"><input type="radio" name="sid" value="${esc(s.id)}"${sid===s.id?' checked':''}${off?' disabled':''}><span>섹션 ${s.no}</span><b>${esc(s.name)}</b><span>${esc(s.date)}<br>${esc(s.time)}</span>${live&&s.has&&s.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<em class="left" style="font-style:normal">${st}</em></label>`}).join('');
    btn.disabled=!live||!sess.some(s=>s.open);drawMap()}
  list.addEventListener('change',e=>{if(e.target.name==='sid'){sid=e.target.value;picked=[];drawMap()}});
