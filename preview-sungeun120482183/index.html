@@ -347,6 +347,34 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 .tcta:hover{background:#e2e5ff}
 .tc-l{display:flex;flex-direction:column;gap:8px}.tc-l b{font-size:clamp(20px,2.6vw,28px);font-weight:800;letter-spacing:-.01em}
 .tc-l span{color:var(--mute);font-size:14px;line-height:1.7}
+
+/* 섹션 편성 */
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;font-size:14px}
+.jump button[aria-pressed=true]{background:#0000e6;border-color:#0000e6;color:#fff}
+.fsec{margin-top:clamp(32px,4vw,56px);scroll-margin-top:100px}.fsec:first-child{margin-top:8px}
+.fsh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:#0000e6;color:#fff;padding:14px 18px;margin-bottom:18px}
+.fsh .n{font-size:14px;white-space:nowrap}.fsh h3{font-size:clamp(20px,2.4vw,32px);font-weight:600}
+.fsh .t{font-size:clamp(14px,1.3vw,18px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pend{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap;vertical-align:middle}
+.dayc{display:flex;flex-direction:column;gap:18px}
+.dayt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding:4px 0 10px;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em}
+.dayt small{font-size:14px;color:var(--mute);letter-spacing:0;font-weight:400}
+.sch .dayh{align-items:center;font-size:clamp(18px,1.7vw,22px);font-weight:600}.dayh .n{font-size:13px;font-weight:500;margin-right:10px;white-space:nowrap}
+.dayh time{font-size:15px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sch .srow{grid-template-columns:3.4em 22px minmax(0,1fr) auto;align-items:center;min-height:46px}
+.srow time{font-variant-numeric:tabular-nums}.srow i{width:22px;height:14px;border:1px solid var(--line)}
+.srow.gv{color:var(--blue);font-weight:600}.srow.gv .r{color:var(--blue)}
+.sch .bk{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-top:1px solid var(--line);font-size:15px;color:var(--blue);font-weight:600}
+.sch .bk:hover{background:var(--sky)}
+.tksec{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.tksec a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);padding:16px;min-height:148px;background:var(--bg);transition:background .2s}
+.tksec a:hover{background:#0000e6;color:#fff}.tksec a:hover small{color:#fff}
+.tksec small{color:var(--mute);font-size:13px}.tksec b{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.tksec span{margin-top:auto;font-size:14px;font-variant-numeric:tabular-nums}
+@media(min-width:1001px){.fsec .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}.fsec .card .lab{font-size:clamp(15px,1.25vw,18px)}}
+@media(max-width:1000px){.tksec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tksec{grid-template-columns:minmax(0,1fr)}.tksec a{min-height:0;padding:14px 16px}.fsh{grid-template-columns:auto 1fr}.fsh h3{grid-column:1/-1;grid-row:2}.fsh .t{text-align:right}.srow small{display:none}.jump{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;width:calc(100% + 28px)}.jump button{flex:none}}
 </style>
 </head>
 <body>
@@ -370,7 +398,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
       <dl class="meta">
         <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토)</dd>
         <dt>장소</dt><dd>세종 아트홀 혼</dd>
-        <dt>상영작</dt><dd>스무 편의 단편 · 2회차</dd>
+        <dt>편성</dt><dd>5개 섹션 · 섹션마다 GV</dd>
       </dl>
       <div class="acts"><a class="btn" href="tickets/">예매하기 →</a><a class="btn ghost" href="#films">상영작 보기</a></div>
     </div>
@@ -384,11 +412,9 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
   </section>
 
   <section class="sec" id="tickets">
-    <div class="lab blue">예매 Tickets <span class="cnt">무료 · 회차별 70석 · 좌석 지정</span></div>
-    <a class="tcta" href="tickets/">
-      <span class="tc-l"><b>좌석을 직접 골라 예매하세요</b><span>1회차 1월 15일(금) · 2회차 1월 16일(토) · 세종 아트홀 혼<br>예매하면 확인 메일을 보내 드려요. 예약 확인·취소도 예매 페이지에서 할 수 있어요.</span></span>
-      <span class="btn">예매 페이지로 →</span>
-    </a>
+    <div class="lab blue">예매 Tickets <span class="cnt">무료 · 섹션별 70석 · 좌석 지정</span></div>
+    <p class="note" style="padding:0 16px">보고 싶은 섹션을 골라 좌석을 직접 예매하세요. 예매하면 확인 메일을 보내 드리고, 예약 확인·취소도 예매 페이지에서 할 수 있어요.</p>
+    <div class="tksec" id="tksec"></div>
   </section>
 
   <section class="sec" id="films">
@@ -396,6 +422,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
     <div class="tools">
       <label for="q" style="position:absolute;left:-9999px">작품 검색</label>
       <input id="q" class="search" type="search" placeholder="제목·감독·장르 검색">
+      <span class="jump" id="jump" role="group" aria-label="섹션 고르기"></span>
       <span class="seg" role="group" aria-label="보기 방식"><button type="button" id="vGrid" aria-pressed="true">Grid</button><button type="button" id="vList" aria-pressed="false">List</button></span>
     </div>
     <div id="out"></div>
@@ -403,8 +430,8 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 
   <section class="sec" id="schedule">
     <div class="lab">상영시간표 Schedule</div>
-    <p class="note" style="padding:0 16px">총 2회차로 나누어 상영합니다. 1회차는 1월 15일(금), 2회차는 1월 16일(토)이에요. 상영 시간은 곧 공개됩니다.</p>
-    <div class="days" id="days"></div>
+    <p class="note" style="padding:0 16px">이틀 동안 5개 섹션으로 나누어 상영합니다. 섹션마다 상영이 끝나면 GV(관객과의 대화)가 이어져요. 작품별 시작 시각은 진행에 따라 조금 달라질 수 있어요.</p>
+    <div class="days sch" id="days"></div>
   </section>
 
   <section class="sec" id="guide">
@@ -413,7 +440,7 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
       <div class="g"><h3>입장</h3><p>상영 시작 10분 전부터 입장할 수 있어요. 상영이 시작된 뒤에는 다른 관객을 위해 입장이 제한될 수 있습니다.</p></div>
       <div class="g"><h3>관람 매너</h3><p>상영 중에는 휴대전화를 꺼 주세요. 화면 밝기와 진동도 다른 관객의 몰입을 방해할 수 있어요.</p></div>
       <div class="g"><h3>촬영·녹음</h3><p>상영 중 화면 촬영과 녹음은 할 수 없습니다. 작품은 연출자들의 소중한 첫 작업물입니다.</p></div>
-      <div class="g"><h3>관객과의 대화</h3><p>회차가 끝나면 연출자들과 짧은 대화 시간이 이어질 예정이에요. 궁금한 점을 자유롭게 물어봐 주세요.</p></div>
+      <div class="g"><h3>관객과의 대화 (GV)</h3><p>섹션마다 마지막 작품이 끝나면 연출자들과의 GV가 이어져요. 궁금한 점을 자유롭게 물어봐 주세요.</p></div>
       <div class="g"><h3>오시는 길</h3><p>7호선 어린이대공원역(세종대) 6번 출구 → 정문 → 충무관(세종 아트홀 혼).</p><p><button type="button" class="btn ghost" id="wayOpen" style="min-height:40px;font-size:14px">길 안내 애니메이션 보기</button></p></div>
       <div class="g"><h3>접근성</h3><p>휠체어 좌석이나 자막 등 관람에 도움이 필요하시면 미리 문의해 주세요. 최대한 준비하겠습니다.</p></div>
     </div>
@@ -433,12 +460,12 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
         <p>2026년 2학기, 스무 명이 각자 한 편씩 이야기를 쓰고 연출했습니다. 내 영화를 찍지 않는 날에는 서로의 촬영장에서 촬영·조명·미술·사운드 스태프가 되어 주었고, 그렇게 스무 편이 완성되었습니다.</p>
         <p>극영화부터 판타지, 스릴러, SF, 오컬트, 멜로까지. 8분짜리 짧은 작품부터 40분이 넘는 작품까지 장르도 길이도 제각각이지만, 모두 스무 명이 처음으로 함께 만든 결과물입니다. 상영회 역시 수강생들이 기획부터 운영까지 직접 꾸렸습니다.</p>
         <dl class="meta about-facts">
-          <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토), 2회차</dd>
+          <dt>일정</dt><dd>2027년 1월 15일(금) – 16일(토), 5개 섹션</dd>
           <dt>장소</dt><dd>세종 아트홀 혼</dd>
           <dt>상영작</dt><dd>스무 편의 단편영화</dd>
           <dt>만든 사람들</dt><dd>세종대학교 영화예술학과 28기 · 영화제작WS2</dd>
         </dl>
-        <p class="about-end">처음이라 서툴지만, 걱정마, 우린 준비됐어!</p>
+        <p class="about-end">처음이라 서툴지만, 걱정 마, 우린 준비됐어!</p>
       </div>
     </div>
   </section>
@@ -498,17 +525,33 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
   if(skip){it.remove();setTimeout(()=>window.afterIntro&&window.afterIntro(),300)}else{document.documentElement.style.overflow='hidden';const t=setTimeout(fin,2300);function fin(){clearTimeout(t);document.documentElement.style.overflow='';end()}it.addEventListener('click',fin)}}}
 {
 /* ── 상영작 정보: 확정되면 여기만 고치면 돼요 ──
-   t: 제목, d: 감독, rt: 러닝타임(분), g: 장르, s: 회차(1~4), syn: 시놉시스 */
-const PAL=[['#E8432B','#111111'],['#2F4BFF','#F2EEE6'],['#F2C230','#111111'],['#1F8A5B','#F2EEE6'],['#F39BB7','#2F4BFF'],['#1A1A1A','#E8432B'],['#9FB8D6','#111111'],['#D9D3C7','#E8432B'],['#6B3FA0','#F2C230'],['#FF7A1A','#2F4BFF'],['#0E6E6E','#F39BB7'],['#C8E04A','#111111'],['#B23A48','#F2EEE6'],['#3A3A3A','#C8E04A'],['#FFD9C2','#0E6E6E'],['#2B2D6E','#FF7A1A'],['#E6E1D3','#111111'],['#7FC8A9','#6B3FA0'],['#F5E6A8','#B23A48'],['#5A6B7A','#F2EEE6']];
+   t: 제목, d: 감독, rt: 러닝타임(분), g: 장르, syn: 시놉시스 */
+const PAL=[['#E8432B','#111111'],['#2F4BFF','#F2EEE6'],['#F2C230','#111111'],['#1F8A5B','#F2EEE6'],['#F39BB7','#2F4BFF'],['#1A1A1A','#E8432B'],['#9FB8D6','#111111'],['#D9D3C7','#E8432B'],['#6B3FA0','#F2C230'],['#FF7A1A','#2F4BFF'],['#0E6E6E','#F39BB7'],['#C8E04A','#111111'],['#B23A48','#F2EEE6'],['#3A3A3A','#C8E04A'],['#FFD9C2','#0E6E6E'],['#2B2D6E','#FF7A1A'],['#E6E1D3','#111111'],['#7FC8A9','#6B3FA0'],['#F5E6A8','#B23A48'],['#5A6B7A','#F2EEE6'],['#E8432B','#F2EEE6'],['#8A5CF0','#F2EEE6'],['#E07A9A','#111111']];
 /* 작품 한 편의 항목 (비워 두면 '공개 예정'으로 표시)
-   t: 제목(국문)  en: 제목(영문)  d: 감독  rt: 러닝타임(분)  g: 장르  s: 상영 회차(1 또는 2)
+   t: 제목(국문)  en: 제목(영문)  d: 감독  rt: 러닝타임(분)  g: 장르
    log: 로그라인  syn: 시놉시스  note: 연출 의도
    staff: 주요 스태프 [['촬영','홍길동'], ...]  cast: 주요 출연진 [['수아','김배우'], ...]
    fmt: 상영 방식  res: 해상도  ar: 화면비  fps: 프레임레이트  snd: 사운드  sub: 자막
    img: 포스터·스틸 이미지 파일 이름 (예: 'films/01.jpg') */
-const FILM_COUNT=21;  /* 목록에 보여 줄 작품 수 (스무 편 + 1편). 좌석 그림은 앞의 20편만 */
-const newFilm=i=>({n:i+1,t:'',en:'',d:'',rt:null,rtx:'',g:'',s:i<10?1:2,log:'',syn:'',note:'',staff:[],cast:[],fmt:'',res:'',ar:'',fps:'',snd:'',sub:'',img:'',c:PAL[i%PAL.length]});
+const FILM_COUNT=23;  /* 전체 작품 수. 좌석 그림은 앞의 20편만 */
+/* ── 섹션 편성: 순서나 시간이 바뀌면 여기만 고치면 돼요 ──
+   films: [작품 번호(시트의 No.), 시작 시각]   gv: GV 시작 시각
+   예매 페이지(tickets/index.html)의 SESS에도 섹션 이름과 시간이 있으니 같이 고쳐 주세요. */
+const DAYS=[['1월 15일 (금)','1.15 금'],['1월 16일 (토)','1.16 토']];
+const PROGRAM=[
+  {no:1,day:0,name:'번지점프를 하다',st:'16:00',end:'18:00',gv:'17:12',films:[[5,'16:00'],[6,'16:15'],[14,'16:31'],[10,'16:39'],[12,'16:51']]},
+  {no:2,day:0,name:'좋은 놈, 나쁜 놈, 이상한 놈',st:'19:00',end:'21:00',gv:'20:26',films:[[2,'19:00'],[18,'19:25'],[15,'19:37'],[16,'19:50'],[9,'20:09']]},
+  {no:3,day:1,name:'미술관 옆 동물원',st:'12:00',end:'14:00',gv:'13:19',films:[[22,'12:00'],[23,'12:18'],[20,'12:36']]},
+  {no:4,day:1,name:'지구를 지켜라!',st:'15:00',end:'17:00',gv:'16:27',films:[[11,'15:00'],[19,'15:20'],[7,'15:34'],[17,'15:50'],[3,'16:10']]},
+  {no:5,day:1,name:'미워도 다시 한 번',st:'18:00',end:'20:00',gv:'19:25',films:[[21,'18:00'],[13,'18:12'],[8,'18:27'],[4,'18:41'],[1,'19:00']]}
+];
+/* 시트에 아직 없는 작품 정보. 시트에 적으면 시트 값이 우선이에요. pend:1 = 상영 협의 중 표시(확정되면 지우기) */
+const BASE={15:{t:'자살면접',d:'임정원',rtx:'12분 53초'},19:{t:'그리고, 들러리',d:'현영준',rtx:'약 14분'},21:{t:'동이 이야기',d:'김경림',rtx:'약 12분'},22:{t:'찬란',rtx:'18분',pend:1},23:{t:'청첩',rtx:'18분',pend:1}};
+const newFilm=i=>({n:i+1,t:'',en:'',d:'',rt:null,rtx:'',g:'',log:'',syn:'',note:'',staff:[],cast:[],fmt:'',res:'',ar:'',fps:'',snd:'',sub:'',img:'',c:PAL[i%PAL.length],...(BASE[i+1]||{})});
 const FILMS=Array.from({length:FILM_COUNT},(_,i)=>newFilm(i));
+const ORDER=[];for(const P of PROGRAM)for(const [n,at] of P.films){const f=FILMS[n-1];f.sec=P;f.at=at;f.o=ORDER.push(f)}
+const secName=f=>f.sec?`섹션 ${f.sec.no}`:'';
+const pend=f=>f.pend?' <span class="pend">상영 협의 중</span>':'';
 /* ── 포스터 자동 연동 ──
    1) FOLDER_API: 구글 드라이브 'poster thumnails' 폴더 목록을 주는 Apps Script 웹 앱 주소.
       폴더에 사진을 넣으면 파일 이름(제목·감독 이름·번호)으로 작품을 찾아 자동으로 붙어요.
@@ -578,7 +621,6 @@ window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,box=im.parentN
   const t=trimOf(im),cx0=t[0]*W,cy0=t[1]*H,cw=(t[2]-t[0])*W,ch=(t[3]-t[1])*H,k=Math.max(bw/cw,bh/ch),vw=bw/k,vh=bh/k;
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const sx=cl(+im.dataset.fx*W-vw/2,cx0,cx0+cw-vw),sy=cl(+im.dataset.fy*H-vh/2,cy0,cy0+ch-vh);
   Object.assign(im.style,{inset:'auto',left:(-sx*k/bw*100)+'%',top:(-sy*k/bh*100)+'%',width:(W*k/bw*100)+'%',height:(H*k/bh*100)+'%',maxWidth:'none',objectFit:'fill'})};
-const SESS=[{name:'1회차',date:'1월 15일(금)',time:''},{name:'2회차',date:'1월 16일(토)',time:''}];window.__SESS=SESS;  /* date: '1월 ○일(토)', time: '14:00' 처럼 입력 */
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const num=n=>String(n).padStart(2,'0');
@@ -586,6 +628,7 @@ const title=f=>f.t||`작품 ${num(f.n)}`;
 const TBA='<span style="color:var(--mute)">공개 예정</span>';
 const val=v=>v?esc(v):TBA;
 const dir=f=>f.d||'감독 공개 예정';
+const meta=f=>[dir(f),rt(f)].filter(x=>x!=='—').join(' · ');
 const rt=f=>f.rtx||(f.rt?`${f.rt}분`:'—');
 
 function rnd(seed){let s=seed*9301+49297;return()=>(s=(s*9301+49297)%233280)/233280}
@@ -629,7 +672,7 @@ const hall=document.getElementById('hall'),tip=document.getElementById('tip');
   hall.innerHTML=s;
   hall.addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)go(+g.dataset.n)});
   hall.addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+g.dataset.n)}});
-  hall.addEventListener('mouseover',e=>{const g=e.target.closest('.seat');if(g){const f=FILMS[g.dataset.n-1];tip.textContent=`${title(f)} · ${dir(f)} · ${f.s}회차`}});
+  hall.addEventListener('mouseover',e=>{const g=e.target.closest('.seat');if(g){const f=FILMS[g.dataset.n-1];tip.textContent=`${secName(f)}  ${f.at}  ${title(f)} · ${dir(f)}`}});
   hall.addEventListener('mouseleave',()=>tip.textContent='좌석 하나가 한 편의 영화예요. 눌러 보세요.');
 }
 
@@ -648,22 +691,27 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
 let view='grid',sortK='n',sortD=1;
 try{const v=localStorage.getItem('sj-view');if(v)view=v}catch(e){}
 const out=document.getElementById('out'),q=document.getElementById('q');
+let only=0;  /* 0 = 전체, 1~5 = 섹션 */
+const jump=document.getElementById('jump');
+jump.innerHTML=[[0,'전체'],...PROGRAM.map(P=>[P.no,'섹션 '+P.no])].map(([n,l])=>`<button type="button" data-j="${n}" aria-pressed="${n===0}">${l}</button>`).join('');
+jump.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;only=+b.dataset.j;jump.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 function list(){
   const s=q.value.trim().toLowerCase();
-  return FILMS.filter(f=>!s||(title(f)+' '+dir(f)+' '+f.g).toLowerCase().includes(s))
-    .sort((a,b)=>{const va=sortK==='t'?title(a):sortK==='d'?dir(a):a[sortK]??0,vb=sortK==='t'?title(b):sortK==='d'?dir(b):b[sortK]??0;return(va>vb?1:va<vb?-1:a.n-b.n)*sortD});
+  const key=f=>sortK==='t'?title(f):sortK==='d'?dir(f):sortK==='rt'?(f.rt||parseInt((f.rtx.match(/\d+/)||[0])[0])):f.o;
+  return ORDER.filter(f=>(!only||f.sec.no===only)&&(!s||(title(f)+' '+f.en+' '+dir(f)+' '+f.g+' '+f.sec.name).toLowerCase().includes(s)))
+    .sort((a,b)=>{const x=key(a),y=key(b);return(x>y?1:x<y?-1:a.o-b.o)*sortD});
 }
 function render(){
   document.getElementById('vGrid').setAttribute('aria-pressed',view==='grid');
   document.getElementById('vList').setAttribute('aria-pressed',view==='list');
   const L=list();document.getElementById('cnt').textContent=q.value.trim()?`${L.length}편 찾음`:'';
-  if(!L.length){out.innerHTML='<p class="empty">찾는 작품이 없어요. 다른 단어로 검색해 보세요.</p>';return}
+  if(!L.length){out.innerHTML='<p class="empty">찾는 작품이 없어요. 다른 단어로 검색하거나 섹션을 ‘전체’로 바꿔 보세요.</p>';return}
   if(view==='grid'){
-    const cards=L.map(f=>`<button type="button" class="card" data-n="${f.n}"><div class="lab"><span>${esc(title(f))}</span><span class="no" style="margin-left:auto">${num(f.n)}</span></div><div class="box"><div class="art">${art(f)}</div></div><div class="cap"><span>${esc(dir(f))}${f.rtx||f.rt?' · '+esc(rt(f)):''} · ${f.s}회차</span>${sw(f)}</div></button>`);
-    out.innerHTML=`<div class="grid">${cards.join('')}</div>`;
+    out.innerHTML=PROGRAM.map(P=>{const fs=ORDER.filter(f=>f.sec===P&&L.includes(f));if(!fs.length)return'';
+      return `<div class="fsec" id="sec-${P.no}"><div class="fsh"><span class="n">섹션 ${P.no}</span><h3>${esc(P.name)}</h3><span class="t">${DAYS[P.day][1]} ${P.st}–${P.end}</span></div><div class="grid">${fs.map(f=>`<button type="button" class="card" data-n="${f.n}"><div class="lab"><span>${esc(title(f))}</span><span class="no" style="margin-left:auto">${f.at}</span></div><div class="box"><div class="art">${art(f)}</div></div><div class="cap"><span>${f.pend?pend(f)+' ':''}${esc(f.pend&&!f.d?rt(f):meta(f))}</span>${sw(f)}</div></button>`).join('')}</div></div>`}).join('');
   }else{
     const th=(k,l,c='')=>`<th class="${c}"><button type="button" data-k="${k}">${l}${sortK===k?(sortD>0?' ↑':' ↓'):''}</button></th>`;
-    out.innerHTML=`<table class="stack"><thead><tr>${th('n','No.')}<th aria-label="이미지"></th>${th('t','제목')}${th('d','감독')}${th('rt','러닝타임','col-hide')}${th('s','회차')}<th class="col-hide">색</th></tr></thead><tbody>${L.map(f=>`<tr data-n="${f.n}" tabindex="0"><td class="n">${num(f.n)}</td><td><span class="mini">${art(f)}</span></td><td><b style="font-weight:600">${esc(title(f))}</b></td><td>${esc(dir(f))}</td><td class="col-hide">${rt(f)}</td><td>${f.s}회차</td><td class="col-hide">${sw(f)}</td></tr>`).join('')}</tbody></table>`;
+    out.innerHTML=`<table class="stack"><thead><tr>${th('n','상영')}<th aria-label="이미지"></th>${th('t','제목')}${th('d','감독')}${th('rt','러닝타임','col-hide')}</tr></thead><tbody>${L.map(f=>`<tr data-n="${f.n}" tabindex="0"><td style="white-space:nowrap">섹션 ${f.sec.no}<br><small style="color:var(--mute)">${DAYS[f.sec.day][1]} ${f.at}</small></td><td><span class="mini">${art(f)}</span></td><td><b style="font-weight:600">${esc(title(f))}</b>${pend(f)}</td><td>${f.d?esc(f.d):'—'}</td><td class="col-hide">${esc(rt(f))}</td></tr>`).join('')}</tbody></table>`;
   }
 }
 out.addEventListener('click',e=>{
@@ -675,30 +723,30 @@ q.addEventListener('input',render);
 for(const [id,v] of [['vGrid','grid'],['vList','list']])document.getElementById(id).addEventListener('click',()=>{view=v;try{localStorage.setItem('sj-view',v)}catch(e){}render();document.getElementById('films').scrollIntoView()});
 render();
 
-/* 상영시간표: 2회차, 회차당 10편 */
-function renderSched(){document.getElementById('days').innerHTML=SESS.map((S,si)=>{const fs=FILMS.filter(f=>f.s===si+1),tot=Math.round(fs.reduce((a,f)=>a+(f.rt||0),0));
-  return `<div class="day"><div class="dayh"><span>${S.name}</span><small>${S.date?esc(S.date):'날짜 공개 예정'}</small></div><div class="dayb">
-  <div class="slot"><time>${S.time?esc(S.time):'--:--'}</time><div><b style="font-weight:500">${fs.length}편 연속 상영 · 관객과의 대화</b><p>${tot?'총 상영 시간 약 '+tot+'분':'총 상영 시간 공개 예정'}</p><div class="dots">${fs.map(f=>`<i style="background:${f.c[0]}"></i>`).join('')}</div></div></div>
-  ${fs.map(f=>`<a class="srow" href="#film-${num(f.n)}"><span class="n">${num(f.n)}</span><span>${esc(title(f))}${f.en?`<small> ${esc(f.en)}</small>`:''}</span><span class="r">${rt(f)}</span></a>`).join('')}</div></div>`}).join('');}
+/* 상영시간표: 날짜별로 섹션, 섹션마다 GV */
+function renderSched(){document.getElementById('days').innerHTML=DAYS.map(([d],di)=>{const ps=PROGRAM.filter(P=>P.day===di);
+  return `<div class="dayc"><div class="dayt"><span>${d}</span><small>섹션 ${ps.map(P=>P.no).join(' · ')}</small></div>${ps.map(P=>`<div class="day"><div class="dayh"><span><span class="n">섹션 ${P.no}</span>${esc(P.name)}</span><time>${P.st}–${P.end}</time></div><div class="dayb">${P.films.map(([n,at])=>{const f=FILMS[n-1];return `<a class="srow" href="#film-${num(n)}"><time>${at}</time><i style="background:${f.c[0]}"></i><span>${esc(title(f))}${pend(f)}${f.en?`<small> ${esc(f.en)}</small>`:''}</span><span class="r">${esc(rt(f))}</span></a>`}).join('')}<div class="srow gv"><time>${P.gv}</time><i style="visibility:hidden"></i><span>GV</span><span class="r">${P.end}까지</span></div></div><a class="bk" href="tickets/?s=${P.no}"><span>섹션 ${P.no} 예매하기</span><span aria-hidden="true">→</span></a></div>`).join('')}</div>`}).join('');}
 renderSched();
+document.getElementById('tksec').innerHTML=PROGRAM.map(P=>`<a href="tickets/?s=${P.no}"><small>섹션 ${P.no}</small><b>${esc(P.name)}</b><span>${DAYS[P.day][0]}<br>${P.st}–${P.end}</span></a>`).join('');
 
-/* 작품 페이지 (#film-01 ~ #film-21) */
+/* 작품 페이지 (#film-01 ~ #film-23) */
 const fp=document.getElementById('fp'),mainEl=document.getElementById('top');
 function go(n){location.hash='film-'+num(n)}
 function filmPage(f){
-  const N=FILMS.length,prev=FILMS[(f.n-2+N)%N],next=FILMS[f.n%N];
+  const N=ORDER.length,prev=ORDER[(f.o-2+N)%N],next=ORDER[f.o%N];
   const cr=(arr)=>!arr||!arr.length?`<p class="note" style="margin:0">공개 예정</p>`:arr.some(([r])=>r)?`<dl class="meta" style="border:0;padding:0">${arr.map(([r,nm])=>`<dt>${esc(r)}</dt><dd>${esc(nm)}</dd>`).join('')}</dl>`:`<p class="names">${arr.map(([,nm])=>esc(nm)).join(' · ')}</p>`;
   const tech=[['상영 방식',f.fmt],['해상도',f.res],['화면비',f.ar],['프레임레이트',f.fps],['사운드',f.snd],['자막',f.sub]];
   return `<a class="back" href="#films">← 상영작 목록</a>
-  <div class="lab blue" style="margin-top:14px">작품 ${num(f.n)} · ${f.s}회차</div>
+  <div class="lab blue" style="margin-top:14px">섹션 ${f.sec.no} ${esc(f.sec.name)}</div>
   <div class="fph">
     <div class="box fpart"><div class="art">${art(f)}</div></div>
     <div class="fpt">
       <div><span class="sw">${sw(f)}</span>
-      <h1 style="margin-top:14px">${esc(title(f))}</h1>
+      <h1 style="margin-top:14px">${esc(title(f))}</h1>${f.pend?`<p style="margin:10px 0 0">${pend(f)}</p>`:''}
       <p class="en">${f.en?esc(f.en):'English title TBA'}</p></div>
-      <dl class="meta"><dt>감독</dt><dd>${val(f.d)}</dd><dt>러닝타임</dt><dd>${f.rtx||f.rt?esc(rt(f)):TBA}</dd><dt>장르</dt><dd>${val(f.g)}</dd><dt>상영</dt><dd>${SESS[f.s-1].name}${SESS[f.s-1].date?' · '+esc(SESS[f.s-1].date):''}${SESS[f.s-1].time?' '+esc(SESS[f.s-1].time):''}</dd></dl>
+      <dl class="meta"><dt>감독</dt><dd>${val(f.d)}</dd><dt>러닝타임</dt><dd>${f.rtx||f.rt?esc(rt(f)):TBA}</dd><dt>장르</dt><dd>${val(f.g)}</dd><dt>상영</dt><dd>${DAYS[f.sec.day][0]} ${f.at} · 세종 아트홀 혼</dd><dt>섹션</dt><dd>섹션 ${f.sec.no} (${f.sec.st}–${f.sec.end}), ${f.sec.gv}부터 GV</dd></dl>
       <p class="logl">${f.log?esc(f.log):'<span style="color:var(--mute)">로그라인이 곧 공개됩니다.</span>'}</p>
+      <div class="acts"><a class="btn" href="tickets/?s=${f.sec.no}">섹션 ${f.sec.no} 예매하기</a></div>
     </div>
   </div>
   <div class="two sec" style="margin-top:clamp(28px,4vw,48px)">
@@ -712,12 +760,12 @@ function filmPage(f){
   <div class="sec"><div class="lab">상영 정보 Technical</div>
     <div class="tech">${tech.map(([k,v])=>`<div><span>${k}</span><b>${val(v)}</b></div>`).join('')}</div></div>
   <nav class="pn" aria-label="다른 작품">
-    <a href="#film-${num(prev.n)}">← ${num(prev.n)} ${esc(title(prev))}</a>
-    <a href="#film-${num(next.n)}" style="text-align:right">${num(next.n)} ${esc(title(next))} →</a>
+    <a href="#film-${num(prev.n)}">← ${prev.at} ${esc(title(prev))}</a>
+    <a href="#film-${num(next.n)}" style="text-align:right">${next.at} ${esc(title(next))} →</a>
   </nav>`;
 }
 function route(){
-  const m=location.hash.match(/^#film-(\d{1,2})$/),f=m&&FILMS[+m[1]-1];
+  const m=location.hash.match(/^#film-(\d{1,2})$/),f=m&&ORDER.find(x=>x.n===+m[1]);
   if(f){fp.innerHTML=filmPage(f);fp.hidden=false;mainEl.hidden=true;document.title=`${title(f)} — 걱정 마, 우린 준비됐어!`;window.scrollTo(0,0);return}
   fp.hidden=true;mainEl.hidden=false;document.title='걱정 마, 우린 준비됐어! — 세종대학교 영화제작WS2 상영회';
   const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();
@@ -729,7 +777,7 @@ window.addEventListener('hashchange',route);route();
    시트를 고칠 때마다 사이트에 자동 반영돼요. (구글 쪽 캐시 때문에 최대 5분쯤 걸릴 수 있어요)
    '응답 정리' 탭을 그대로 게시해도 돼요. 응답이 들어온 순서대로 작품 01, 02 … 번호가 붙고,
    머리글에 '제목(국문)', '러닝타임', '시놉시스' 같은 단어가 들어 있으면 알아서 맞는 칸에 들어가요.
-   타임스탬프·이메일·연락처·학번 열은 사이트에 표시하지 않아요. '번호'·'회차' 열이 있으면 그 값을 따릅니다.
+   타임스탬프·이메일·연락처·학번 열은 사이트에 표시하지 않아요. 'No.' 열 번호가 작품 번호예요. 섹션과 순서는 위의 PROGRAM에서 정해요.
    스태프·출연진은 한 칸에 "촬영: 홍길동 / 조명: 김철수" 처럼 슬래시나 줄바꿈으로 구분. */
 const SHEET_CSV='https://docs.google.com/spreadsheets/d/1vJuBGo3Yn6QtAlMGWBdBKhQEyW0s2xRskYiz0Tr5UEs/gviz/tq?tqx=out:csv&gid=0';  /* 상영작 정보 시트 (첫 탭, gid=0). 'No.' 열 번호가 작품 번호가 돼요 */
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
@@ -749,7 +797,6 @@ const sheetP=!SHEET_CSV?Promise.resolve():fetch(SHEET_CSV,{cache:'no-store'}).th
     while(FILMS.length<idx)FILMS.push(newFilm(FILMS.length));const f=FILMS[idx-1];
     if(o.img)setImg(f,o.img,'sheet');for(const k of ['t','en','d','g','log','syn','note','fmt','res','ar','fps','snd','sub'])if(o[k])f[k]=o[k];
     if(o.rt){f.rtx=o.rt;const m=o.rt.match(/(\d+)\s*분(?:\s*(\d+)\s*초)?/)||o.rt.match(/(\d+)/);if(m)f.rt=+m[1]+(m[2]?+m[2]/60:0)}
-    if(o.s){const m=o.s.match(/[12]/);if(m)f.s=+m[0]}
     if(o.staff)f.staff=pairs(o.staff);if(o.cast)f.cast=pairs(o.cast);});
   render();renderSched();route();
 }).catch(()=>{});
