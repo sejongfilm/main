@@ -93,11 +93,11 @@ h3{font-size:18px}
 .card .lab::before{display:none}
 .card .lab .no{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .card:hover .lab{color:var(--blue)}
-.card .box{aspect-ratio:4/5;display:grid;place-items:center;padding:3.5%;transition:background .2s}
+.card .box{display:grid;place-items:center;padding:3.5%;transition:background .2s}
 .card:hover .box{background:#0000e6}
-.card .art{width:100%;height:100%;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.card .art{width:100%;aspect-ratio:420/594;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
 .card:hover .art{transform:rotate(-2deg) scale(1.03)}
-.card svg,.fpart svg{display:block;width:100%;height:100%}
+.card svg,.fpart svg,.mini svg{display:block;width:100%;height:100%}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 2px 0;font-size:13px;color:var(--mute)}
 .sw{display:inline-flex;gap:4px;align-items:center}
 .sw i{width:12px;height:12px;display:block;border:1px solid var(--line)}
@@ -107,7 +107,7 @@ thead th{font-weight:400;color:var(--mute);font-size:13px;border-bottom:1px soli
 th button{background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;font-size:13px}
 tbody tr{cursor:pointer}tbody tr:hover{color:var(--blue)}
 td.n{color:var(--mute);width:3.5em}
-.mini{width:36px;height:45px;display:block}
+.mini{width:36px;aspect-ratio:420/594;display:block}
 .empty{padding:40px 0;color:var(--mute)}
 /* 시간표·가이드 */
 .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:16px}
@@ -152,7 +152,7 @@ td.n{color:var(--mute);width:3.5em}
 #fp{padding-block:28px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .fph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,40px)}
-.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:4/5}
+.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:420/594}
 .fpt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2.4vw,28px) 0}
 .en{margin:10px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--mute)}
 .logl{font-size:clamp(19px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;margin:0;max-width:30em}
@@ -563,7 +563,7 @@ const pend=f=>f.pend?' <span class="pend">상영 협의 중</span>':'';
 /* ── 포스터 자동 연동 ──
    1) FOLDER_API: 구글 드라이브 'poster thumnails' 폴더 목록을 주는 Apps Script 웹 앱 주소.
       폴더에 사진을 넣으면 파일 이름(제목·감독 이름·번호)으로 작품을 찾아 자동으로 붙어요.
-   2) 인물 중심 맞춤: 처음 보는 사진은 브라우저가 사람을 찾아 4:5 칸 가운데로 맞추고, 결과를 기억해요.
+   2) 인물 중심 맞춤: 처음 보는 사진은 브라우저가 사람을 찾아 칸 가운데로 맞추고, 결과를 기억해요.
    3) 시트에 '포스터' 열이 있으면 그 링크가 가장 우선이에요.
    아래 POSTERS는 Apps Script가 없을 때 쓰는 기본값이고, 숫자는 미리 맞춰 둔 인물 위치(가로, 세로 0~1)예요. */
 const FOLDER_API='https://script.google.com/macros/s/AKfycbz-m0qoDp5-GY6M_UlkaGOyF9vGatPoW8RcHtKXQwq2S0TknPtcyPN3dqS6PiVtvcln/exec';  /* poster thumnails 폴더 목록 (Apps Script) */
@@ -624,8 +624,10 @@ function trimOf(im){const id=im.dataset.id||'';if(im._trim)return im._trim;let t
       const pad=1;t=[x0?(x0+pad)/w:0,y0?(y0+pad)/h:0,x1<w-1?(x1-pad+1)/w:1,y1<h-1?(y1-pad+1)/h:1].map(v=>+v.toFixed(4));
       if(id)try{localStorage.setItem('trim2:'+id,JSON.stringify(t))}catch(e){}}catch(e){}}}
   return im._trim=t}
-/* 4:5 칸 안에서 검은 띠를 빼고, 인물 중심이 가운데 오도록 자르기 */
+/* 칸은 모두 A2 세로 비율(420:594). 세로 포스터는 자르지 않고 전체를 보여 주고,
+   가로 스틸컷은 검은 띠를 빼고 인물 중심이 가운데 오도록 칸을 채워요 */
 window.fp=function(im){const W=im.naturalWidth,H=im.naturalHeight,box=im.parentNode,bw=box.clientWidth,bh=box.clientHeight;if(!W||!bw||!bh)return;
+  if(H/W>=1.2){box.style.background='#111';if(im.previousElementSibling)im.previousElementSibling.style.display='none';Object.assign(im.style,{inset:'0',width:'100%',height:'100%',objectFit:'contain'});return}
   const t=trimOf(im),cx0=t[0]*W,cy0=t[1]*H,cw=(t[2]-t[0])*W,ch=(t[3]-t[1])*H,k=Math.max(bw/cw,bh/ch),vw=bw/k,vh=bh/k;
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const sx=cl(+im.dataset.fx*W-vw/2,cx0,cx0+cw-vw),sy=cl(+im.dataset.fy*H-vh/2,cy0,cy0+ch-vh);
   Object.assign(im.style,{inset:'auto',left:(-sx*k/bw*100)+'%',top:(-sy*k/bh*100)+'%',width:(W*k/bw*100)+'%',height:(H*k/bh*100)+'%',maxWidth:'none',objectFit:'fill'})};
@@ -646,7 +648,7 @@ function art(f,id){
   if(f.img){const keep=f.img;f.img='';const svg=art(f,id);f.img=keep;
     const u=imgURL(f.img),dz=/googleusercontent\.com/.test(u);
     return `<div style="position:relative;width:100%;height:100%;overflow:hidden">${svg}<img src="${esc(u)}"${dz?' crossorigin="anonymous"':''} data-id="${esc(driveId(f.img))}" alt="${esc(title(f))} 포스터" loading="lazy" referrerpolicy="no-referrer" data-n="${f.n}" data-fx="${f.fx??.5}" data-fy="${f.fy??.45}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onload="fp(this)" onerror="this.remove()"></div>`}
-  const r=rnd(f.n*7+3),[A,B]=f.c,W=200,H=250,dark=['#1A1A1A','#3A3A3A','#2B2D6E','#111111'].includes(A);
+  const r=rnd(f.n*7+3),[A,B]=f.c,W=200,H=283,dark=['#1A1A1A','#3A3A3A','#2B2D6E','#111111'].includes(A);
   const third=dark?'#F2EEE6':'#111111';let out='';
   const k=2+Math.floor(r()*2);
   for(let j=0;j<k;j++){

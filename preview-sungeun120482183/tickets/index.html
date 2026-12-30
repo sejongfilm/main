@@ -93,11 +93,11 @@ h3{font-size:18px}
 .card .lab::before{display:none}
 .card .lab .no{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .card:hover .lab{color:var(--blue)}
-.card .box{aspect-ratio:4/5;display:grid;place-items:center;padding:3.5%;transition:background .2s}
+.card .box{display:grid;place-items:center;padding:3.5%;transition:background .2s}
 .card:hover .box{background:#0000e6}
-.card .art{width:100%;height:100%;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.card .art{width:100%;aspect-ratio:420/594;box-shadow:0 0 0 1px #333;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
 .card:hover .art{transform:rotate(-2deg) scale(1.03)}
-.card svg,.fpart svg{display:block;width:100%;height:100%}
+.card svg,.fpart svg,.mini svg{display:block;width:100%;height:100%}
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 2px 0;font-size:13px;color:var(--mute)}
 .sw{display:inline-flex;gap:4px;align-items:center}
 .sw i{width:12px;height:12px;display:block;border:1px solid var(--line)}
@@ -107,7 +107,7 @@ thead th{font-weight:400;color:var(--mute);font-size:13px;border-bottom:1px soli
 th button{background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;font-size:13px}
 tbody tr{cursor:pointer}tbody tr:hover{color:var(--blue)}
 td.n{color:var(--mute);width:3.5em}
-.mini{width:36px;height:45px;display:block}
+.mini{width:36px;aspect-ratio:420/594;display:block}
 .empty{padding:40px 0;color:var(--mute)}
 /* 시간표·가이드 */
 .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:16px}
@@ -148,7 +148,7 @@ td.n{color:var(--mute);width:3.5em}
 #fp{padding-block:28px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
 .fph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,40px)}
-.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:4/5}
+.fpart{display:grid;place-items:center;padding:4%}.fpart .art{width:100%;aspect-ratio:420/594}
 .fpt{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2.4vw,28px) 0}
 .en{margin:10px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--mute)}
 .logl{font-size:clamp(19px,1.9vw,26px);line-height:1.45;letter-spacing:-.01em;margin:0;max-width:30em}
