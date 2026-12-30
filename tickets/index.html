@@ -460,10 +460,10 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
  ['bPhone','lPhone'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=fmtPhone(e.target.value)}));
  function drawMap(){const s=sess.find(x=>x.id===sid),taken=new Set(s?s.taken||[]:[]),off=!live||!s||!s.open;
    map.classList.toggle('off',off);
-   const W=700,H=830,R0=300,RP=70,BW=232,GAP=96,X0=(W-2*BW-GAP)/2,P=BW/SEAT.cols,SZ=P*.8,nR=SEAT.rows,RB=R0+nR*RP,pc=(v,t)=>`${(v/t*100).toFixed(3)}%`;
+   const W=700,H=830,R0=300,RP=70,SW=480,X0=(W-SW)/2,P=SW/(SEAT.blocks.length*SEAT.cols),SZ=P*.8,nR=SEAT.rows,RB=R0+nR*RP,pc=(v,t)=>`${(v/t*100).toFixed(3)}%`;
    let g='',st='';for(let y=R0;y<=RB;y+=RP)g+=`<line x1="34" y1="${y}" x2="666" y2="${y}"/>`;
    for(let y=R0;y<RB;y+=RP/3)st+=`<line x1="34" y1="${y}" x2="62" y2="${y}"/><line x1="638" y1="${y}" x2="666" y2="${y}"/>`;
-   const rn=Array.from({length:nR},(_,r)=>`<text x="350" y="${R0+r*RP+RP/2+6}" class="pn">${r+1}열</text>`).join('');
+   const rn=Array.from({length:nR},(_,r)=>[86,614].map(x=>`<text x="${x}" y="${R0+r*RP+RP/2+6}" class="pn">${r+1}열</text>`).join('')).join('');
    const svg=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="pw"><rect x="20" y="2" width="660" height="${RB+2}" rx="2"/></g>
      <text x="350" y="24" class="pl">SCREEN</text><line x1="196" y1="30" x2="504" y2="30" class="psc"/>
      <rect x="196" y="40" width="308" height="200" class="pst"/><text x="350" y="146" class="pt">무대</text>
@@ -473,8 +473,8 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
      <g class="pdim"><line x1="70" y1="276" x2="630" y2="276"/><line x1="70" y1="270" x2="70" y2="282"/><line x1="630" y1="270" x2="630" y2="282"/><text x="350" y="270">8500</text></g>
      <g class="ptier">${g}</g><g class="pstair">${st}<line x1="62" y1="${R0}" x2="62" y2="${RB}"/><line x1="638" y1="${R0}" x2="638" y2="${RB}"/></g>${rn}
      
-     <text x="350" y="${RB+36}" class="pl">통로</text><text x="48" y="${RB+36}" class="pl">계단</text><text x="652" y="${RB+36}" class="pl">계단</text></svg>`;
-   const seats=SEAT.blocks.map((b,k)=>Array.from({length:nR},(_,r)=>Array.from({length:SEAT.cols},(_,c)=>{const no=k*SEAT.cols+c+1,id=`${r+1}-${no}`,t=taken.has(id),x=X0+k*(BW+GAP)+c*P+(P-SZ)/2,y=R0+r*RP+(RP-SZ)/2;return `<button type="button" class="seat" data-id="${id}" style="left:${pc(x,W)};top:${pc(y,H)};width:${pc(SZ,W)};height:${pc(SZ,H)}" aria-label="${seatName(id)}${t?' 예약됨':''}" aria-pressed="${picked.includes(id)}"${t||off?' disabled':''}>${no}</button>`}).join('')).join('')).join('');
+     <text x="48" y="${RB+36}" class="pl">계단 통로</text><text x="652" y="${RB+36}" class="pl">계단 통로</text></svg>`;
+   const seats=Array.from({length:nR},(_,r)=>SEAT.blocks.map((b,k)=>Array.from({length:SEAT.cols},(_,c)=>{const no=k*SEAT.cols+c+1,id=`${r+1}-${no}`,t=taken.has(id),x=X0+(no-1)*P+(P-SZ)/2,y=R0+r*RP+(RP-SZ)/2;return `<button type="button" class="seat" data-id="${id}" style="left:${pc(x,W)};top:${pc(y,H)};width:${pc(SZ,W)};height:${pc(SZ,H)}" aria-label="${seatName(id)}${t?' 예약됨':''}" aria-pressed="${picked.includes(id)}"${t||off?' disabled':''}>${no}</button>`}).join('')).join('')).join('');
    map.innerHTML=`<div class="plan">${svg}${seats}</div><div class="slg"><span><i></i>선택 가능</span><span class="s"><i></i>선택한 좌석</span><span class="t"><i></i>예약된 좌석</span></div>`;
    selTx.innerHTML=!live||!sess.some(x=>x.open)?'예매가 열리면 좌석을 고를 수 있어요.':!s?'섹션을 먼저 골라 주세요.':picked.length?`선택한 좌석 <b>${picked.map(seatName).join(', ')}</b>`:`좌석을 골라 주세요 (최대 ${max}석).`}
  map.addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b||b.disabled)return;const id=b.dataset.id;
