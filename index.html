@@ -561,7 +561,7 @@ const PROGRAM=[
   {no:5,day:1,name:'미워도 다시 한 번',st:'18:00',end:'20:00',gv:'19:25',films:[[21,'18:00'],[13,'18:12'],[8,'18:27'],[4,'18:41'],[1,'19:00']]}
 ];
 /* 시트에 아직 없는 작품 정보. 시트에 적으면 시트 값이 우선이에요. pend:1 = 상영 협의 중 표시(확정되면 지우기) */
-const BASE={15:{t:'자살면접',d:'임정원',rtx:'12분 53초'},19:{t:'그리고, 들러리',d:'현영준',rtx:'약 14분'},21:{t:'동이 이야기',d:'김경림',rtx:'약 12분'},22:{t:'찬란',rtx:'18분',pend:1},23:{t:'청첩',rtx:'18분',pend:1}};
+const BASE={15:{t:'자살면접',d:'임정원',rtx:'12분 53초'},19:{t:'그리고, 들러리',d:'현영준',rtx:'약 14분'},21:{t:'동이 이야기',d:'김경림',rtx:'약 12분'},22:{t:'찬란',rtx:'18분'},23:{t:'청첩',rtx:'18분'}};
 const newFilm=i=>({n:i+1,t:'',en:'',d:'',rt:null,rtx:'',g:'',log:'',syn:'',note:'',staff:[],cast:[],fmt:'',res:'',ar:'',fps:'',snd:'',sub:'',img:'',c:PAL[i%PAL.length],...(BASE[i+1]||{})});
 const FILMS=Array.from({length:FILM_COUNT},(_,i)=>newFilm(i));
 const ORDER=[];for(const P of PROGRAM)for(const [n,at] of P.films){const f=FILMS[n-1];f.sec=P;f.at=at;f.o=ORDER.push(f)}
