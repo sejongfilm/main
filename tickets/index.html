@@ -480,7 +480,7 @@ document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPO
    if(picked.includes(id))picked=picked.filter(x=>x!==id);else{if(picked.length>=max){say(`한 번에 최대 ${max}석까지 고를 수 있어요.`);return}picked.push(id)}say('');drawMap()});
  function drawS(){list.innerHTML=sess.map(s=>{const off=!live||!s.open||s.left<=0,pct=s.cap?Math.round((1-s.left/s.cap)*100):0;
    const st=!live||!s.has?'예매 준비 중':s.soon?'1월 4일 0시 오픈':!s.open?'예약 마감':s.left<=0?'매진':`잔여 ${s.left}석`;
-   return `<label class="sc${off?' off':''}"><input type="radio" name="sid" value="${esc(s.id)}"${sid===s.id?' checked':''}${off?' disabled':''}><span>섹션 ${s.no}</span><b>${esc(s.name)}</b><span>${esc(s.date)}<br>${esc(s.time)}</span>${live&&s.has&&s.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<em class="left" style="font-style:normal">${st}</em></label>`}).join('');
+   return `<label class="sc${off?' off':''}"><input type="radio" name="sid" value="${esc(s.id)}"${sid===s.id?' checked':''}${off?' disabled':''}><span>섹션 ${s.no}${s.id==='P3'?' · 특별 상영':''}</span><b>${esc(s.name)}</b><span>${esc(s.date)}<br>${esc(s.time)}</span>${live&&s.has&&s.cap?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}<em class="left" style="font-style:normal">${st}</em></label>`}).join('');
    btn.disabled=!live||!sess.some(s=>s.open);drawMap()}
  list.addEventListener('change',e=>{if(e.target.name==='sid'){sid=e.target.value;picked=[];drawMap()}});
  function say(t,ok){msg.textContent=t;msg.classList.toggle('ok',!!ok)}
