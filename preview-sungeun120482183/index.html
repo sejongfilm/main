@@ -131,12 +131,16 @@ td.n{color:var(--mute);width:3.5em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px)}
 .pad{padding:clamp(18px,2.4vw,32px) 16px}
 /* 후원 */
-.spons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
 .sp{aspect-ratio:3/2;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:var(--bg);transition:background .2s}
 .sp:hover{background:var(--sky);color:var(--ink)}
-.sp .lg{flex:1;display:grid;place-items:center;margin-bottom:10px}
+.sp .lg{flex:1;min-height:0;display:grid;grid-template-columns:100%;place-items:center;margin-bottom:10px}
 :root[data-theme=dark] .sp .lg img{filter:invert(1)}
-.sp .lg img{max-width:78%;max-height:clamp(44px,6vw,84px);object-fit:contain}
+/* 다크 모드: 구버는 흰색으로, 해피원은 원래 빨간색 그대로 */
+:root[data-theme=dark] .sp .lg img[src$="goober.png"]{filter:brightness(0) invert(1)}
+:root[data-theme=dark] .sp .lg img[src$="happyone.png"]{filter:none}
+.sp .lg img{width:calc(var(--w)*.8%);height:auto}
+@media(max-width:600px){.sp .lg img{width:calc(var(--w)*1%)}}
 .sp small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 소개 */
 .about .wrapb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,48px);padding:clamp(20px,3vw,40px) 16px;align-items:start}
@@ -677,14 +681,16 @@ const hall=document.getElementById('hall'),tip=document.getElementById('tip');
 }
 
 
-/* Sponsors: 로고는 sponsors 폴더에 있어요 */
+/* Sponsors: 로고는 sponsors 폴더에 있어요. w는 로고 너비(%)로, 서로 비슷한 크기로 보이게 맞춘 값이에요 */
 const SPONSORS=[
-  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png'},
-  {name:'플레인 아카이브',en:'Plain Archive',role:'후원',url:'https://smartstore.naver.com/plainarchive',logo:'sponsors/plainarchive.png'},
-  {name:'인천 앞바다 첫사이다',en:'인천 앞바다 첫사이다',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png'},
-  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:'sponsors/wearwhere.png'}
+  {name:'세종대학교',en:'Sejong University',role:'주최·후원',url:'https://www.sejong.ac.kr/kor/index.do',logo:'sponsors/sejong.png',w:44},
+  {name:'플레인 아카이브',en:'Plain Archive',role:'후원',url:'https://smartstore.naver.com/plainarchive',logo:'sponsors/plainarchive.png',w:66},
+  {name:'인천 앞바다 첫사이다',en:'인천 앞바다 첫사이다',role:'후원',url:'https://www.instagram.com/ich.firstcider/',logo:'sponsors/firstcider.png',w:47},
+  {name:'웨어웨어',en:'Wear Where',role:'후원',url:'https://wearwhere.co.kr/',logo:'sponsors/wearwhere.png',w:84},
+  {name:'구버',en:'goober',role:'후원',url:'https://goober.kr/',logo:'sponsors/goober.png',w:70},
+  {name:'해피원',en:'HAPPY ONE',role:'후원',url:'https://www.xn--vf4b33by8eqvcc8xujai9d.kr/company/summary.php',logo:'sponsors/happyone.png',w:48}
 ];
-document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span><small>${esc(p.role)} · ${esc(p.en||p.name)}</small></a>`).join('');
+document.getElementById('spons').innerHTML=SPONSORS.map(p=>`<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="lg">${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}" style="--w:${p.w||60}">`:esc(p.name)}</span><small>${esc(p.role)} · ${esc(p.en||p.name)}</small></a>`).join('');
 document.getElementById('fsp').innerHTML='<span class="dim">Sponsors</span>'+SPONSORS.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join('');
 
 /* 상영작 아카이브 */
