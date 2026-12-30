@@ -360,7 +360,8 @@ header.on .htitle .sg{animation:tada .6s cubic-bezier(.2,1.7,.4,1) calc(var(--i)
 .fsh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:#0000e6;color:#fff;padding:14px 18px;margin-bottom:18px}
 .fsh .n{font-size:14px;white-space:nowrap}.fsh h3{font-size:clamp(20px,2.4vw,32px);font-weight:600}
 .fsh .t{font-size:clamp(14px,1.3vw,18px);white-space:nowrap;font-variant-numeric:tabular-nums}
-.spc{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 10px;font-size:13px;font-weight:500;line-height:1.7;letter-spacing:0;white-space:nowrap;vertical-align:middle}
+.spb{color:var(--blue);font-weight:600}.tksec a:hover .spb{color:#fff}
+.spc{display:inline-block;background:#fff;color:#0000e6;border:1px solid #fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:600;line-height:1.7;letter-spacing:0;white-space:nowrap;vertical-align:middle}
 .pend{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap;vertical-align:middle}
 .dayc{display:flex;flex-direction:column;gap:18px}
 .dayt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding:4px 0 10px;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.02em}
@@ -557,7 +558,7 @@ const FILMS=Array.from({length:FILM_COUNT},(_,i)=>newFilm(i));
 const ORDER=[];for(const P of PROGRAM)for(const [n,at] of P.films){const f=FILMS[n-1];f.sec=P;f.at=at;f.o=ORDER.push(f)}
 const secName=f=>f.sec?`섹션 ${f.sec.no}`:'';
 /* special:1 = 섹션 이름 옆에 '특별 상영' 표시 */
-const spc=P=>P.special?' <span class="spc">특별 상영</span>':'',spt=P=>P.special?' · 특별 상영':'';
+const spc=P=>P.special?' <span class="spc">특별 상영</span>':'',spt=P=>P.special?' · <em class="spb" style="font-style:normal">특별 상영</em>':'';
 const pend=f=>f.pend?' <span class="pend">상영 협의 중</span>':'';
 /* ── 포스터 자동 연동 ──
    1) FOLDER_API: 구글 드라이브 'poster thumnails' 폴더 목록을 주는 Apps Script 웹 앱 주소.
